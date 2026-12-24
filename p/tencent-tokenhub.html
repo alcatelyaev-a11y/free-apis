@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tencent Cloud TokenHub — бесплатный API, лимиты и инструкция | FreeAPIs</title>
+<meta name="description" content="Модельная платформа Tencent Cloud: единоразово по 1 млн токенов на каждую языковую модель, действуют год, карта не нужна — для аккаунта, прошедшего проверку лич">
+<meta property="og:title" content="Tencent Cloud TokenHub — бесплатный API">
+<meta property="og:description" content="Модельная платформа Tencent Cloud: единоразово по 1 млн токенов на каждую языковую модель, действуют год, карта не нужна — для аккаунта, прошедшего проверку лич">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../page.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tencent Cloud TokenHub","description":"Модельная платформа Tencent Cloud: единоразово по 1 млн токенов на каждую языковую модель, действуют год, карта не нужна — для аккаунта, прошедшего проверку лич","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"aggregateRating":{"@type":"AggregateRating","ratingValue":8.8,"bestRating":10,"worstRating":3,"ratingCount":1}}</script>
+</head>
+<body>
+<div class="liquids" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<header class="pg-top">
+  <a class="pg-logo" href="../index.html"><span class="pg-logo-mark">F</span>Free<em>APIs</em></a>
+  <nav class="pg-nav">
+    <a href="../index.html">Каталог</a>
+    <a href="../recipes.html">Рецепты</a>
+    <a href="../rating.html">Методика рейтинга</a>
+    <a href="../changes.html">Изменения</a>
+  </nav>
+  <a class="pg-btn primary" href="https://console.cloud.tencent.com/tokenhub/apikey" target="_blank" rel="noopener">Получить ключ ↗</a>
+</header>
+<main class="pg-wrap">
+  <nav class="pg-crumbs"><a href="../index.html">Каталог</a> <span>/</span> <a href="../index.html#f/cat=api">API с бесплатным тарифом</a> <span>/</span> <b>Tencent Cloud TokenHub</b></nav>
+  <section class="pg-hero pg-card">
+    <div class="pg-hero-left">
+      <div class="pg-head">
+        <div class="pg-avatar">T</div>
+        <div>
+          <h1>Tencent Cloud TokenHub</h1>
+          <div class="pg-sub">⚡ API с бесплатным тарифом · проверено 2026-12-23</div>
+        </div>
+      </div>
+      <div class="pg-badges"><span class="pg-badge good">не обучается на данных</span><span class="pg-badge">без карты</span><span class="pg-badge">Anthropic-совместимый (Claude Code)</span></div>
+      
+      <p class="pg-offer">Модельная платформа Tencent Cloud: единоразово по 1 млн токенов на каждую языковую модель, действуют год, карта не нужна — для аккаунта, прошедшего проверку личности Tencent Cloud.</p>
+      <div class="pg-actions">
+        <a class="pg-btn primary" href="https://console.cloud.tencent.com/tokenhub/apikey" target="_blank" rel="noopener">Получить ключ ↗</a>
+        <a class="pg-btn" href="https://cloud.tencent.com/document/product/1823" target="_blank" rel="noopener">Сайт провайдера ↗</a>
+        <a class="pg-btn" href="../index.html#p/tencent-tokenhub">Открыть в каталоге</a>
+      </div>
+    </div>
+    <div class="pg-score-box">
+      <div class="pg-ring" style="background:conic-gradient(#34d399 88%, rgba(255,255,255,.1) 0)"><b>8.8</b></div>
+      <div>
+        <div class="pg-score-title">Высокая репутация и полнота</div>
+        <div class="pg-score-sub">проверен живым запросом в реестре · проверка 1 дн. назад · указан base URL · прямая ссылка на ключ · не обучается на данных</div>
+        <a class="pg-link" href="../rating.html">Как считается рейтинг →</a>
+      </div>
+    </div>
+  </section>
+  <div class="pg-grid">
+    <div class="pg-main">
+      <section class="pg-card">
+        <h2>Что дают бесплатно</h2>
+        <p>Модельная платформа Tencent Cloud: единоразово по 1 млн токенов на каждую языковую модель, действуют год, карта не нужна — для аккаунта, прошедшего проверку личности Tencent Cloud.</p>
+        <p class="pg-muted">💡 Используйте ID из столбца «调用参数» на странице моделей; для /v1/models нужен ключ. Для Claude Code задайте ANTHROPIC_BASE_URL=https://tokenhub.tencentmaas.com и ANTHROPIC_MODEL=hy3.</p>
+      </section>
+      <section class="pg-card"><h2>Бесплатные модели (ID для запроса)</h2><div class="pg-models"><code class="pg-mchip">kimi-k3</code><code class="pg-mchip">glm-5.3</code><code class="pg-mchip">hy3</code><code class="pg-mchip">minimax-m3</code></div></section>
+      <section class="pg-card"><h2>Лимиты и условия</h2><p class="pg-pre">Заявленный промопакет: 1 000 000 токенов один раз на аккаунт на модель (действует 1 год).
+
+Акция действует по 31 декабря 2026 года. Пакеты выбираются по модели или начисляются при первом вызове; в одном из примечаний сказано, что модели делят квоту аккаунта, поэтому уточните охват в консоли. При исчерпании использование останавливается, если не включена постоплата. Проверка личности принимает резидентов материкового Китая, Гонконга, Макао и Тайваня; остальные документы направляют в международный сервис.</p></section>
+      <section class="pg-card"><h2>Что происходит с вашими данными</h2><p>✅ Провайдер заявляет, что не обучает модели на ваших данных.</p><blockquote class="pg-quote">««Нет: мы очень серьёзно относимся к защите вашей конфиденциальности, не используем ваши данные вне оказания услуг и тем более не используем их для обучения».» — <a href="https://cloud.tencent.com/document/product/1823/130104" target="_blank" rel="noopener">источник</a></blockquote></section>
+      <section class="pg-card">
+        <h2>Пошаговая инструкция: как получить ключ и подключить</h2>
+        <ol class="pg-steps"><li>Открой <a href="https://cloud.tencent.com/document/product/1823" target="_blank" rel="noopener">cloud.tencent.com</a> и зарегистрируйся — карта не нужна.</li><li>Создай API-ключ: <a href="https://console.cloud.tencent.com/tokenhub/apikey" target="_blank" rel="noopener">console.cloud.tencent.com → раздел ключей</a>. Скопируй ключ (обычно показывается один раз).</li><li>Сохрани ключ в переменную окружения:<span class="pg-kvline pg-kv">setx FREEAPI_TENCENT_TOKENHUB "твой_ключ"
+# Linux/macOS:
+# export FREEAPI_TENCENT_TOKENHUB="твой_ключ"</span></li><li>Добавь провайдера в <code>opencode.json</code> (блок справа, кнопка «Скопировать конфиг»), перезапусти OpenCode и выбери модель в <code>/models</code>.</li><li>Проверь работу (вместо <code>$KEY</code> подставь ключ):<pre class="pg-kv">curl https://tokenhub.tencentmaas.com/v1/chat/completions \
+  -H &quot;Authorization: Bearer $KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{&quot;model&quot;:&quot;kimi-k3&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Привет&quot;}]}&#39;</pre></li><li>Для Claude Code: задай <code>ANTHROPIC_BASE_URL=https://tokenhub.tencentmaas.com</code> и <code>ANTHROPIC_AUTH_TOKEN=&lt;ключ&gt;</code> — и запускай <code>claude</code>.</li><li>Готово. Следи за остатком лимита в кабинете провайдера — у бесплатных тарифов квоты небольшие.</li></ol>
+      </section>
+      <section class="pg-card"><h2>Похожие бесплатные сервисы</h2><div class="pg-related"><a class="pg-rel" href="groq-free.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">9.4</span> Groq</span><span class="pg-rel-cat">API с бесплатным тарифом</span></a><a class="pg-rel" href="google-ai-studio.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">9.3</span> Google AI Studio (Gemini API)</span><span class="pg-rel-cat">API с бесплатным тарифом</span></a><a class="pg-rel" href="alibaba-model-studio.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">9.2</span> Alibaba Cloud Model Studio (DashScope, international)</span><span class="pg-rel-cat">API с бесплатным тарифом</span></a><a class="pg-rel" href="nvidia-nim.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">9.1</span> NVIDIA NIM (build.nvidia.com)</span><span class="pg-rel-cat">API с бесплатным тарифом</span></a></div></section>
+      
+    </div>
+    <aside class="pg-side">
+      <section class="pg-card">
+        <h2>Подключение</h2>
+        <div class="pg-label">Base URL (OpenAI-совместимый)</div>
+        <div class="pg-kvrow"><code>https://tokenhub.tencentmaas.com/v1</code><button class="pg-copy" data-copy="https://tokenhub.tencentmaas.com/v1">копир.</button></div>
+        
+        <div class="pg-label" style="margin-top:12px">Anthropic-совместимый (Claude Code)</div><div class="pg-kvrow"><code>https://tokenhub.tencentmaas.com</code><button class="pg-copy" data-copy="https://tokenhub.tencentmaas.com">копир.</button></div>
+        <div class="pg-auth">Авторизация: <code>Authorization: Bearer &lt;ключ&gt;</code></div>
+      </section>
+      <section class="pg-card">
+        <h2>Конфиг для OpenCode</h2>
+        
+        <pre class="pg-kv">{
+  &quot;provider&quot;: {
+    &quot;tencent-tokenhub&quot;: {
+      &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
+      &quot;name&quot;: &quot;Tencent Cloud TokenHub&quot;,
+      &quot;options&quot;: {
+        &quot;baseURL&quot;: &quot;https://tokenhub.tencentmaas.com/v1&quot;,
+        &quot;apiKey&quot;: &quot;{env:FREEAPI_TENCENT_TOKENHUB}&quot;
+      },
+      &quot;models&quot;: {
+        &quot;kimi-k3&quot;: {
+          &quot;name&quot;: &quot;kimi-k3&quot;
+        },
+        &quot;glm-5.3&quot;: {
+          &quot;name&quot;: &quot;glm-5.3&quot;
+        },
+        &quot;hy3&quot;: {
+          &quot;name&quot;: &quot;hy3&quot;
+        },
+        &quot;minimax-m3&quot;: {
+          &quot;name&quot;: &quot;minimax-m3&quot;
+        }
+      }
+    }
+  }
+}</pre>
+        <div class="pg-copyrow">
+          <button class="pg-btn primary" data-copy="{
+  &quot;provider&quot;: {
+    &quot;tencent-tokenhub&quot;: {
+      &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
+      &quot;name&quot;: &quot;Tencent Cloud TokenHub&quot;,
+      &quot;options&quot;: {
+        &quot;baseURL&quot;: &quot;https://tokenhub.tencentmaas.com/v1&quot;,
+        &quot;apiKey&quot;: &quot;{env:FREEAPI_TENCENT_TOKENHUB}&quot;
+      },
+      &quot;models&quot;: {
+        &quot;kimi-k3&quot;: {
+          &quot;name&quot;: &quot;kimi-k3&quot;
+        },
+        &quot;glm-5.3&quot;: {
+          &quot;name&quot;: &quot;glm-5.3&quot;
+        },
+        &quot;hy3&quot;: {
+          &quot;name&quot;: &quot;hy3&quot;
+        },
+        &quot;minimax-m3&quot;: {
+          &quot;name&quot;: &quot;minimax-m3&quot;
+        }
+      }
+    }
+  }
+}">Скопировать конфиг</button>
+          <a class="pg-btn" href="../index.html#p/tencent-tokenhub">Все параметры</a>
+        </div>
+        <div class="pg-label" style="margin-top:12px">Команда для ключа</div>
+        <div class="pg-kvrow"><code>setx FREEAPI_TENCENT_TOKENHUB "твой_ключ"</code><button class="pg-copy" data-copy="setx FREEAPI_TENCENT_TOKENHUB &quot;твой_ключ&quot;">копир.</button></div>
+        <p class="pg-muted" style="margin-top:10px">Вставь блок в <code>opencode.json</code> в объект <code>"provider"</code>, перезапусти OpenCode и выбери модель в <code>/models</code>.</p>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="pg-foot">
+  <div>Источники: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/" target="_blank" rel="noopener">awesome-free-ai-coding</a>. Данные проверены 2026-12-23; лимиты и бесплатные модели меняются — сверяйся с сайтом провайдера.</div>
+  <div>Оценка репутации и полноты данных — эвристика FreeAPIs (3–10), не гарантия бесперебойности. Бесплатные тарифы часто означают, что запросы могут использовать для обучения: не отправляй пароли, ключи и конфиденциальный код.</div>
+  <div><a href="../index.html">← Все бесплатные API</a> · <a href="../recipes.html">Рецепты</a> · <a href="../rating.html">Методика рейтинга</a> · <a href="../legal.html">Правовая информация</a></div>
+</footer>
+<div class="pg-toast" id="pg-toast">Скопировано</div>
+<script>
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('[data-copy]');
+  if (!b) return;
+  var text = b.getAttribute('data-copy');
+  function done() { var t = document.getElementById('pg-toast'); t.classList.add('show'); clearTimeout(window.__pt); window.__pt = setTimeout(function () { t.classList.remove('show'); }, 1500); }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function () { fallback(); }); } else { fallback(); }
+  function fallback() { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
+});
+document.querySelectorAll('.pg-health').forEach(function (box) {
+  var btns = box.querySelectorAll('.pg-hbtn');
+  var blocks = box.querySelectorAll('.pg-hblock');
+  btns.forEach(function (b) { b.addEventListener('click', function () {
+    var l = b.getAttribute('data-hlang');
+    btns.forEach(function (x) { x.classList.toggle('on', x === b); });
+    blocks.forEach(function (bl) { bl.style.display = bl.getAttribute('data-hlang') === l ? '' : 'none'; });
+  }); });
+});
+</script>
+</body>
+</html>

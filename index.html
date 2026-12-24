@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeAPIs — бесплатные API для ИИ: каталог, рейтинг репутации и полноты данных, инструкции</title>
+<meta name="description" content="Каталог бесплатных LLM API: ключи, base URL, лимиты, рейтинг репутации и полноты данных, бонусы и готовые конфиги для OpenCode.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07090f">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root {
+    --bg: #07090f;
+    --bg2: #0d1018;
+    --panel: #10141f;
+    --panel2: #151a29;
+    --line: rgba(255,255,255,.085);
+    --line2: rgba(255,255,255,.16);
+    --text: #f1f4fa;
+    --muted: #9aa4ba;
+    --dim: #6c7690;
+    --blue: #6ea8fe;
+    --violet: #a78bfa;
+    --pink: #f472b6;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --grad: linear-gradient(135deg, #6ea8fe 0%, #a78bfa 55%, #f472b6 100%);
+    --radius: 20px;
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    --ease: cubic-bezier(.2,.8,.2,1);
+    --glass: linear-gradient(140deg, rgba(255,255,255,.095), rgba(255,255,255,.028) 42%, rgba(255,255,255,.05));
+    --glass-border: rgba(255,255,255,.11);
+    --glass-shadow: inset 0 1px 0 rgba(255,255,255,.17), inset 0 -1px 0 rgba(255,255,255,.04), 0 22px 55px rgba(0,0,0,.38);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  /* ---- liquid background ---- */
+  .liquids { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+  .liquids span { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .5; will-change: transform; }
+  .liquids span:nth-child(1) { width: 640px; height: 640px; left: -140px; top: -200px; background: radial-gradient(circle at 35% 35%, #3b82f6, transparent 66%); animation: liq1 24s ease-in-out infinite alternate; }
+  .liquids span:nth-child(2) { width: 580px; height: 580px; right: -150px; top: 40px; background: radial-gradient(circle at 60% 40%, #8b5cf6, transparent 66%); animation: liq2 28s ease-in-out infinite alternate; }
+  .liquids span:nth-child(3) { width: 540px; height: 540px; left: 36%; top: 44%; background: radial-gradient(circle at 50% 50%, #ec4899, transparent 64%); opacity: .3; animation: liq3 32s ease-in-out infinite alternate; }
+  .liquids span:nth-child(4) { width: 460px; height: 460px; left: 8%; top: 62%; background: radial-gradient(circle at 50% 50%, #22d3ee, transparent 64%); opacity: .26; animation: liq4 26s ease-in-out infinite alternate; }
+  @keyframes liq1 { to { transform: translate(140px, 110px) scale(1.16); } }
+  @keyframes liq2 { to { transform: translate(-120px, 160px) scale(1.1); } }
+  @keyframes liq3 { to { transform: translate(-90px, -130px) scale(1.22); } }
+  @keyframes liq4 { to { transform: translate(110px, -80px) scale(1.14); } }
+
+  ::selection { background: rgba(110,168,254,.35); }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { font-family: var(--mono); font-size: .92em; background: rgba(110,168,254,.1); padding: 1px 5px; border-radius: 5px; color: #cfe0ff; overflow-wrap: anywhere; }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+
+  /* liquid glass primitives */
+  .glass, .panel, .modal, .sp, .dock, .term, .kpi, .top-card, .bonus-card, .card {
+    background: var(--glass);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* scroll progress */
+  .progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: var(--grad); z-index: 80; transition: width .08s linear; box-shadow: 0 0 12px rgba(110,168,254,.8); }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: linear-gradient(180deg, rgba(12,15,25,.72), rgba(8,10,16,.55));
+    backdrop-filter: blur(26px) saturate(190%); -webkit-backdrop-filter: blur(26px) saturate(190%);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    box-shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 10px 40px rgba(0,0,0,.25);
+  }
+  .topbar-in { display: flex; align-items: center; gap: 14px; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.02em; font-size: 17px; color: var(--text); }
+  .logo:hover { text-decoration: none; }
+  .logo-mark { width: 31px; height: 31px; border-radius: 10px; background: var(--grad); display: grid; place-items: center; color: #07090f; font-weight: 800; font-size: 14px; box-shadow: 0 4px 16px rgba(110,168,254,.4), inset 0 1px 0 rgba(255,255,255,.5); }
+  .logo em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nav { display: flex; gap: 2px; margin-left: 8px; }
+  .nav a { color: var(--muted); font-size: 13.5px; padding: 7px 11px; border-radius: 10px; white-space: nowrap; transition: all .15s ease; }
+  .nav a:hover { color: var(--text); background: rgba(255,255,255,.07); box-shadow: inset 0 1px 0 rgba(255,255,255,.1); text-decoration: none; }
+  .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .pill-count { font-size: 12.5px; color: var(--muted); border: 1px solid var(--glass-border); background: rgba(255,255,255,.04); padding: 5px 11px; border-radius: 999px; white-space: nowrap; backdrop-filter: blur(12px); }
+  .sp-trigger {
+    display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--glass-border);
+    background: linear-gradient(140deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+    color: var(--muted); border-radius: 999px; padding: 6px 8px 6px 12px; font: 400 13px var(--font); cursor: pointer; transition: all .16s ease;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .sp-trigger:hover { color: var(--text); border-color: rgba(110,168,254,.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 3px rgba(110,168,254,.1); }
+  .sp-trigger kbd { font: 600 11px var(--mono); color: var(--dim); border: 1px solid var(--line2); border-radius: 6px; padding: 2px 6px; background: rgba(0,0,0,.28); }
+  .lang-switch {
+    display: inline-flex; padding: 3px; border-radius: 999px; gap: 2px;
+    background: linear-gradient(140deg, rgba(255,255,255,.1), rgba(255,255,255,.03));
+    border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.2);
+    backdrop-filter: blur(18px) saturate(180%);
+  }
+  .lang-switch button {
+    border: 0; background: transparent; color: var(--muted); font: 700 11.5px var(--font); letter-spacing: .03em;
+    padding: 5px 10px; border-radius: 999px; cursor: pointer; transition: all .18s var(--ease);
+  }
+  .lang-switch button:hover { color: var(--text); }
+  .lang-switch button.on { background: var(--grad); color: #07090f; box-shadow: 0 4px 14px rgba(110,168,254,.4), inset 0 1px 0 rgba(255,255,255,.5); }
+  @media (max-width: 1100px) { .nav { display: none; } }
+  @media (max-width: 820px) { .pill-count { display: none; } .sp-trigger .sp-label { display: none; } }
+  @media (max-width: 560px) { #btn-guide { display: none; } }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    border: 1px solid var(--glass-border);
+    background: linear-gradient(140deg, rgba(255,255,255,.1), rgba(255,255,255,.03));
+    color: var(--text); border-radius: 12px; padding: 9px 14px; font: 500 13.5px/1.2 var(--font); cursor: pointer;
+    transition: all .18s var(--ease); text-decoration: none; white-space: nowrap; position: relative; overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 4px 14px rgba(0,0,0,.18);
+    backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
+  }
+  .btn:hover { border-color: rgba(110,168,254,.55); background: linear-gradient(140deg, rgba(110,168,254,.2), rgba(255,255,255,.05)); text-decoration: none; transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 10px 24px rgba(0,0,0,.28); }
+  .btn:active { transform: translateY(0) scale(.98); }
+  .btn.primary { background: var(--grad); border: 0; color: #07090f; font-weight: 700; box-shadow: 0 10px 28px rgba(110,168,254,.32), inset 0 1px 0 rgba(255,255,255,.55); }
+  .btn.primary:hover { filter: brightness(1.08); background: var(--grad); }
+  .btn.primary::after { content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.5), transparent); transform: skewX(-18deg); transition: left .55s ease; }
+  .btn.primary:hover::after { left: 130%; }
+  .btn.ghost { background: rgba(255,255,255,.025); color: var(--muted); border-color: transparent; box-shadow: none; }
+  .btn.ghost:hover { color: var(--text); background: rgba(255,255,255,.07); border-color: var(--glass-border); }
+  .btn.sm { padding: 6px 10px; font-size: 12.5px; border-radius: 10px; }
+  .btn:disabled { opacity: .35; cursor: not-allowed; }
+  .btn.on { border-color: rgba(52,211,153,.55); color: #9af2cf; background: linear-gradient(140deg, rgba(52,211,153,.2), rgba(52,211,153,.06)); }
+
+  /* ---------- hero ---------- */
+  .hero { display: grid; grid-template-columns: 1.12fr .88fr; gap: 46px; align-items: center; padding: 74px 0 46px; }
+  .hero > * { min-width: 0; }
+  .hero-copy { min-width: 0; max-width: 100%; }
+  .hero-copy > * { animation: rise .75s var(--ease) both; }
+  .hero-copy > *:nth-child(1) { animation-delay: .02s; } .hero-copy > *:nth-child(2) { animation-delay: .08s; }
+  .hero-copy > *:nth-child(3) { animation-delay: .15s; } .hero-copy > *:nth-child(4) { animation-delay: .22s; }
+  .hero-copy > *:nth-child(5) { animation-delay: .3s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .hero-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); border: 1px solid var(--glass-border); background: linear-gradient(140deg, rgba(255,255,255,.09), rgba(255,255,255,.025)); padding: 6px 13px; border-radius: 999px; backdrop-filter: blur(16px); box-shadow: inset 0 1px 0 rgba(255,255,255,.16); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(52,211,153,.15); animation: pulse 2.4s infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 3px rgba(52,211,153,.18); } 50% { box-shadow: 0 0 0 6px rgba(52,211,153,.04); } }
+  .hero h1 { margin: 20px 0 16px; font-size: clamp(36px, 4.9vw, 64px); line-height: 1.03; letter-spacing: -.04em; font-weight: 800; }
+  .hero h1 .grad { background: linear-gradient(120deg, #6ea8fe, #a78bfa 45%, #f472b6 75%, #6ea8fe); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 7s linear infinite; }
+  @keyframes shimmer { to { background-position: 220% 0; } }
+  .hero p.lead { color: var(--muted); font-size: 17.5px; line-height: 1.62; max-width: 590px; margin: 0 0 28px; }
+  .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 34px; }
+  .hero-cta .btn { padding: 13px 20px; font-size: 14.5px; border-radius: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .kpi { border-radius: 16px; padding: 14px 15px; transition: border-color .15s ease, transform .15s ease; }
+  .kpi:hover { border-color: var(--line2); transform: translateY(-2px); }
+  .kpi b { display: block; font-size: 26px; letter-spacing: -.035em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kpi span { font-size: 12px; color: var(--dim); }
+  .kpi-health { grid-column: 1 / -1; min-width: 0; }
+  .kpi-health span { display: flex; flex-wrap: wrap; gap: 2px 12px; line-height: 1.5; overflow-wrap: anywhere; }
+  .kpi-health b { display: inline-block; margin-right: 6px; vertical-align: baseline; }
+
+  .term-wrap { position: relative; min-width: 0; max-width: 100%; animation: rise .85s var(--ease) .2s both; }
+  .term-wrap::before { content: ""; position: absolute; inset: -34px -22px; background: radial-gradient(closest-side, rgba(110,168,254,.28), rgba(167,139,250,.16) 50%, transparent 76%); filter: blur(34px); z-index: -1; pointer-events: none; }
+  .term { border-radius: 22px; overflow: hidden; transform: perspective(1300px) rotateY(-5deg) rotateX(2deg); transition: transform .55s var(--ease); background: linear-gradient(150deg, rgba(255,255,255,.09), rgba(255,255,255,.02) 40%, rgba(255,255,255,.045)); backdrop-filter: blur(26px) saturate(190%); border: 1px solid rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 40px 100px rgba(0,0,0,.55), 0 0 0 1px rgba(110,168,254,.08); }
+  .term:hover { transform: perspective(1300px) rotateY(-1deg) rotateX(0); }
+  .term-head { display: flex; align-items: center; gap: 7px; padding: 12px 15px; border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03); }
+  .term-head i { width: 11px; height: 11px; border-radius: 50%; display: block; box-shadow: inset 0 1px 0 rgba(255,255,255,.4); }
+  .term-head span { margin-left: 8px; font: 500 11.5px var(--mono); color: var(--dim); }
+  .term pre { margin: 0; padding: 18px 20px 22px; font: 12.5px/1.7 var(--mono); color: #c9d4ea; overflow-x: auto; background: rgba(6,8,14,.42); }
+  .tk-key { color: #7dd3fc; } .tk-str { color: #86efac; } .tk-p { color: #a78bfa; } .tk-c { color: #5f6a86; }
+
+  /* ---------- reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- section headers ---------- */
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 54px 0 16px; flex-wrap: wrap; }
+  .sec-head h2 { margin: 0; font-size: clamp(21px, 2.2vw, 27px); letter-spacing: -.03em; font-weight: 800; }
+  .sec-head .sub { color: var(--dim); font-size: 13.5px; margin-top: 4px; max-width: 660px; }
+
+  /* ---------- bento leaders ---------- */
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(112px, auto); gap: 12px; }
+  .top-card {
+    position: relative; border-radius: 18px; padding: 15px 16px; cursor: pointer;
+    transition: all .24s var(--ease); overflow: hidden; display: flex; flex-direction: column; gap: 0;
+  }
+  .top-card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(420px 200px at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.16), transparent 70%); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+  .top-card:hover { border-color: var(--line2); transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 26px 54px rgba(0,0,0,.45); }
+  .top-card:hover::before { opacity: 1; }
+  .top-card .rank { position: absolute; top: 13px; right: 15px; font: 800 13px var(--font); color: var(--dim); letter-spacing: .02em; }
+  .top-card .tname { font-weight: 700; font-size: 14.5px; line-height: 1.25; margin: 10px 0 2px; padding-right: 26px; letter-spacing: -.01em; }
+  .top-card .tcat { font-size: 11.5px; color: var(--dim); }
+  .top-card .tscore { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 12px; }
+  .bar { height: 5px; flex: 1; border-radius: 999px; background: rgba(255,255,255,.09); overflow: hidden; box-shadow: inset 0 1px 1px rgba(0,0,0,.3); }
+  .bar i { display: block; height: 100%; border-radius: 999px; background: var(--grad); transition: width .8s var(--ease); box-shadow: 0 0 10px rgba(110,168,254,.5); }
+  .score-num { font: 700 13px var(--mono); }
+  .top-card:first-child { grid-column: span 2; grid-row: span 2; padding: 24px 26px; background: linear-gradient(150deg, rgba(96,130,220,.28), rgba(255,255,255,.03) 46%, rgba(167,139,250,.22)); }
+  .top-card:first-child .tname { font-size: 25px; margin-top: 18px; letter-spacing: -.03em; }
+  .top-card:first-child .tcat { font-size: 13px; }
+  .top-card:first-child .avatar { width: 46px; height: 46px; flex-basis: 46px; font-size: 20px; border-radius: 14px; }
+  .top-card:first-child .tscore { padding-top: 18px; }
+  .top-card:first-child .big { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+  .top-card:first-child .big b { font: 800 40px/1 var(--font); letter-spacing: -.04em; }
+  .top-card:first-child .big span { font-size: 13px; color: var(--muted); line-height: 1.35; }
+  .top-card:first-child .t-cta { margin-top: 18px; display: inline-flex; align-items: center; gap: 6px; color: #cfe0ff; font-weight: 600; font-size: 13.5px; }
+  .top-card .t-metrics { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  @media (max-width: 1020px) { .bento { grid-template-columns: repeat(2, 1fr); } .top-card:first-child { grid-column: span 2; grid-row: auto; } }
+  @media (max-width: 560px) { .bento { grid-template-columns: 1fr; } .top-card:first-child { grid-column: auto; } }
+
+  /* ---------- bonuses strip ---------- */
+  .bonus-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .bonus-card {
+    position: relative; display: flex; gap: 13px; align-items: flex-start; text-align: left;
+    background: linear-gradient(150deg, rgba(251,191,36,.16), rgba(255,255,255,.03) 46%, rgba(244,114,182,.1));
+    border-radius: 18px; padding: 16px; cursor: pointer; transition: all .22s var(--ease); color: var(--text); font: inherit;
+  }
+  .bonus-card:hover { border-color: rgba(251,191,36,.5); transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 24px 50px rgba(0,0,0,.42); }
+  .bonus-ico { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 13px; display: grid; place-items: center; font-size: 20px; background: linear-gradient(140deg, rgba(251,191,36,.3), rgba(244,114,182,.2)); border: 1px solid rgba(255,255,255,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.3); backdrop-filter: blur(10px); }
+  .bonus-card .bname { font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
+  .bonus-card .btext { font-size: 12.5px; color: var(--muted); margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .bonus-card .bmore { font-size: 12.5px; color: #ffe1a1; margin-top: 7px; font-weight: 600; }
+  @media (max-width: 960px) { .bonus-strip { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) { .bonus-strip { grid-template-columns: 1fr; } }
+
+  /* ---------- controls ---------- */
+  .panel { border-radius: 20px; padding: 12px; }
+  .controls { position: sticky; top: 64px; z-index: 30; margin-bottom: 16px; box-shadow: inset 0 1px 0 rgba(255,255,255,.17), 0 16px 40px rgba(0,0,0,.35); }
+  .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .search-wrap { position: relative; flex: 1 1 320px; }
+  .search-wrap svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--dim); }
+  .search {
+    width: 100%; background: rgba(255,255,255,.055); border: 1px solid var(--glass-border); color: var(--text);
+    border-radius: 13px; padding: 11px 40px 11px 40px; font: 400 14.5px var(--font); outline: none; transition: all .15s ease;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.25), inset 0 -1px 0 rgba(255,255,255,.05);
+  }
+  .search::placeholder { color: var(--dim); }
+  .search:focus { border-color: rgba(110,168,254,.65); box-shadow: 0 0 0 3px rgba(110,168,254,.14), inset 0 1px 2px rgba(0,0,0,.2); background: rgba(255,255,255,.075); }
+  .kbd-hint { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font: 600 11px var(--mono); color: var(--dim); border: 1px solid var(--glass-border); border-radius: 6px; padding: 2px 6px; background: rgba(0,0,0,.2); }
+  select {
+    background: rgba(255,255,255,.055); border: 1px solid var(--glass-border); color: var(--text);
+    border-radius: 13px; padding: 11px 12px; font: 400 13.5px var(--font); outline: none; cursor: pointer;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.22), inset 0 -1px 0 rgba(255,255,255,.05);
+    max-width: 100%; min-width: 0;
+  }
+  .search-row select { flex: 0 1 auto; }
+  select:focus { border-color: rgba(110,168,254,.65); }
+  select option { background: #111521; color: var(--text); }
+  .chips { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(140deg, rgba(255,255,255,.075), rgba(255,255,255,.02)); border: 1px solid var(--glass-border); color: var(--muted);
+    border-radius: 999px; padding: 5px 11px; font-size: 12.5px; cursor: pointer; user-select: none;
+    transition: all .15s ease; box-shadow: inset 0 1px 0 rgba(255,255,255,.1); backdrop-filter: blur(12px);
+  }
+  .chip:hover { color: var(--text); border-color: var(--line2); }
+  .chip .n { font-size: 11px; color: var(--dim); font-family: var(--mono); }
+  .chip.on { background: linear-gradient(140deg, rgba(110,168,254,.28), rgba(110,168,254,.1)); border-color: rgba(110,168,254,.65); color: #e4efff; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 4px 14px rgba(110,168,254,.18); }
+  .chip.on .n { color: #b5d0f7; }
+  .chip.cat.on[data-cat="api"] { background: linear-gradient(140deg, rgba(52,211,153,.26), rgba(52,211,153,.08)); border-color: rgba(52,211,153,.6); color: #c9f9e7; }
+  .chip.cat.on[data-cat="aggregator"] { background: linear-gradient(140deg, rgba(167,139,250,.28), rgba(167,139,250,.08)); border-color: rgba(167,139,250,.65); color: #e8e0ff; }
+  .chip.cat.on[data-cat="agent"] { background: linear-gradient(140deg, rgba(251,191,36,.24), rgba(251,191,36,.08)); border-color: rgba(251,191,36,.6); color: #fff0cc; }
+  .chip.cat.on[data-cat="trial"] { background: linear-gradient(140deg, rgba(248,113,113,.24), rgba(248,113,113,.08)); border-color: rgba(248,113,113,.6); color: #ffe0e0; }
+  .chip.fav.on { background: linear-gradient(140deg, rgba(251,191,36,.26), rgba(251,191,36,.08)); border-color: rgba(251,191,36,.65); color: #fff0cc; }
+  .count-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 2px 2px 12px; flex-wrap: wrap; }
+  .count { color: var(--dim); font-size: 13px; }
+  .count-row .tools { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
+  /* ---------- grid & cards ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(352px, 1fr)); gap: 14px; }
+  .card {
+    position: relative; display: flex; flex-direction: column; gap: 11px; border-radius: var(--radius); padding: 17px;
+    transition: border-color .18s ease, transform .22s var(--ease), box-shadow .22s ease;
+    animation: cardIn .42s var(--ease) both; overflow: hidden;
+  }
+  .card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(460px 220px at var(--gx, 50%) var(--gy, -10%), rgba(255,255,255,.13), transparent 70%); opacity: 0; transition: opacity .28s ease; pointer-events: none; }
+  .card:hover::before { opacity: 1; }
+  .card > * { position: relative; }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .card:hover { border-color: var(--line2); transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 26px 54px rgba(0,0,0,.45); }
+  .card.is-fav { border-color: rgba(251,191,36,.42); }
+  .card.is-cfg { border-color: rgba(52,211,153,.45); }
+  .card-head { display: flex; align-items: flex-start; gap: 11px; }
+  .avatar {
+    width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; display: grid; place-items: center;
+    font-weight: 800; font-size: 17px; color: #07090f; background: linear-gradient(135deg, #a78bfa, #6ea8fe);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 4px rgba(0,0,0,.15), 0 4px 12px rgba(0,0,0,.25);
+  }
+  .card[data-cat="api"] .avatar { background: linear-gradient(135deg, #34d399, #22a6b3); }
+  .card[data-cat="agent"] .avatar { background: linear-gradient(135deg, #fbbf24, #f87171); }
+  .card[data-cat="trial"] .avatar { background: linear-gradient(135deg, #f87171, #c084fc); }
+  .name { font-weight: 700; font-size: 15.5px; line-height: 1.25; letter-spacing: -.01em; }
+  .cat { font-size: 12px; color: var(--dim); margin-top: 2px; }
+  .head-btns { margin-left: auto; display: flex; gap: 2px; flex: 0 0 auto; }
+  .iconact {
+    width: 30px; height: 30px; border-radius: 9px; border: 1px solid transparent; background: transparent;
+    color: var(--dim); cursor: pointer; font-size: 16px; line-height: 1; display: grid; place-items: center; transition: all .15s ease;
+  }
+  .iconact:hover { color: var(--text); background: rgba(255,255,255,.08); border-color: var(--glass-border); }
+  .iconact.fav.on { color: var(--amber); }
+  .iconact.cfg.on { color: var(--green); background: rgba(52,211,153,.12); border-color: rgba(52,211,153,.4); }
+
+  .reliability { display: flex; align-items: center; gap: 9px; background: rgba(6,8,14,.42); border: 1px solid var(--glass-border); border-radius: 12px; padding: 8px 11px; box-shadow: inset 0 1px 2px rgba(0,0,0,.25); }
+  .score-badge { font: 700 12.5px var(--mono); padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+  .sc-green { color: #9af2cf; background: rgba(52,211,153,.14); }
+  .sc-blue { color: #bcd8ff; background: rgba(110,168,254,.15); }
+  .sc-amber { color: #ffe1a1; background: rgba(251,191,36,.14); }
+  .sc-red { color: #ffc1c1; background: rgba(248,113,113,.14); }
+  .quota-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.5px; background: rgba(110,168,254,.1); border: 1px solid rgba(110,168,254,.32); border-radius: 11px; padding: 7px 11px; color: #d9e8ff; }
+  .quota-line.none { background: rgba(255,255,255,.03); border-color: var(--glass-border); color: var(--dim); }
+  .quota-list { display: flex; flex-direction: column; gap: 6px; }
+  .quota-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; font-size: 13px; padding: 7px 11px; background: rgba(6,8,14,.42); border: 1px solid var(--glass-border); border-radius: 10px; color: var(--muted); }
+  .quota-row b { font-family: var(--mono); color: #cfe0ff; }
+  .quota-kind { margin-top: 8px; }
+  .quota-kind-head { font-size: 12px; color: var(--dim); margin-bottom: 5px; }
+  .rel-label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .rel-date { font-size: 11px; color: var(--dim); margin-left: auto; white-space: nowrap; }
+
+  .badges { display: flex; gap: 5px; flex-wrap: wrap; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; background: rgba(255,255,255,.025); }
+  .badge.good { border-color: rgba(52,211,153,.4); color: #9af2cf; background: rgba(52,211,153,.08); }
+  .badge.warn { border-color: rgba(251,191,36,.4); color: #ffe1a1; background: rgba(251,191,36,.08); }
+  .badge.bad { border-color: rgba(248,113,113,.4); color: #ffc1c1; background: rgba(248,113,113,.08); }
+  .badge.acc { border-color: rgba(110,168,254,.45); color: #c9e0ff; background: rgba(110,168,254,.09); }
+  .offering { color: var(--muted); font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .url-row { display: flex; align-items: center; gap: 8px; background: rgba(6,8,14,.5); border: 1px solid var(--glass-border); border-radius: 11px; padding: 7px 8px 7px 11px; box-shadow: inset 0 1px 2px rgba(0,0,0,.28); }
+  .url { font: 12px/1.45 var(--mono); color: #b9d4ff; overflow-wrap: anywhere; flex: 1; }
+  .url.none { color: var(--dim); font-family: var(--font); font-size: 12.5px; }
+  .copy-mini { background: rgba(255,255,255,.05); border: 1px solid var(--glass-border); color: var(--muted); border-radius: 8px; padding: 3px 8px; font: 500 11.5px var(--font); cursor: pointer; white-space: nowrap; transition: all .14s ease; }
+  .copy-mini:hover { color: var(--text); border-color: rgba(110,168,254,.6); background: rgba(110,168,254,.12); }
+  .models { display: flex; gap: 5px; flex-wrap: wrap; }
+  .mchip { font: 500 11.5px/1.35 var(--mono); background: rgba(6,8,14,.48); border: 1px solid var(--glass-border); color: #c7cfe0; padding: 2px 7px; border-radius: 7px; cursor: pointer; transition: all .14s ease; }
+  .mchip:hover { border-color: rgba(110,168,254,.65); color: #fff; background: rgba(110,168,254,.14); }
+  .limits { font-size: 12.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
+  .card-foot { display: flex; gap: 7px; margin-top: auto; padding-top: 4px; flex-wrap: wrap; }
+  .cfg-box { display: none; margin-top: 2px; }
+  .ph-warn { font-size: 12.5px; line-height: 1.5; color: #ffe1a1; background: rgba(251,191,36,.09); border: 1px solid rgba(251,191,36,.35); border-radius: 10px; padding: 7px 10px; margin: 0 0 7px; }
+  .ph-warn code { background: rgba(251,191,36,.16); color: #fff0cc; }
+  .pg-warn { font-size: 12.5px; line-height: 1.5; color: #ffe1a1; background: rgba(251,191,36,.09); border: 1px solid rgba(251,191,36,.35); border-radius: 10px; padding: 8px 11px; margin: 9px 0 0; }
+  .pg-warn code { background: rgba(251,191,36,.16); color: #fff0cc; }
+  .kv { background: rgba(5,7,12,.62); border: 1px solid var(--glass-border); border-radius: 11px; padding: 10px 12px; font: 12px/1.6 var(--mono); color: #cfe0ff; overflow-wrap: anywhere; white-space: pre-wrap; margin: 0; box-shadow: inset 0 1px 2px rgba(0,0,0,.3); }
+  .empty { text-align: center; color: var(--muted); padding: 70px 20px; font-size: 15px; }
+  .empty b { display: block; font-size: 18px; color: var(--text); margin-bottom: 6px; }
+
+  /* ---------- modal ---------- */
+  .overlay { position: fixed; inset: 0; background: rgba(3,5,9,.62); backdrop-filter: blur(8px); z-index: 60; display: none; align-items: flex-start; justify-content: center; padding: 4vh 16px; overflow-y: auto; }
+  .overlay.open { display: flex; }
+  .modal {
+    border-radius: 24px; max-width: 840px; width: 100%; padding: 0; position: relative;
+    max-height: 92vh; overflow-y: auto; animation: pop .24s var(--ease);
+    background: linear-gradient(160deg, rgba(34,42,68,.78), rgba(12,15,25,.86) 50%, rgba(26,30,52,.8));
+  }
+  .modal.wide { max-width: 1020px; }
+  @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+  .modal-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; gap: 13px; padding: 20px 22px 14px; background: rgba(20,25,42,.82); backdrop-filter: blur(22px) saturate(170%); border-bottom: 1px solid var(--glass-border); box-shadow: 0 1px 0 rgba(255,255,255,.06); }
+  .modal-head .avatar { width: 46px; height: 46px; flex-basis: 46px; font-size: 20px; border-radius: 14px; }
+  .modal-head h2 { margin: 0; font-size: 21px; letter-spacing: -.02em; line-height: 1.2; }
+  .modal-head .cat { margin-top: 3px; }
+  .mclose { margin-left: auto; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(255,255,255,.05); color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; transition: all .14s ease; }
+  .mclose:hover { color: #fff; border-color: rgba(110,168,254,.6); background: rgba(110,168,254,.14); }
+  .modal-body { padding: 18px 22px 22px; }
+  .sec { margin-top: 20px; }
+  .sec:first-child { margin-top: 0; }
+  .sec h3 { margin: 0 0 8px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--dim); font-weight: 700; }
+  .sec p { margin: 0 0 8px; }
+  .muted { color: var(--muted); }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: st; display: flex; flex-direction: column; gap: 10px; }
+  .steps li { counter-increment: st; position: relative; padding: 11px 13px 11px 46px; background: rgba(6,8,14,.42); border: 1px solid var(--glass-border); border-radius: 13px; font-size: 13.5px; box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .steps li::before {
+    content: counter(st); position: absolute; left: 11px; top: 10px; width: 24px; height: 24px; border-radius: 8px;
+    background: linear-gradient(140deg, rgba(110,168,254,.32), rgba(110,168,254,.12)); border: 1px solid rgba(110,168,254,.5); color: #e2eeff; font: 700 12px var(--mono);
+    display: grid; place-items: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .steps li .kv { margin-top: 8px; }
+  .steps li .row-btns { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .kv-line { margin-top: 8px; display: block; }
+  .rel-big { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .ring { width: 58px; height: 58px; border-radius: 50%; flex: 0 0 58px; display: grid; place-items: center; position: relative; filter: drop-shadow(0 4px 12px rgba(0,0,0,.35)); }
+  .ring::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: rgba(12,16,25,.92); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+  .ring b { position: relative; z-index: 1; font: 700 14px var(--mono); }
+  .rel-explain { font-size: 12.5px; color: var(--dim); line-height: 1.5; }
+  .modal-foot { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--glass-border); }
+
+  /* ---------- guide ---------- */
+  .guide p, .guide li { color: var(--muted); font-size: 14px; }
+  .guide h3 { margin: 22px 0 8px; font-size: 15.5px; color: var(--text); letter-spacing: 0; text-transform: none; }
+  .guide ol { padding-left: 20px; margin: 0 0 10px; }
+  .guide li { margin-bottom: 7px; }
+  .guide .kv { margin: 8px 0; }
+  .note { border-left: 3px solid var(--amber); background: rgba(251,191,36,.08); border-radius: 0 12px 12px 0; padding: 10px 13px; font-size: 13px; color: #f3e2b8; margin: 10px 0; }
+
+  /* ---------- compare table ---------- */
+  .cmp { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+  .cmp th, .cmp td { border-bottom: 1px solid var(--glass-border); padding: 10px 12px; text-align: left; vertical-align: top; }
+  .cmp th { color: var(--dim); font-weight: 600; font-size: 12px; white-space: nowrap; width: 150px; }
+  .cmp thead th { color: var(--text); font-size: 14px; border-bottom: 1px solid var(--line2); }
+  .cmp tr:last-child td, .cmp tr:last-child th { border-bottom: 0; }
+  .cmp-wrap { overflow-x: auto; border: 1px solid var(--glass-border); border-radius: 15px; background: rgba(6,8,14,.4); box-shadow: inset 0 1px 2px rgba(0,0,0,.28); }
+  .cmp .rm { background: transparent; border: 0; color: var(--dim); cursor: pointer; font-size: 16px; margin-left: 6px; }
+  .cmp .rm:hover { color: var(--red); }
+
+  /* ---------- dock / back-to-top ---------- */
+  .dock {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(140%);
+    display: flex; gap: 8px; align-items: center; padding: 8px;
+    border-radius: 20px; z-index: 45; transition: transform .32s var(--ease);
+    background: linear-gradient(140deg, rgba(40,50,82,.72), rgba(14,18,30,.82));
+  }
+  .dock.show { transform: translateX(-50%) translateY(0); }
+  .dock .btn { border-radius: 14px; }
+  .to-top {
+    position: fixed; right: 22px; bottom: 22px; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--glass-border); background: linear-gradient(140deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); color: var(--text); cursor: pointer;
+    display: grid; place-items: center; font-size: 17px; z-index: 44; opacity: 0; pointer-events: none;
+    transform: translateY(10px); transition: all .25s var(--ease); backdrop-filter: blur(18px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 10px 28px rgba(0,0,0,.35);
+  }
+  .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+  .to-top:hover { border-color: rgba(110,168,254,.6); }
+
+  /* ---------- spotlight ---------- */
+  .sp-overlay { position: fixed; inset: 0; background: rgba(3,5,9,.6); backdrop-filter: blur(10px); z-index: 70; display: none; justify-content: center; align-items: flex-start; padding: 12vh 16px 16px; }
+  .sp-overlay.open { display: flex; }
+  .sp { width: 100%; max-width: 640px; border-radius: 22px; overflow: hidden; animation: pop .2s var(--ease); background: linear-gradient(160deg, rgba(36,44,72,.82), rgba(12,15,25,.9)); }
+  .sp-row { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--glass-border); }
+  .sp-row svg { color: var(--dim); flex: 0 0 auto; }
+  .sp-input { flex: 1; background: transparent; border: 0; outline: none; color: var(--text); font: 500 16px var(--font); }
+  .sp-input::placeholder { color: var(--dim); }
+  .sp-esc { font: 600 11px var(--mono); color: var(--dim); border: 1px solid var(--glass-border); border-radius: 6px; padding: 2px 6px; background: rgba(0,0,0,.2); }
+  .sp-list { max-height: 56vh; overflow-y: auto; padding: 8px; }
+  .sp-sec { font-size: 10.5px; text-transform: uppercase; letter-spacing: .11em; color: var(--dim); padding: 9px 10px 4px; font-weight: 700; }
+  .sp-item { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; cursor: pointer; }
+  .sp-item.active, .sp-item:hover { background: linear-gradient(140deg, rgba(110,168,254,.24), rgba(110,168,254,.08)); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+  .sp-item .avatar { width: 28px; height: 28px; flex-basis: 28px; font-size: 12px; border-radius: 8px; }
+  .sp-item .ico { width: 28px; height: 28px; flex: 0 0 28px; border-radius: 9px; display: grid; place-items: center; background: rgba(255,255,255,.06); border: 1px solid var(--glass-border); font-size: 13px; }
+  .sp-item .sp-t { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sp-item .sp-d { font-size: 11.5px; color: var(--dim); margin-left: auto; white-space: nowrap; padding-left: 10px; }
+  .sp-empty { padding: 22px 14px; color: var(--dim); font-size: 13.5px; text-align: center; }
+
+  /* ---------- quiz ---------- */
+  .quiz-dots { display: flex; gap: 6px; margin-bottom: 14px; }
+  .quiz-dots i { width: 26px; height: 4px; border-radius: 999px; background: rgba(255,255,255,.12); }
+  .quiz-dots i.on { background: var(--grad); box-shadow: 0 0 10px rgba(110,168,254,.6); }
+  .quiz-q { font-size: 19px; font-weight: 700; letter-spacing: -.02em; margin: 4px 0 14px; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt {
+    display: flex; align-items: center; gap: 10px; text-align: left; width: 100%;
+    background: rgba(6,8,14,.42); border: 1px solid var(--glass-border); color: var(--text); border-radius: 13px;
+    padding: 13px 15px; font: 500 14px var(--font); cursor: pointer; transition: all .16s var(--ease);
+  }
+  .quiz-opt:hover { border-color: rgba(110,168,254,.6); background: rgba(110,168,254,.12); transform: translateX(3px); }
+  .quiz-opt .arrow { margin-left: auto; color: var(--dim); }
+  .quiz-res { display: flex; flex-direction: column; gap: 9px; }
+  .quiz-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: rgba(6,8,14,.42); border: 1px solid var(--glass-border); border-radius: 13px; }
+  .quiz-card .qc-main { min-width: 0; flex: 1; }
+  .quiz-card .qc-name { font-weight: 700; font-size: 14.5px; }
+  .quiz-card .qc-off { font-size: 12.5px; color: var(--dim); margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .quiz-card .qc-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+  /* ---------- footer & toast ---------- */
+  footer { margin-top: 50px; padding: 24px 0 110px; border-top: 1px solid var(--glass-border); color: var(--dim); font-size: 12.5px; line-height: 1.75; }
+  footer b { color: var(--muted); }
+  .toast { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(18px); background: linear-gradient(140deg, rgba(255,255,255,.95), rgba(230,236,250,.9)); color: #07090f; padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700; opacity: 0; pointer-events: none; transition: all .22s var(--ease); z-index: 100; box-shadow: 0 12px 34px rgba(0,0,0,.45), inset 0 1px 0 #fff; backdrop-filter: blur(12px); }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 1020px) {
+    .hero { grid-template-columns: 1fr; gap: 30px; padding-top: 40px; }
+    .term { transform: none; }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 14px; }
+    .term-wrap::before { inset: -22px 0; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .controls { top: 64px; margin-left: -14px; margin-right: -14px; border-radius: 0; border-left: 0; border-right: 0; }
+    .search-row select { width: 100%; }
+    .grid { grid-template-columns: 1fr; }
+    .kbd-hint { display: none; }
+    .modal-head { padding: 16px 16px 12px; }
+    .modal-body { padding: 16px; }
+    .to-top { right: 14px; bottom: 78px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="liquids" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="progress" id="progress"></div>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#top"><span class="logo-mark">F</span>Free<em>APIs</em></a>
+    <nav class="nav">
+      <a href="#catalog" data-i18n="nav.catalog">Каталог</a>
+      <a href="#leaders" data-i18n="nav.leaders">Лидеры</a>
+      <a href="#bonuses" data-i18n="nav.bonuses">Бонусы</a>
+      <a href="recipes.html" data-i18n="nav.recipes">Рецепты</a>
+      <a href="rating.html" data-i18n="nav.method">Методика</a>
+      <a href="changes.html" data-i18n="nav.changes">Изменения</a>
+      <a href="#" id="nav-guide" data-i18n="nav.guide">Гайд</a>
+    </nav>
+    <div class="topbar-right">
+      <span class="pill-count" id="pill-count"></span>
+      <div class="lang-switch" id="lang-switch" role="group" aria-label="Language">
+        <button data-lang="ru">RU</button><button data-lang="en">EN</button>
+      </div>
+      <button class="sp-trigger" id="sp-open" title="Ctrl+K">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sp-label" data-i18n="searchShort">Поиск</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="btn sm" id="btn-guide" data-i18n="guideBtn">Как подключить</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="hero-pill"><span class="dot"></span> <span id="hero-pill-text" data-i18n="hero.pill">Данные проверены</span></span>
+      <h1 data-i18n-html="hero.h1">Все <span class="grad">бесплатные AI API</span><br>в одном месте</h1>
+      <p class="lead" data-i18n="hero.lead"></p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#catalog" data-i18n="hero.cta1">Открыть каталог ↓</a>
+        <button class="btn" id="btn-quiz" data-i18n="hero.cta3">🎯 Подобрать API</button>
+        <button class="btn" id="btn-guide-2" data-i18n="hero.cta2">Подключить за 3 минуты</button>
+      </div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <div class="term-wrap" aria-hidden="true">
+      <div class="term">
+        <div class="term-head">
+          <i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i>
+          <span>opencode.json</span>
+        </div>
+<pre><span class="tk-p">{</span>
+  <span class="tk-key">"provider"</span>: <span class="tk-p">{</span>
+    <span class="tk-key">"tokenharbor"</span>: <span class="tk-p">{</span>
+      <span class="tk-key">"npm"</span>: <span class="tk-str">"@ai-sdk/openai-compatible"</span>,
+      <span class="tk-key">"options"</span>: <span class="tk-p">{</span>
+        <span class="tk-key">"baseURL"</span>: <span class="tk-str">"https://tokenharbor.ai/v1"</span>,
+        <span class="tk-key">"apiKey"</span>: <span class="tk-str">"{env:FREEAPI_TOKEN_HARBOR}"</span>
+      <span class="tk-p">}</span>,
+      <span class="tk-key">"models"</span>: <span class="tk-p">{</span>
+        <span class="tk-key">"deepseek-v4.1-flash:free"</span>: <span class="tk-p">{</span> <span class="tk-key">"name"</span>: <span class="tk-str">"DeepSeek V4.1 Flash"</span> <span class="tk-p">}</span>
+      <span class="tk-p">}</span>
+    <span class="tk-p">}</span>
+  <span class="tk-p">}</span>
+<span class="tk-p">}</span>
+<span class="tk-c" data-i18n="hero.termComment">// + setx FREEAPI_TOKEN_HARBOR "твой_ключ"
+// перезапусти OpenCode → /models → готово</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-head reveal" id="leaders">
+    <div>
+      <h2 data-i18n="leaders.title"></h2>
+      <div class="sub" data-i18n="leaders.sub"></div>
+    </div>
+  </div>
+  <div class="bento reveal" id="top-strip"></div>
+
+  <div class="sec-head reveal" id="bonuses">
+    <div>
+      <h2 data-i18n="bonuses.title"></h2>
+      <div class="sub" data-i18n="bonuses.sub"></div>
+    </div>
+    <button class="btn sm" id="all-bonuses" data-i18n="bonuses.all"></button>
+  </div>
+  <div class="bonus-strip reveal" id="bonus-strip"></div>
+
+  <div class="sec-head reveal" id="catalog">
+    <div>
+      <h2 data-i18n="catalog.title"></h2>
+      <div class="sub" data-i18n="catalog.sub"></div>
+    </div>
+  </div>
+
+  <div class="panel controls">
+    <div class="search-row">
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="search" id="q" type="search" data-i18n-ph="controls.placeholder" autocomplete="off">
+        <span class="kbd-hint">/</span>
+      </div>
+      <select id="sort">
+        <option value="score" data-i18n="sorts.score"></option>
+        <option value="req" data-i18n="sorts.req"></option>
+        <option value="tok" data-i18n="sorts.tok"></option>
+        <option value="rank" data-i18n="sorts.rank"></option>
+        <option value="models" data-i18n="sorts.models"></option>
+        <option value="name" data-i18n="sorts.name"></option>
+        <option value="check" data-i18n="sorts.check"></option>
+      </select>
+    </div>
+    <div class="chips" id="cats"></div>
+    <div class="chips" id="flags"></div>
+  </div>
+
+  <div class="count-row">
+    <div class="count" id="count"></div>
+    <div class="tools">
+      <button class="btn sm ghost" id="quiz-btn" data-i18n="tools.quiz"></button>
+      <button class="btn sm ghost" id="share-btn" data-i18n="tools.share" title=""></button>
+      <button class="btn sm ghost" id="random-btn" data-i18n="tools.random" title=""></button>
+      <button class="btn sm ghost" id="csv-btn" data-i18n="tools.csv" title=""></button>
+      <button class="btn sm ghost" id="export-btn" data-i18n="tools.export" title=""></button>
+      <button class="btn sm ghost" id="reset" style="display:none" data-i18n="tools.reset"></button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none"><b data-i18n="empty.title"></b><span data-i18n="empty.text"></span></div>
+
+  <footer data-i18n-html="footer"></footer>
+</div>
+
+<!-- product modal -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+</div>
+
+<!-- spotlight / command palette -->
+<div class="sp-overlay" id="sp-overlay">
+  <div class="sp" role="dialog" aria-modal="true">
+    <div class="sp-row">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="sp-input" id="sp-input" type="text" data-i18n-ph="palette.placeholder" autocomplete="off">
+      <span class="sp-esc">Esc</span>
+    </div>
+    <div class="sp-list" id="sp-list"></div>
+  </div>
+</div>
+
+<!-- dock (config builder + compare) -->
+<div class="dock" id="dock">
+  <button class="btn primary sm" id="dock-cfg">⚙ <span data-i18n="dock.cfg"></span>: <span id="dock-cfg-n">0</span> <span data-i18n="dock.build"></span></button>
+  <button class="btn sm" id="dock-cmp">⇄ <span data-i18n="dock.cmp"></span>: <span id="dock-cmp-n">0</span></button>
+  <button class="btn sm ghost" id="dock-clear" data-i18n-title="dock.clear">✕</button>
+</div>
+<button class="to-top" id="to-top" data-i18n-title="toTop">↑</button>
+<div class="toast" id="toast"></div>
+
+<script src="urlsafe.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  const DATA = (window.FREE_APIS && window.FREE_APIS.entries) || [];
+  const HEALTH = (window.FREE_APIS && window.FREE_APIS.health) || {};
+  // Only http(s) links and relative paths of this site are allowed in href (urlsafe.js).
+  // If urlsafe.js failed to load, every dynamic href falls back to '#'.
+  const SAFE = window.FreeApisSafe || {
+    isSafeHref: () => false,
+    safeHref: (v, fb) => (fb === undefined ? '#' : fb),
+    outUrl: () => '#',
+  };
+  const outUrl = e => SAFE.outUrl(e);
+  const safeId = s => String(s == null ? '' : s).replace(/[^a-zA-Z0-9._-]/g, '');
+  const pageHref = id => 'p/' + encodeURIComponent(safeId(id)) + '.html';
+  // Escape for a double-quoted CSS attribute selector value built from data ids.
+  const cssEsc = v => String(v == null ? '' : v).replace(/["\\]/g, '\\$&');
+  const BY_ID = Object.fromEntries(DATA.map(e => [e.id, e]));
+  const CAT_LABEL = {
+    ru: { api: 'API с бесплатным тарифом', aggregator: 'Шлюз / агрегатор', agent: 'Агент / CLI', trial: 'Триал / бонус' },
+    en: { api: 'Free-tier API', aggregator: 'Gateway / aggregator', agent: 'Agent / CLI', trial: 'Trial / bonus' },
+  };
+  const CAT_ICON = { api: '⚡', aggregator: '🔀', agent: '🤖', trial: '🎁' };
+  const FLAG_DEFS = ['base', 'oai', 'anthro', 'ru', 'ru_ui', 'rub', 'nocard', 'noacct', 'notrain'];
+  const LS = { fav: 'freeapis_favs_v1', cfg: 'freeapis_cfg_v1', cmp: 'freeapis_cmp_v1', lang: 'freeapis_lang' };
+  const readLS = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? def : v; } catch (e) { return def; } };
+  const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+  let lang = 'ru';
+  try { const saved = localStorage.getItem(LS.lang); if (saved === 'en' || saved === 'ru') lang = saved; } catch (e) {}
+  const isRu = () => lang === 'ru';
+
+  /* ================= i18n ================= */
+  const I18N = {
+    ru: {
+      pageTitle: 'FreeAPIs — бесплатные API для ИИ: каталог, рейтинг репутации и полноты данных, инструкции',
+      nav: { catalog: 'Каталог', leaders: 'Лидеры', bonuses: 'Бонусы', recipes: 'Рецепты', method: 'Методика', changes: 'Изменения', guide: 'Гайд' },
+      searchShort: 'Поиск', guideBtn: 'Как подключить',
+      hero: {
+        pill: '',
+        h1: 'Все <span class="grad">бесплатные AI API</span><br>в одном месте',
+        lead: 'Ключи, base URL, лимиты, рейтинг репутации и полноты данных и пошаговые инструкции. Собери конфиг из нескольких провайдеров в один клик — и бесплатные модели уже работают в OpenCode, Cline или твоём коде.',
+        cta1: 'Открыть каталог ↓', cta2: 'Подключить за 3 минуты', cta3: '🎯 Подобрать API',
+        termComment: '// + setx FREEAPI_TOKEN_HARBOR "твой_ключ"\n// перезапусти OpenCode → /models → готово',
+      },
+      kpis: ['сервисов в каталоге', 'с готовым base URL', 'без карты', 'не обучаются на данных'],
+      leaders: {
+        title: '🏆 Лидеры по репутации и полноте данных',
+        sub: 'Оценка 3–10: репутация вендора, свежесть проверки, полнота данных и прозрачность политики. Нажми на карточку — откроется инструкция.',
+        'num1': 'из 10 возможных', cta: 'Как подключить →', modelsN: n => n + ' бесплатных моделей',
+      },
+      bonuses: {
+        title: '🎁 Бонусы и стартовые кредиты',
+        sub: 'Что дают бесплатно сразу после регистрации: пробные запросы, стартовые кредиты и акционные модели',
+        all: 'Все бонусы →', more: 'Подробнее и инструкция →',
+      },
+      catalog: {
+        title: 'Каталог бесплатных API',
+        sub: 'Клик по модели ищет её у всех провайдеров · «/» — поиск · «Ctrl+K» — командная палитра · ☆ — избранное · ＋ — добавить в сборку конфига',
+      },
+      controls: { placeholder: 'Поиск: DeepSeek, Gemini, ключ, бесплатно…' },
+      sorts: { score: 'Сортировка: по репутации и полноте данных', req: 'Сортировка: запросы в день (больше → меньше)', tok: 'Сортировка: токены в день (больше → меньше)', rank: 'По рекомендации реестра', models: 'Больше бесплатных моделей', name: 'По алфавиту', check: 'Сначала свежие проверки' },
+      quota: {
+        title: 'Дневные лимиты из реестра',
+        none: 'не указано',
+        upto: 'до ',
+        reqUnit: 'запросов/день', tokUnit: 'токенов/день',
+        reqKind: 'Запросы в день', tokKind: 'Токены в день',
+        note: 'Только дневные лимиты из поля quotas; разные единицы и периоды не смешиваются и не пересчитываются.',
+        scopes: {
+          account: 'на аккаунт', 'account-model': 'на модель в аккаунте', 'organization-model': 'на модель в организации',
+          organization: 'на организацию', key: 'на ключ', 'key-model': 'на модель на ключ', workspace: 'на рабочее пространство',
+          team: 'на команду', person: 'на человека', 'project-model': 'на модель в проекте', project: 'на проект',
+          ip: 'на IP-адрес', plan: 'на тариф', unspecified: 'на сервис', disputed: 'спорно (источники расходятся)',
+          endpoint: 'на эндпоинт', repository: 'на репозиторий'
+        },
+      },
+      cats: { all: 'Все', api: '⚡ API с бесплатным тарифом', aggregator: '🔀 Шлюзы', agent: '🤖 Агенты и CLI', trial: '🎁 Бонусы и триалы', fav: '★ Избранное' },
+      flags: { base: 'Есть base URL', oai: 'OpenAI-совместимый', anthro: 'Anthropic / Claude Code', ru: 'Без VPN из РФ', ru_ui: 'Русский интерфейс', rub: 'Оплата в рублях', nocard: 'Без карты', noacct: 'Без аккаунта', notrain: 'Не обучаются на данных' },
+      count: (n, t) => 'Показано ' + n + ' из ' + t,
+      tools: { quiz: '🎯 Подобрать API', share: '🔗 Поделиться', random: '🎲 Мне повезёт', csv: '⬇ CSV', export: '⬇ JSON', reset: 'Сбросить фильтры ✕', randomT: 'Случайный сервис', exportT: 'Скачать отфильтрованный список в JSON', csvT: 'Скачать список в CSV (Excel)', shareT: 'Скопировать ссылку с текущими фильтрами' },
+      card: {
+        getKey: 'Получить ключ ↗', instruction: 'Инструкция', config: 'Конфиг', hide: 'Скрыть', copy: 'копир.',
+        noBase: 'base URL — в документации провайдера', addCfg: 'Добавить в сборку конфига', rmCfg: 'Убрать из сборки конфига',
+        favAdd: 'В избранное', favRm: 'Убрать из избранного',
+      },
+      badges: { notrain: 'не обучается', optout: 'учится (opt-out)', train: 'учится на данных', ruvpn: 'без VPN РФ', ruui: 'RU интерфейс', rub: 'оплата ₽', noacct: 'без аккаунта', nocard: 'без карты', new: 'новый', habr: 'Хабр 27.11', stale: '⚠️ RU-правка устарела' },
+      grades: { s: 'Отличная репутация и полнота', a: 'Высокая репутация и полнота', b: 'Хорошая репутация и полнота', c: 'Средняя репутация и полнота', d: 'Осторожно: мало данных' },
+      gradesShort: { s: 'Отличная', a: 'Высокая', b: 'Хорошая', c: 'Средняя', d: 'Слабая' },
+      reasons: {
+        verified: 'проверен живым запросом в реестре', today: 'проверка сегодня', days: n => 'проверка ' + n + ' дн. назад',
+        base: 'указан base URL', key: 'прямая ссылка на ключ', noTrain: 'не обучается на данных', card: 'нужна карта', prov: 'новый, ещё не подтверждён',
+      },
+      modal: {
+        checked: 'проверено', newTag: 'новый', what: 'Что дают', steps: 'Пошаговая инструкция', connect: 'Подключение',
+        copyBase: 'Скопировать base URL', noBase: 'Base URL не указан в реестре — смотри документацию провайдера.',
+        anthro: 'Anthropic-совместимый (для Claude Code):', auth: 'Авторизация: ', authNone: 'не нужна', authKey: 'API-ключ (Bearer)', oai: ' · OpenAI-совместимый API',
+        models: 'Бесплатные модели (ID для запроса)', limits: 'Лимиты и условия', config: 'Конфиг для OpenCode',
+        copyCfg: 'Скопировать конфиг', copyEnv: 'Скопировать команду для ключа',
+        cfgHint: 'Вставь блок в <code>opencode.json</code> (в объект <code>provider</code>, рядом с другими провайдерами), выполни команду для ключа и перезапусти OpenCode — модель появится в <code>/models</code>.',
+        data: 'Что с вашими данными', dataNo: '✅ Провайдер заявляет, что не обучает модели на ваших данных.', dataOpt: '⚠️ Может обучаться на данных, пока вы не отключите это в настройках.', dataYes: '⛔ Ваши запросы могут использоваться для обучения моделей.', dataUnk: 'ℹ️ Политика по данным не указана в реестре.',
+        staleNote: '⚠️ Ручная правка русского текста устарела: английский оригинал изменился после её написания. Сверьтесь с первоисточником.',
+        sourceLink: 'источник', getKey: 'Получить ключ ↗', site: 'Сайт провайдера ↗', source: 'Источник ↗', copyLink: '🔗 Скопировать ссылку',
+        inCfg: '✓ В конфиге', addCfg: '＋ В конфиг', inCmp: '✓ В сравнении', cmp: '⇄ Сравнить', favTitle: 'В избранное',
+        page: 'Страница сервиса ↗',
+        noKeyNeeded: 'Ключ не нужен (анонимный маршрут).',
+      },
+      steps: {
+        phStep: tok => '⚠️ Замени плейсхолдер ' + tok + ' в base URL на ID своего аккаунта Cloudflare — без замены запросы не пройдут.',
+        noKey: b => 'Ключ не нужен: это анонимный маршрут, запросы можно отправлять сразу на <code>' + b + '</code>.',
+        signup: (anchor, card) => 'Открой ' + anchor + ' и зарегистрируйся' + (card ? ' (понадобится карта).' : ' — карта не нужна.'),
+        mkKeyUrl: (anchor) => 'Создай API-ключ: ' + anchor + '. Скопируй ключ (обычно показывается один раз).',
+        mkKey: 'Найди в личном кабинете раздел API / ключи и создай ключ.',
+        saveKey: env => 'Сохрани ключ в переменную окружения:<span class="kv-line kv">' + env + '</span>',
+        addCfg: 'Добавь провайдера в <code>opencode.json</code> (блок в разделе «Конфиг для OpenCode» ниже, кнопка «Скопировать конфиг»), перезапусти OpenCode и выбери модель в <code>/models</code>.',
+        test: (curl, id) => 'Проверь работу (вместо <code>$KEY</code> подставь ключ):<pre class="kv">' + curl + '</pre><div class="row-btns"><button class="copy-mini" data-copy-curl="' + id + '">Скопировать curl</button></div>',
+        claude: anthro => 'Для Claude Code: задай <code>ANTHROPIC_BASE_URL=' + anthro + '</code> и <code>ANTHROPIC_AUTH_TOKEN=&lt;ключ&gt;</code> — и запускай <code>claude</code>.',
+        done: 'Готово. Следи за остатком лимита в кабинете провайдера — у бесплатных тарифов квоты небольшие.',
+        agent: (anchor) => 'Это готовый агент/приложение, а не отдельный API: установи его по инструкции на ' + anchor + ', войди в аккаунт и выбери бесплатную модель прямо в приложении — ключи вручную создавать не нужно.',
+        docsLink: (anchor) => 'Base URL в реестре не указан — открой ' + anchor + ' и возьми endpoint и ключ в документации провайдера.',
+      },
+      guide: `
+        <h3>1. Получи ключ</h3>
+        <ol>
+          <li>Открой каталог, выбери сервис (смотри на рейтинг репутации и полноты данных и лимиты) и нажми <b>«Получить ключ ↗»</b>.</li>
+          <li>Зарегистрируйся и создай API-ключ в кабинете. Обычно ключ показывается один раз — сразу скопируй его.</li>
+          <li>Если у сервиса есть суффикс <code>:free</code> или <code>-free</code> — используй именно ID из карточки, иначе запрос уйдёт на платный маршрут.</li>
+        </ol>
+        <h3>2. Сохрани ключ в переменную окружения</h3>
+        <p>В Windows PowerShell (окно терминала потом перезапусти):</p>
+        <div class="kv">setx FREEAPI_TOKEN_HARBOR "твой_ключ"</div>
+        <p>В Linux / macOS:</p>
+        <div class="kv">export FREEAPI_TOKEN_HARBOR="твой_ключ"</div>
+        <p>Имя переменной у каждого сервиса своё — оно указано в карточке (кнопка «Скопировать команду для ключа»).</p>
+        <h3>3. Добавь провайдера в OpenCode</h3>
+        <p>Открой <code>%USERPROFILE%\\.config\\opencode\\opencode.json</code> (или конфиг в папке проекта) и вставь блок из карточки в объект <code>"provider"</code>:</p>
+        <div class="kv">"provider": {
+  "tokenharbor": {
+    "npm": "@ai-sdk/openai-compatible",
+    "name": "Token Harbor",
+    "options": {
+      "baseURL": "https://tokenharbor.ai/v1",
+      "apiKey": "{env:FREEAPI_TOKEN_HARBOR}"
+    },
+    "models": {
+      "deepseek-v4.1-flash:free": { "name": "deepseek-v4.1-flash:free" }
+    }
+  }
+}</div>
+        <p>Хочешь несколько провайдеров сразу? Нажимай ＋ на карточках, затем кнопка «⚙ Конфиг» внизу соберёт один общий <code>opencode.json</code> — его можно скачать или скопировать.</p>
+        <p>Перезапусти OpenCode и выбери модель через <code>/models</code>.</p>
+        <h3>4. Проверь запрос вручную (необязательно)</h3>
+        <div class="kv">curl https://tokenharbor.ai/v1/chat/completions \\
+  -H "Authorization: Bearer %FREEAPI_TOKEN_HARBOR%" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model":"deepseek-v4.1-flash:free","messages":[{"role":"user","content":"Привет"}]}'</div>
+        <p>В Linux/macOS вместо <code>%FREEAPI_TOKEN_HARBOR%</code> используй <code>$FREEAPI_TOKEN_HARBOR</code>.</p>
+        <h3>5. Если используешь Claude Code</h3>
+        <p>У многих шлюзов есть Anthropic-совместимый endpoint (указан в карточке). Достаточно задать:</p>
+        <div class="kv">set ANTHROPIC_BASE_URL=https://tokenharbor.ai
+set ANTHROPIC_AUTH_TOKEN=твой_ключ</div>
+        <h3>6. Правила безопасности</h3>
+        <div class="note">Бесплатные тарифы почти всегда означают, что запросы могут читать сотрудники сервиса или использовать для обучения моделей. Не отправляй пароли, токены, персональные данные и закрытый рабочий код. Для личных проектов, учёбы и прототипов — отлично, для конфиденциального — нет.</div>
+        <ul>
+          <li>Не держи большой баланс на маленьких шлюзах — пополняй по мере надобности.</li>
+          <li>Ставь лимиты расходов на ключ, если сервис это позволяет.</li>
+          <li>Лимиты и бесплатные модели меняются каждые несколько недель — сверяйся с кабинетом провайдера.</li>
+        </ul>`,
+      guideFoot: `
+        <button class="btn primary" data-close="1">Понятно, к каталогу</button>
+        <a class="btn" href="https://opencode.ai/docs/providers/" target="_blank" rel="noopener">Дока OpenCode по провайдерам ↗</a>`,
+      builder: {
+        title: 'Сборка opencode.json', sub: n => n + ' ' + pluralRu(n, ['провайдер', 'провайдера', 'провайдеров']) + ' · один конфиг для OpenCode',
+        providers: 'Провайдеры в сборке', envs: 'Сохрани ключи в переменные окружения', copyEnv: 'Скопировать все команды',
+        cfg: 'Готовый opencode.json', copyCfg: 'Скопировать конфиг', copyProvider: 'Скопировать только provider', download: '⬇ Скачать opencode.json',
+        hint: 'Если файл <code>opencode.json</code> уже есть — замени в нём объект <code>"provider"</code> на блок выше (или скопируй только содержимое <code>provider</code> и добавь к существующим провайдерам). Перезапусти OpenCode после сохранения.',
+        quick: 'Быстрая проверка', quickText: 'Модели появятся в <code>/models</code> под именами провайдеров. Если провайдер не отвечает — проверь, что переменная окружения задана в том же терминале, откуда запущен OpenCode, и что бесплатные модели включены в кабинете провайдера.',
+        empty: 'Пока ничего не добавлено. Нажимай ＋ на карточках сервисов с base URL — они появятся здесь.',
+        close: 'Закрыть', clear: 'Очистить сборку', removeT: 'Убрать',
+        ltTitle: 'LiteLLM config.yaml — переключение при 429',
+        ltCopy: 'Скопировать LiteLLM-конфиг', ltDownload: '⬇ Скачать litellm_config.yaml',
+        ltHint: 'Формат по документации LiteLLM: <code>model_list</code> + <code>router_settings.fallbacks</code> (ветка «all remaining errors», включая RateLimitError / HTTP 429). Отправляйте запросы на первую группу (например, <code>free-…</code>) — при 429 LiteLLM сразу переключится на следующую. В конфиг попадает первый ID модели каждого выбранного провайдера; ключи подставляются только из переменных окружения через <code>os.environ/…</code>.',
+        ltSkippedNoBase: 'Пропущены (нет base URL — агенты и приложения): ',
+        ltSkippedNoModels: 'Пропущены (нет ID моделей в реестре): ',
+        ltAnon: 'Для анонимных маршрутов без ключа всё равно создаётся переменная окружения — задайте в ней любое непустое значение (например, <code>not-needed</code>).',
+        ltRun: 'Запуск: <code>litellm --config litellm_config.yaml --port 4000</code>',
+        ltNone: 'Для LiteLLM-конфига нужен хотя бы один выбранный сервис с base URL и ID модели.',
+      },
+      compare: {
+        title: 'Сравнение сервисов', sub: n => 'До 3 сервисов бок о бок · в сравнении: ' + n,
+        rows: { score: 'Репутация и полнота', cat: 'Категория', base: 'Base URL', models: 'Бесплатные модели', limits: 'Лимиты', data: 'Данные', ru: 'Из России', card: 'Карта', check: 'Проверено' },
+        dataY: '✅ не обучается', dataO: '⚠️ opt-out', dataN: '⛔ обучается', dataU: 'ℹ️ не указано',
+        ruY: '✅ без VPN', ruN: '❌ нужен VPN', none: '—',
+        cardY: 'нужна', cardN: '✅ не нужна',
+        done: 'Готово', addAll: '＋ Все в конфиг', clear: 'Очистить сравнение', close: 'Закрыть',
+        empty: 'Пока ничего не выбрано. Открой карточку сервиса и нажми «⇄ Сравнить» — можно добавить до трёх.',
+        rmTitle: 'Убрать из сравнения',
+      },
+      palette: {
+        placeholder: 'Сервис, модель или действие…', actions: 'Действия', services: 'Сервисы',
+        empty: 'Ничего не найдено. Попробуй «DeepSeek», «gemini», «конфиг»…',
+        acts: [
+          { ico: '🚀', t: 'Как подключить API за 3 минуты', d: 'гайд', run: 'guide' },
+          { ico: '⚙', t: 'Собрать opencode.json из выбранных', d: 'конфиг', run: 'builder' },
+          { ico: '⇄', t: 'Сравнить выбранные сервисы', d: 'сравнение', run: 'compare' },
+          { ico: '🎲', t: 'Случайный бесплатный API', d: 'рандом', run: 'random' },
+          { ico: '⬇', t: 'Экспортировать текущий список в JSON', d: 'экспорт', run: 'export' },
+        ],
+      },
+      dock: { cfg: 'Конфиг', build: '→ собрать', cmp: 'Сравнить', clear: 'Очистить всё' },
+      toTop: 'Наверх',
+      toasts: {
+        copied: 'Скопировано', base: 'base URL скопирован', cfg: 'Конфиг OpenCode скопирован', env: 'Команда скопирована', curl: 'curl скопирован',
+        link: 'Ссылка на сервис скопирована', merged: 'opencode.json скопирован', envs: 'Команды скопированы', provider: 'Блок provider скопирован',
+        dl: 'Файл opencode.json скачан', exported: 'Список скачан: free-apis.json', favAdd: '★ Добавлено в избранное', favRm: 'Убрано из избранного',
+        cfgAdd: '✓ Добавлено в сборку конфига', cfgRm: 'Убрано из сборки конфига', cmpAdd: '⇄ Добавлено в сравнение', cmpRm: 'Убрано из сравнения',
+        cmpMax: 'В сравнении максимум 3 сервиса', cleared: 'Очищено', fail: 'Не удалось скопировать',
+        share: 'Ссылка с фильтрами скопирована', csv: 'CSV скачан: free-apis.csv',
+        ltCopied: 'LiteLLM-конфиг скопирован', ltDl: 'Файл litellm_config.yaml скачан',
+      },
+      quiz: {
+        title: '🎯 Подбор API за 30 секунд',
+        sub: 'Ответь на 4 вопроса — покажем подходящие бесплатные сервисы',
+        back: '← Назад', restart: '↻ Пройти заново', close: 'Закрыть',
+        step: n => 'Шаг ' + n + ' из 4',
+        found: n => 'Найдено сервисов: ' + n,
+        none: 'Ничего строго по этим условиям не нашлось. Попробуй ослабить фильтры.',
+        relax: 'Показать топ по репутации и полноте данных',
+        results: 'Тебе подойдёт',
+        instr: 'Инструкция', page: 'Страница ↗',
+        qs: [
+          { q: 'Какая модель нужна?', opts: [['deepseek', 'DeepSeek'], ['gemini', 'Gemini'], ['glm', 'GLM / Z.ai'], ['qwen', 'Qwen'], ['any', 'Любая — не важно']] },
+          { q: 'Откуда будешь пользоваться?', opts: [['ru', 'Из России, без VPN'], ['vpn', 'Готов включить VPN'], ['any', 'Не важно']] },
+          { q: 'Можно ли обучаться на твоих запросах?', opts: [['notrain', 'Нет, только без обучения'], ['any', 'Не важно']] },
+          { q: 'Что именно нужно?', opts: [['api', 'Готовый API-ключ (base URL)'], ['claude', 'Anthropic-совместимый для Claude Code'], ['agent', 'Агент или приложение'], ['any', 'Не важно']] },
+        ],
+      },
+      footer: '<b>Ещё на сайте:</b> <a href="recipes.html">Рецепты подключения</a> · <a href="rating.html">Методика рейтинга</a> · <a href="changes.html">Что изменилось</a> · <a href="legal.html">Правовая информация</a> · <a href="#catalog">Каталог сервисов</a>.<br><b>Источники:</b> <a href="https://mvalentsev.github.io/awesome-free-ai-coding/" target="_blank" rel="noopener">awesome-free-ai-coding</a> (MIT; реестр проверяется дважды в неделю живыми запросами) и <a href="https://habr.com/ru/articles/1113654/" target="_blank" rel="noopener">обзор 8 API-роутеров на Хабре</a> (27.11.2026).<br><b>Оценка репутации и полноты данных</b> — эвристика (3–10): репутация вендора + свежесть проверки + полнота данных (base URL, ссылка на ключ, модели) + прозрачность политики данных + источник. Она не гарантирует бесперебойность сервиса. <a href="rating.html">Как считается рейтинг →</a><br><b>Важно:</b> лимиты и списки бесплатных моделей меняются постоянно — сверяйся с сайтом провайдера. Почти все бесплатные тарифы означают, что запросы могут использоваться для обучения моделей: не отправляй туда пароли, ключи и рабочий код.',
+      empty: { title: 'Ничего не найдено', text: 'Попробуй изменить запрос или сбросить фильтры.' },
+      phWarn: tok => '⚠️ В base URL есть плейсхолдер ' + tok + ' — замените его на ID своего аккаунта Cloudflare, иначе запросы не будут работать.',
+      payload: { label: 'Данные', envHeader: 'setx', envNote: 'Linux/macOS: export', restart: 'перезапусти OpenCode' },
+    },
+
+    en: {
+      pageTitle: 'FreeAPIs — free AI APIs: catalog, reputation & data completeness rating, setup guides',
+      nav: { catalog: 'Catalog', leaders: 'Leaders', bonuses: 'Bonuses', recipes: 'Recipes', method: 'Methodology', changes: 'Changes', guide: 'Guide' },
+      searchShort: 'Search', guideBtn: 'How to connect',
+      hero: {
+        pill: '',
+        h1: 'All <span class="grad">free AI APIs</span><br>in one place',
+        lead: 'Keys, base URLs, rate limits, a reputation & data completeness rating and step-by-step guides. Build a config from several providers in one click — and free models work in OpenCode, Cline or your own code.',
+        cta1: 'Open catalog ↓', cta2: 'Connect in 3 minutes', cta3: '🎯 Find my API',
+        termComment: '// + setx FREEAPI_TOKEN_HARBOR "your_key"\n// restart OpenCode → /models → done',
+      },
+      kpis: ['services in the catalog', 'with a ready base URL', 'no card required', 'do not train on data'],
+      leaders: {
+        title: '🏆 Reputation & data completeness leaders',
+        sub: 'Score 3–10: vendor reputation, verification freshness, data completeness and policy transparency. Click a card to open its setup guide.',
+        'num1': 'out of 10', cta: 'How to connect →', modelsN: n => n + ' free models',
+      },
+      bonuses: {
+        title: '🎁 Bonuses & starting credits',
+        sub: 'What you get for free right after signing up: trial requests, starting credits and promo models',
+        all: 'All bonuses →', more: 'Details & setup →',
+      },
+      catalog: {
+        title: 'Free API catalog',
+        sub: 'Click a model to search it across providers · "/" to search · "Ctrl+K" for command palette · ☆ favorite · ＋ add to config build',
+      },
+      controls: { placeholder: 'Search: DeepSeek, Gemini, key, free…' },
+      sorts: { score: 'Sort: by reputation & completeness', req: 'Sort: requests per day (high → low)', tok: 'Sort: tokens per day (high → low)', rank: 'By registry recommendation', models: 'Most free models', name: 'Alphabetical', check: 'Latest verifications first' },
+      quota: {
+        title: 'Daily quotas from the registry',
+        none: 'not specified',
+        upto: 'up to ',
+        reqUnit: 'requests/day', tokUnit: 'tokens/day',
+        reqKind: 'Requests per day', tokKind: 'Tokens per day',
+        note: 'Only daily quotas from the quotas field; different units and periods are never mixed or converted.',
+        scopes: {
+          account: 'per account', 'account-model': 'per model per account', 'organization-model': 'per model per organization',
+          organization: 'per organization', key: 'per key', 'key-model': 'per model per key', workspace: 'per workspace',
+          team: 'per team', person: 'per person', 'project-model': 'per model per project', project: 'per project',
+          ip: 'per IP', plan: 'per plan', unspecified: 'per service', disputed: 'disputed (sources differ)',
+          endpoint: 'per endpoint', repository: 'per repository'
+        },
+      },
+      cats: { all: 'All', api: '⚡ Free-tier APIs', aggregator: '🔀 Gateways', agent: '🤖 Agents & CLIs', trial: '🎁 Bonuses & trials', fav: '★ Favorites' },
+      flags: { base: 'Has base URL', oai: 'OpenAI-compatible', anthro: 'Anthropic / Claude Code', ru: 'No VPN from Russia', ru_ui: 'Russian UI', rub: 'RUB payments', nocard: 'No card', noacct: 'No account', notrain: 'No training on data' },
+      count: (n, t) => 'Showing ' + n + ' of ' + t,
+      tools: { quiz: '🎯 Find my API', share: '🔗 Share', random: '🎲 I\'m feeling lucky', csv: '⬇ CSV', export: '⬇ JSON', reset: 'Reset filters ✕', randomT: 'Random service', exportT: 'Download filtered list as JSON', csvT: 'Download list as CSV (Excel)', shareT: 'Copy a link with current filters' },
+      card: {
+        getKey: 'Get key ↗', instruction: 'Setup guide', config: 'Config', hide: 'Hide', copy: 'copy',
+        noBase: 'base URL — see provider docs', addCfg: 'Add to config build', rmCfg: 'Remove from config build',
+        favAdd: 'Add to favorites', favRm: 'Remove from favorites',
+      },
+      badges: { notrain: 'no training', optout: 'trains (opt-out)', train: 'trains on data', ruvpn: 'no VPN (RU)', ruui: 'RU UI', rub: 'RUB payments', noacct: 'no account', nocard: 'no card', new: 'new', habr: 'Habr 27.11', stale: '⚠️ RU fix outdated' },
+      grades: { s: 'Excellent reputation & completeness', a: 'High reputation & completeness', b: 'Good reputation & completeness', c: 'Average reputation & completeness', d: 'Caution: little data' },
+      gradesShort: { s: 'Excellent', a: 'High', b: 'Good', c: 'Average', d: 'Low' },
+      reasons: {
+        verified: 'verified by a live probe in the registry', today: 'verified today', days: n => 'verified ' + n + ' days ago',
+        base: 'base URL listed', key: 'direct key link', noTrain: 'does not train on data', card: 'card required', prov: 'new, not yet confirmed',
+      },
+      modal: {
+        checked: 'verified', newTag: 'new', what: 'What you get', steps: 'Step-by-step guide', connect: 'Connection',
+        copyBase: 'Copy base URL', noBase: 'Base URL is not listed in the registry — see the provider docs.',
+        anthro: 'Anthropic-compatible (for Claude Code):', auth: 'Auth: ', authNone: 'not required', authKey: 'API key (Bearer)', oai: ' · OpenAI-compatible API',
+        models: 'Free models (request IDs)', limits: 'Limits & terms', config: 'OpenCode config',
+        copyCfg: 'Copy config', copyEnv: 'Copy key command',
+        cfgHint: 'Paste the block into <code>opencode.json</code> (into the <code>provider</code> object, next to other providers), run the key command and restart OpenCode — the model appears in <code>/models</code>.',
+        data: 'What happens to your data', dataNo: '✅ The provider states it does not train models on your data.', dataOpt: '⚠️ May train on data unless you opt out in settings.', dataYes: '⛔ Your requests may be used to train models.', dataUnk: 'ℹ️ Data policy is not stated in the registry.',
+        staleNote: '⚠️ The manual Russian translation fix is outdated: the English original changed after it was written. Check the original source.',
+        sourceLink: 'source', getKey: 'Get key ↗', site: 'Provider site ↗', source: 'Source ↗', copyLink: '🔗 Copy link',
+        inCfg: '✓ In config', addCfg: '＋ To config', inCmp: '✓ In comparison', cmp: '⇄ Compare', favTitle: 'Add to favorites',
+        page: 'Service page ↗',
+        noKeyNeeded: 'No key needed (anonymous route).',
+      },
+      steps: {
+        phStep: tok => '⚠️ Replace the ' + tok + ' placeholder in the base URL with your own Cloudflare account ID — requests will not work without it.',
+        noKey: b => 'No key needed: this is an anonymous route, send requests straight to <code>' + b + '</code>.',
+        signup: (anchor, card) => 'Open ' + anchor + ' and sign up' + (card ? ' (a card is required).' : ' — no card needed.'),
+        mkKeyUrl: (anchor) => 'Create an API key: ' + anchor + '. Copy the key (usually shown only once).',
+        mkKey: 'Find the API / keys section in your dashboard and create a key.',
+        saveKey: env => 'Save the key to an environment variable:<span class="kv-line kv">' + env + '</span>',
+        addCfg: 'Add the provider to <code>opencode.json</code> (block in "OpenCode config" below, "Copy config" button), restart OpenCode and pick the model in <code>/models</code>.',
+        test: (curl, id) => 'Test it (replace <code>$KEY</code> with your key):<pre class="kv">' + curl + '</pre><div class="row-btns"><button class="copy-mini" data-copy-curl="' + id + '">Copy curl</button></div>',
+        claude: anthro => 'For Claude Code: set <code>ANTHROPIC_BASE_URL=' + anthro + '</code> and <code>ANTHROPIC_AUTH_TOKEN=&lt;key&gt;</code> — then run <code>claude</code>.',
+        done: 'Done. Watch your quota in the provider dashboard — free tiers are small.',
+        agent: (anchor) => 'This is a ready-made agent/app, not a separate API: install it following the instructions on ' + anchor + ', sign in and pick a free model inside the app — no manual keys needed.',
+        docsLink: (anchor) => 'Base URL is not listed in the registry — open ' + anchor + ' and take the endpoint and key from the provider docs.',
+      },
+      guide: `
+        <h3>1. Get a key</h3>
+        <ol>
+          <li>Open the catalog, pick a service (check its reputation & completeness score and limits) and click <b>“Get key ↗”</b>.</li>
+          <li>Sign up and create an API key in the dashboard. The key is usually shown once — copy it right away.</li>
+          <li>If a service uses a <code>:free</code> or <code>-free</code> suffix, use the exact ID from the card, otherwise the request goes to the paid route.</li>
+        </ol>
+        <h3>2. Store the key in an environment variable</h3>
+        <p>Windows PowerShell (restart the terminal afterwards):</p>
+        <div class="kv">setx FREEAPI_TOKEN_HARBOR "your_key"</div>
+        <p>Linux / macOS:</p>
+        <div class="kv">export FREEAPI_TOKEN_HARBOR="your_key"</div>
+        <p>Every service has its own variable name — it is shown in the card (“Copy key command” button).</p>
+        <h3>3. Add the provider to OpenCode</h3>
+        <p>Open <code>%USERPROFILE%\\.config\\opencode\\opencode.json</code> (or the config inside your project) and paste the block from the card into the <code>"provider"</code> object:</p>
+        <div class="kv">"provider": {
+  "tokenharbor": {
+    "npm": "@ai-sdk/openai-compatible",
+    "name": "Token Harbor",
+    "options": {
+      "baseURL": "https://tokenharbor.ai/v1",
+      "apiKey": "{env:FREEAPI_TOKEN_HARBOR}"
+    },
+    "models": {
+      "deepseek-v4.1-flash:free": { "name": "deepseek-v4.1-flash:free" }
+    }
+  }
+}</div>
+        <p>Need several providers at once? Click ＋ on cards, then the “⚙ Config” dock at the bottom will assemble one shared <code>opencode.json</code> — copy or download it.</p>
+        <p>Restart OpenCode and pick the model via <code>/models</code>.</p>
+        <h3>4. Test the request manually (optional)</h3>
+        <div class="kv">curl https://tokenharbor.ai/v1/chat/completions \\
+  -H "Authorization: Bearer %FREEAPI_TOKEN_HARBOR%" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model":"deepseek-v4.1-flash:free","messages":[{"role":"user","content":"Hello"}]}'</div>
+        <p>On Linux/macOS use <code>$FREEAPI_TOKEN_HARBOR</code> instead of <code>%FREEAPI_TOKEN_HARBOR%</code>.</p>
+        <h3>5. Using Claude Code</h3>
+        <p>Many gateways expose an Anthropic-compatible endpoint (shown in the card). Just set:</p>
+        <div class="kv">set ANTHROPIC_BASE_URL=https://tokenharbor.ai
+set ANTHROPIC_AUTH_TOKEN=your_key</div>
+        <h3>6. Safety rules</h3>
+        <div class="note">Free tiers almost always mean that requests may be read by the service staff or used to train models. Never send passwords, tokens, personal data or confidential work code. Great for personal projects, learning and prototypes — not for anything confidential.</div>
+        <ul>
+          <li>Don't keep a large balance on small gateways — top up as needed.</li>
+          <li>Set per-key spend limits when the service supports them.</li>
+          <li>Limits and free model lists change every few weeks — check the provider dashboard.</li>
+        </ul>`,
+      guideFoot: `
+        <button class="btn primary" data-close="1">Got it, back to catalog</button>
+        <a class="btn" href="https://opencode.ai/docs/providers/" target="_blank" rel="noopener">OpenCode provider docs ↗</a>`,
+      builder: {
+        title: 'opencode.json build', sub: n => n + ' ' + (n === 1 ? 'provider' : 'providers') + ' · one config for OpenCode',
+        providers: 'Providers in this build', envs: 'Save keys to environment variables', copyEnv: 'Copy all commands',
+        cfg: 'Ready opencode.json', copyCfg: 'Copy config', copyProvider: 'Copy provider block only', download: '⬇ Download opencode.json',
+        hint: 'If <code>opencode.json</code> already exists — replace its <code>"provider"</code> object with the block above (or copy just the <code>provider</code> contents and merge them into your existing providers). Restart OpenCode after saving.',
+        quick: 'Quick check', quickText: 'Models appear in <code>/models</code> under the provider names. If a provider does not respond — make sure the environment variable is set in the same terminal that launched OpenCode, and that free models are enabled in the provider dashboard.',
+        empty: 'Nothing added yet. Click ＋ on service cards with a base URL — they will appear here.',
+        close: 'Close', clear: 'Clear build', removeT: 'Remove',
+        ltTitle: 'LiteLLM config.yaml — failover on 429',
+        ltCopy: 'Copy LiteLLM config', ltDownload: '⬇ Download litellm_config.yaml',
+        ltHint: 'Format follows the LiteLLM docs: <code>model_list</code> + <code>router_settings.fallbacks</code> (the “all remaining errors” chain, including RateLimitError / HTTP 429). Send requests to the first group (e.g. <code>free-…</code>) — on 429 LiteLLM switches to the next one. The first model ID of each selected provider is used; keys come only from environment variables via <code>os.environ/…</code>.',
+        ltSkippedNoBase: 'Skipped (no base URL — agents and apps): ',
+        ltSkippedNoModels: 'Skipped (no model IDs in the registry): ',
+        ltAnon: 'Keyless anonymous routes still get an environment variable — set it to any non-empty placeholder (e.g. <code>not-needed</code>).',
+        ltRun: 'Run: <code>litellm --config litellm_config.yaml --port 4000</code>',
+        ltNone: 'The LiteLLM config needs at least one selected service with a base URL and a model ID.',
+      },
+      compare: {
+        title: 'Compare services', sub: n => 'Up to 3 services side by side · selected: ' + n,
+        rows: { score: 'Reputation & completeness', cat: 'Category', base: 'Base URL', models: 'Free models', limits: 'Limits', data: 'Data use', ru: 'From Russia', card: 'Card', check: 'Verified' },
+        dataY: '✅ no training', dataO: '⚠️ opt-out', dataN: '⛔ may train', dataU: 'ℹ️ unknown',
+        ruY: '✅ no VPN', ruN: '❌ VPN needed', none: '—',
+        cardY: 'required', cardN: '✅ not required',
+        done: 'Done', addAll: '＋ Add all to config', clear: 'Clear comparison', close: 'Close',
+        empty: 'Nothing selected yet. Open a service card and click “⇄ Compare” — up to three can be added.',
+        rmTitle: 'Remove from comparison',
+      },
+      palette: {
+        placeholder: 'Service, model or action…', actions: 'Actions', services: 'Services',
+        empty: 'Nothing found. Try “DeepSeek”, “gemini”, “config”…',
+        acts: [
+          { ico: '🚀', t: 'How to connect an API in 3 minutes', d: 'guide', run: 'guide' },
+          { ico: '⚙', t: 'Build opencode.json from selected', d: 'config', run: 'builder' },
+          { ico: '⇄', t: 'Compare selected services', d: 'compare', run: 'compare' },
+          { ico: '🎲', t: 'Random free API', d: 'random', run: 'random' },
+          { ico: '⬇', t: 'Export current list to JSON', d: 'export', run: 'export' },
+        ],
+      },
+      dock: { cfg: 'Config', build: '→ build', cmp: 'Compare', clear: 'Clear all' },
+      toTop: 'Back to top',
+      toasts: {
+        copied: 'Copied', base: 'base URL copied', cfg: 'OpenCode config copied', env: 'Command copied', curl: 'curl copied',
+        link: 'Service link copied', merged: 'opencode.json copied', envs: 'Commands copied', provider: 'Provider block copied',
+        dl: 'opencode.json downloaded', exported: 'List downloaded: free-apis.json', favAdd: '★ Added to favorites', favRm: 'Removed from favorites',
+        cfgAdd: '✓ Added to config build', cfgRm: 'Removed from config build', cmpAdd: '⇄ Added to comparison', cmpRm: 'Removed from comparison',
+        cmpMax: 'Maximum 3 services in comparison', cleared: 'Cleared', fail: 'Copy failed',
+        share: 'Filter link copied', csv: 'CSV downloaded: free-apis.csv',
+        ltCopied: 'LiteLLM config copied', ltDl: 'litellm_config.yaml downloaded',
+      },
+      quiz: {
+        title: '🎯 Find an API in 30 seconds',
+        sub: 'Answer 4 questions — we will show matching free services',
+        back: '← Back', restart: '↻ Start over', close: 'Close',
+        step: n => 'Step ' + n + ' of 4',
+        found: n => 'Services found: ' + n,
+        none: 'Nothing matches strictly. Try relaxing the filters.',
+        relax: 'Show top by reputation & completeness',
+        results: 'Best for you',
+        instr: 'Setup guide', page: 'Page ↗',
+        qs: [
+          { q: 'Which model do you need?', opts: [['deepseek', 'DeepSeek'], ['gemini', 'Gemini'], ['glm', 'GLM / Z.ai'], ['qwen', 'Qwen'], ['any', 'Any — doesn\'t matter']] },
+          { q: 'Where will you use it from?', opts: [['ru', 'Russia, no VPN'], ['vpn', 'VPN is fine'], ['any', 'Doesn\'t matter']] },
+          { q: 'May providers train on your requests?', opts: [['notrain', 'No, no-training only'], ['any', 'Doesn\'t matter']] },
+          { q: 'What exactly do you need?', opts: [['api', 'A ready API key (base URL)'], ['claude', 'Anthropic-compatible for Claude Code'], ['agent', 'An agent or app'], ['any', 'Doesn\'t matter']] },
+        ],
+      },
+      footer: '<b>More on the site:</b> <a href="recipes.html">Setup recipes</a> · <a href="rating.html">Rating methodology</a> · <a href="changes.html">What changed</a> · <a href="legal.html">Legal information</a> · <a href="#catalog">Service catalog</a>.<br><b>Sources:</b> <a href="https://mvalentsev.github.io/awesome-free-ai-coding/" target="_blank" rel="noopener">awesome-free-ai-coding</a> (MIT; the registry is probed live twice a week) and <a href="https://habr.com/ru/articles/1113654/" target="_blank" rel="noopener">Habr review of 8 API routers</a> (2026-11-27).<br><b>Reputation &amp; data completeness score</b> — a heuristic (3–10): vendor reputation + verification freshness + data completeness (base URL, key link, models) + data-policy transparency + source. It does not guarantee uptime. <a href="rating.html">How the score works →</a><br><b>Important:</b> limits and free model lists change constantly — check the provider site. Almost all free tiers mean requests may be used to train models: never send passwords, keys or work code.',
+      empty: { title: 'Nothing found', text: 'Try changing the query or resetting the filters.' },
+      phWarn: tok => '⚠️ The base URL contains the placeholder ' + tok + ' — replace it with your own Cloudflare account ID or requests will fail.',
+    },
+  };
+
+  function pluralRu(n, forms) {
+    const n10 = n % 10, n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return forms[0];
+    if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return forms[1];
+    return forms[2];
+  }
+  let T = I18N[lang];
+  function getPath(obj, path) { return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj); }
+
+  /* content pickers */
+  const fOffering = e => isRu() ? (e.offering_ru || e.offering) : (e.offering_en || e.offering);
+  const fLimits = e => isRu() ? (e.limits_ru || e.limits) : (e.limits_en || e.limits);
+  const fNote = e => isRu() ? (e.note_ru || e.note) : (e.note_en || e.note);
+  const fQuote = e => isRu() ? (e.trains_quote_ru || e.trains_quote) : e.trains_quote;
+
+  const state = { q: '', cat: 'all', flags: new Set(), sort: 'score', favOnly: false };
+  const favs = new Set(readLS(LS.fav, []));
+  let cfgIds = readLS(LS.cfg, []).filter(id => BY_ID[id] && BY_ID[id].base);
+  let cmpIds = readLS(LS.cmp, []).filter(id => BY_ID[id]).slice(0, 3);
+
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const envName = (e) => 'FREEAPI_' + e.id.toUpperCase().replace(/[^A-Z0-9]/g, '_');
+  const hostOf = (u) => { try { const h = new URL(String(u)).hostname.replace(/^www\./, ''); return h || ''; } catch (err) { return ''; } };
+  // External link for registry URLs: rendered as a link only when safeHref allows it
+  // (http/https or a relative path of this site); otherwise just escaped text.
+  const extAnchor = (url, label) => {
+    const href = SAFE.safeHref(url, '');
+    const text = esc(label);
+    if (!href) return text;
+    return '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + text + '</a>';
+  };
+  const siteLabel = (url) => hostOf(url) || (isRu() ? 'сайт провайдера' : 'provider site');
+  const trimSlash = (u) => String(u || '').replace(/\/+$/, '');
+
+  /* dates: always computed from the current date, never hardcoded */
+  const todayISO = () => new Date().toISOString().slice(0, 10);
+  function daysAgo(dateStr) {
+    const a = new Date(dateStr + 'T00:00:00Z'), b = new Date(todayISO() + 'T00:00:00Z');
+    return Math.round((b - a) / 86400000);
+  }
+  const MONTHS_RU = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function checkedRangeText() {
+    const dates = DATA.map(e => e.check).filter(Boolean).sort();
+    if (!dates.length) return '';
+    const a = dates[0], b = dates[dates.length - 1];
+    const ap = a.split('-').map(Number), bp = b.split('-').map(Number);
+    const ad = ap[2], am = ap[1], ay = ap[0], bd = bp[2], bm = bp[1], by = bp[0];
+    if (isRu()) {
+      const m1 = MONTHS_RU[am - 1], m2 = MONTHS_RU[bm - 1];
+      if (ay === by && am === bm) return 'Данные проверены ' + (ad === bd ? bd : ad + '–' + bd) + ' ' + m2 + ' ' + by;
+      if (ay === by) return 'Данные проверены ' + ad + ' ' + m1 + ' – ' + bd + ' ' + m2 + ' ' + by;
+      return 'Данные проверены ' + ad + ' ' + m1 + ' ' + ay + ' – ' + bd + ' ' + m2 + ' ' + by;
+    }
+    const m1 = MONTHS_EN[am - 1], m2 = MONTHS_EN[bm - 1];
+    if (ay === by && am === bm) return 'Verified ' + m2 + ' ' + (ad === bd ? bd : ad + '–' + bd) + ', ' + by;
+    if (ay === by) return 'Verified ' + m1 + ' ' + ad + ' – ' + m2 + ' ' + bd + ', ' + by;
+    return 'Verified ' + m1 + ' ' + ad + ', ' + ay + ' – ' + m2 + ' ' + bd + ', ' + by;
+  }
+  /* base URL placeholders such as {account_id} */
+  const phTokens = (base) => (String(base || '').match(/\{[a-z0-9_]+\}/ig) || []);
+  const phWarnHtml = (base) => {
+    const tok = phTokens(base);
+    if (!tok.length) return '';
+    return '<div class="ph-warn">' + T.phWarn(tok.map(t => '<code>' + esc(t) + '</code>').join(', ')) + '</div>';
+  };
+
+  /* score helpers */
+  function scClass(sc) { return sc >= 8.5 ? 'sc-green' : sc >= 7.2 ? 'sc-blue' : sc >= 6 ? 'sc-amber' : 'sc-red'; }
+  function scColor(sc) { return sc >= 8.5 ? '#34d399' : sc >= 7.2 ? '#6ea8fe' : sc >= 6 ? '#fbbf24' : '#f87171'; }
+  function scGradeKey(sc) { return sc >= 9 ? 's' : sc >= 8 ? 'a' : sc >= 7 ? 'b' : sc >= 6 ? 'c' : 'd'; }
+  function scGrade(sc) { return T.grades[scGradeKey(sc)]; }
+  function scGradeShort(sc) { return T.gradesShort[scGradeKey(sc)]; }
+  function scReasons(e) {
+    const out = [];
+    if (e.source === 'awesome-free-ai-coding') out.push(T.reasons.verified);
+    const age = e.check ? daysAgo(e.check) : null;
+    if (age != null) out.push(age <= 0 ? T.reasons.today : T.reasons.days(age));
+    if (e.base) out.push(T.reasons.base);
+    if (e.key_url) out.push(T.reasons.key);
+    if (e.trains === 'no') out.push(T.reasons.noTrain);
+    if (e.card) out.push(T.reasons.card);
+    if (e.prov) out.push(T.reasons.prov);
+    return out;
+  }
+
+  /* config / instructions */
+  function providerObj(e) {
+    const models = (e.model_ids || []).slice(0, 8);
+    const prov = { npm: '@ai-sdk/openai-compatible', name: e.name, options: { baseURL: e.base }, models: {} };
+    if (!(e.auth === 'none' || e.noacct)) prov.options.apiKey = '{env:' + envName(e) + '}';
+    if (models.length) models.forEach(m => { prov.models[m] = { name: m }; });
+    else prov.models['<model-id>'] = { name: '<model-id>' };
+    return prov;
+  }
+  function opencodeConfig(e) { return JSON.stringify({ provider: { [e.id]: providerObj(e) } }, null, 2); }
+  function mergedConfig() {
+    const provider = {};
+    cfgIds.forEach(id => { const e = BY_ID[id]; if (e && e.base) provider[e.id] = providerObj(e); });
+    return JSON.stringify({ $schema: 'https://opencode.ai/config.json', provider }, null, 2);
+  }
+  function litellmBuild() {
+    const items = cfgIds.map(id => BY_ID[id]).filter(Boolean);
+    const withBase = items.filter(e => e.base);
+    const skippedNoBase = items.filter(e => !e.base);
+    const usable = withBase.filter(e => (e.model_ids || []).length > 0);
+    const skippedNoModels = withBase.filter(e => !(e.model_ids || []).length);
+    const groups = usable.map(e => ({ e, group: 'free-' + e.id, model: e.model_ids[0] }));
+    const lines = [];
+    lines.push('# LiteLLM proxy config generated by FreeAPIs');
+    lines.push('# Start: litellm --config litellm_config.yaml --port 4000');
+    if (groups.length) lines.push('# Send requests to "' + groups[0].group + '" — on HTTP 429 LiteLLM falls back to the next group');
+    lines.push('model_list:');
+    groups.forEach(g => {
+      const isAnon = g.e.auth === 'none' || g.e.noacct;
+      lines.push('  - model_name: ' + g.group);
+      lines.push('    litellm_params:');
+      lines.push('      model: ' + JSON.stringify('openai/' + g.model));
+      lines.push('      api_base: ' + JSON.stringify(g.e.base));
+      lines.push('      api_key: "os.environ/' + envName(g.e) + '"' + (isAnon ? '  # anonymous route: any non-empty placeholder works' : ''));
+    });
+    if (groups.length > 1) {
+      lines.push('');
+      lines.push('router_settings:');
+      lines.push('  fallbacks:');
+      for (let i = 0; i < groups.length - 1; i++) {
+        lines.push('    - ' + groups[i].group + ': [' + groups.slice(i + 1).map(g => g.group).join(', ') + ']');
+      }
+      lines.push('  num_retries: 0  # go straight to the next group on 429');
+    }
+    return { yaml: lines.join('\n') + '\n', groups, skippedNoBase, skippedNoModels };
+  }
+  function envLine(e) {
+    if (e.auth === 'none' || e.noacct) return T.modal.noKeyNeeded;
+    const k = isRu() ? 'твой_ключ' : 'your_key';
+    return 'setx ' + envName(e) + ' "' + k + '"\n# Linux/macOS:\n# export ' + envName(e) + '="' + k + '"';
+  }
+  function envCmd(e) { return (e.auth === 'none' || e.noacct) ? '' : 'setx ' + envName(e) + ' "' + (isRu() ? 'твой_ключ' : 'your_key') + '"'; }
+  function curlExample(e, model) {
+    const base = trimSlash(e.base);
+    const auth = (e.auth === 'none' || e.noacct) ? '' : '\n  -H "Authorization: Bearer $KEY" \\';
+    const msg = isRu() ? 'Привет' : 'Hello';
+    return 'curl ' + base + '/chat/completions \\' + auth + '\n  -H "Content-Type: application/json" \\\n  -d \'{"model":"' + model + '","messages":[{"role":"user","content":"' + msg + '"}]}\'';
+  }
+  function firstModel(e) { return (e.model_ids && e.model_ids[0]) || '<model-id>'; }
+  function stepsHTML(e) {
+    const S = T.steps, s = [];
+    if (e.noacct || e.auth === 'none') {
+      s.push(S.noKey(esc(e.base || 'base URL')));
+    } else {
+      s.push(S.signup(extAnchor(e.url, siteLabel(e.url)), e.card));
+      if (SAFE.isSafeHref(e.key_url)) {
+        const kl = hostOf(e.key_url) ? hostOf(e.key_url) + (isRu() ? ' → раздел ключей' : ' → keys section') : (isRu() ? 'раздел ключей на сайте провайдера' : 'the keys section on the provider site');
+        s.push(S.mkKeyUrl(extAnchor(e.key_url, kl)));
+      } else s.push(S.mkKey);
+      s.push(S.saveKey(esc(envLine(e))));
+    }
+    if (e.base) {
+      const ph = phTokens(e.base);
+      if (ph.length) s.push(S.phStep(ph.map(t => '<code>' + esc(t) + '</code>').join(', ')));
+      s.push(S.addCfg);
+      s.push(S.test(esc(curlExample(e, firstModel(e))), esc(e.id)));
+      if (e.anthro) s.push(S.claude(esc(e.anthro)));
+      s.push(S.done);
+    } else if (e.cat === 'agent') {
+      s.push(S.agent(extAnchor(e.url, siteLabel(e.url))));
+    } else {
+      s.push(S.docsLink(extAnchor(e.url, siteLabel(e.url))));
+    }
+    return '<ol class="steps">' + s.map(x => '<li>' + x + '</li>').join('') + '</ol>';
+  }
+
+  /* ================= static i18n ================= */
+  const kpiDefs = [
+    [DATA.length, 0],
+    [DATA.filter(e => e.base).length, 1],
+    [DATA.filter(e => !e.card).length, 2],
+    [DATA.filter(e => e.trains === 'no').length, 3],
+  ];
+  // Availability KPI from the latest health summary. Shown only when there is data;
+  // fewer than 24 measurements -> "мало данных" instead of a percentage. Does not affect rating.
+  function healthKpiHtml() {
+    const h = HEALTH;
+    if (!h || typeof h !== 'object' || !Object.keys(h).length) return '';
+    const count = Number(h.totalChecks) || 0;
+    if (!count) return ''; // no measurements yet -> no KPI at all
+    const ru = isRu();
+    const noPct = h.uptimePercent === null || h.uptimePercent === undefined;
+    const lines = [];
+    lines.push('<div>' + (noPct
+      ? (ru ? 'мало данных (меньше 24 замеров)' : 'not enough data (fewer than 24 measurements)')
+      : esc(String(h.uptimePercent)) + '% ' + (ru ? 'аптайм' : 'uptime')) + '</div>');
+    if (h.firstTrySuccessPercent !== null && h.firstTrySuccessPercent !== undefined) {
+      lines.push('<div>' + (ru ? 'успех с первой попытки ' : 'first-try success ') + esc(String(h.firstTrySuccessPercent)) + '%</div>');
+    }
+    if (h.medianLatencyMs !== null && h.medianLatencyMs !== undefined) {
+      lines.push('<div>' + esc(String(h.medianLatencyMs)) + (ru ? ' мс медианная задержка' : ' ms median latency') + '</div>');
+    }
+    const rc = h.resultCounts || {};
+    const reqErr = Number(rc.request_error) || 0;
+    if (reqErr > 0) lines.push('<div>' + (ru ? 'ошибки запроса (4xx, кроме 429): ' : 'request errors (4xx except 429): ') + reqErr + '</div>');
+    if (h.lastCheck) lines.push('<div>' + (ru ? 'проверка ' : 'checked ') + esc(String(h.lastCheck)) + '</div>');
+    lines.push('<div>' + (ru ? 'замер из одной точки' : 'measured from a single point') + '</div>');
+    return '<div class="kpi kpi-health"><b>' + count + '</b><span>' + (ru ? 'замеров доступности за 30 дней · ' : 'availability measurements in 30 days · ') + lines.join('') + '</span></div>';
+  }
+  function renderKpis() {
+    const html = kpiDefs.map(([n, i]) => '<div class="kpi"><b data-count="' + n + '">' + n + '</b><span>' + esc(T.kpis[i]) + '</span></div>').join('');
+    $('#kpis').innerHTML = html + healthKpiHtml();
+  }
+  function applyStatic() {
+    T = I18N[lang];
+    document.documentElement.lang = lang;
+    document.title = T.pageTitle;
+    document.querySelectorAll('[data-i18n]').forEach(el => { const v = getPath(T, el.dataset.i18n); if (v != null) el.textContent = v; });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { const v = getPath(T, el.dataset.i18nHtml); if (v != null) el.innerHTML = v; });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => { const v = getPath(T, el.dataset.i18nPh); if (v != null) el.placeholder = v; });
+    document.querySelectorAll('[data-i18n-title]').forEach(el => { const v = getPath(T, el.dataset.i18nTitle); if (v != null) el.title = v; });
+    document.querySelectorAll('#lang-switch button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+    $('#pill-count').textContent = DATA.length + (isRu() ? ' сервисов · ' : ' services · ') + DATA.filter(e => e.base).length + (isRu() ? ' с base URL' : ' with base URL');
+    const hp = document.getElementById('hero-pill-text'); if (hp) hp.textContent = checkedRangeText();
+    $('#random-btn').title = T.tools.randomT;
+    $('#export-btn').title = T.tools.exportT;
+    $('#csv-btn').title = T.tools.csvT;
+    $('#share-btn').title = T.tools.shareT;
+    renderKpis();
+  }
+
+  /* ================= chips ================= */
+  const flagCount = (f) => DATA.filter(e => {
+    if (f === 'base') return !!e.base; if (f === 'oai') return !!e.oai; if (f === 'anthro') return !!e.anthro; if (f === 'ru') return !!e.ru_no_vpn;
+    if (f === 'ru_ui') return !!e.ru_ui; if (f === 'rub') return !!e.rub; if (f === 'nocard') return !e.card;
+    if (f === 'noacct') return !!e.noacct; if (f === 'notrain') return e.trains === 'no'; return true;
+  }).length;
+  const catsOrder = ['all', 'api', 'aggregator', 'agent', 'trial'];
+  function catCount(id) { return id === 'all' ? DATA.length : DATA.filter(e => e.cat === id).length; }
+  function renderChips() {
+    $('#cats').innerHTML = catsOrder.map(id => '<span class="chip cat' + (id === state.cat ? ' on' : '') + '" data-cat="' + id + '">' + esc(T.cats[id]) + ' <span class="n">' + catCount(id) + '</span></span>').join('') +
+      '<span class="chip fav' + (state.favOnly ? ' on' : '') + '" id="fav-chip">' + esc(T.cats.fav) + ' <span class="n" id="fav-n">' + favs.size + '</span></span>';
+    $('#flags').innerHTML = FLAG_DEFS.map(f => '<span class="chip' + (state.flags.has(f) ? ' on' : '') + '" data-flag="' + f + '">' + esc(T.flags[f]) + ' <span class="n">' + flagCount(f) + '</span></span>').join('');
+  }
+
+  /* ================= leaders + bonuses ================= */
+  function renderLeaders() {
+    const leaders = DATA.slice().sort((a, b) => b.score - a.score).slice(0, 5);
+    const CL = CAT_LABEL[lang];
+    $('#top-strip').innerHTML = leaders.map((e, i) => {
+      if (i === 0) {
+        const badges = [];
+        if (e.ru_no_vpn) badges.push(T.badges.ruvpn);
+        if (!e.card) badges.push(T.badges.nocard);
+        if (e.trains === 'no') badges.push(T.badges.notrain);
+        badges.push(T.leaders.modelsN((e.model_ids || []).length));
+        return '<div class="top-card" data-open="' + esc(e.id) + '">' +
+          '<span class="rank">#1</span>' +
+          '<div class="avatar">' + esc(e.name.trim().charAt(0)) + '</div>' +
+          '<div class="tname">' + esc(e.name) + '</div>' +
+          '<div class="tcat">' + esc(CAT_ICON[e.cat] || '') + ' ' + esc(CL[e.cat] || e.cat) + '</div>' +
+          '<div class="big"><b>' + e.score.toFixed(1) + '</b><span>' + esc(scGrade(e.score)) + '<br>' + esc(T.leaders.num1) + '</span></div>' +
+          '<div class="tscore"><span class="bar"><i style="width:' + e.score * 10 + '%;background:' + scColor(e.score) + '"></i></span></div>' +
+          '<div class="t-metrics">' + badges.map(b => '<span class="badge">' + esc(b) + '</span>').join('') + '</div>' +
+          '<span class="t-cta">' + esc(T.leaders.cta) + '</span>' +
+          '</div>';
+      }
+      return '<div class="top-card" data-open="' + esc(e.id) + '">' +
+        '<span class="rank">#' + (i + 1) + '</span>' +
+        '<div class="avatar" style="width:34px;height:34px;flex-basis:34px;font-size:14px;border-radius:11px">' + esc(e.name.trim().charAt(0)) + '</div>' +
+        '<div class="tname">' + esc(e.name) + '</div>' +
+        '<div class="tcat">' + esc(CL[e.cat] || e.cat) + '</div>' +
+        '<div class="tscore"><span class="score-num ' + scClass(e.score) + '" style="padding:2px 6px;border-radius:6px">' + e.score.toFixed(1) + '</span><span class="bar"><i style="width:' + e.score * 10 + '%;background:' + scColor(e.score) + '"></i></span></div>' +
+        '</div>';
+    }).join('');
+  }
+  function renderBonuses() {
+    const bonuses = DATA.filter(e => e.cat === 'trial').sort((a, b) => b.score - a.score).slice(0, 6);
+    $('#bonus-strip').innerHTML = bonuses.map(e => '<button class="bonus-card" data-open="' + esc(e.id) + '">' +
+      '<span class="bonus-ico">' + (e.ru_no_vpn ? '🇷🇺' : '🎁') + '</span>' +
+      '<span style="min-width:0"><span class="bname" style="display:block">' + esc(e.name) + '</span>' +
+      '<span class="btext">' + esc(fOffering(e) || e.offering || fLimits(e)) + '</span>' +
+      '<span class="bmore">' + esc(T.bonuses.more) + '</span></span></button>').join('');
+  }
+
+  /* ================= filtering / sorting ================= */
+  function passes(e) {
+    if (state.favOnly && !favs.has(e.id)) return false;
+    if (state.cat !== 'all' && e.cat !== state.cat) return false;
+    for (const f of state.flags) {
+      if (f === 'base' && !e.base) return false; if (f === 'oai' && !e.oai) return false;
+      if (f === 'anthro' && !e.anthro) return false;
+      if (f === 'ru' && !e.ru_no_vpn) return false; if (f === 'ru_ui' && !e.ru_ui) return false;
+      if (f === 'rub' && !e.rub) return false; if (f === 'nocard' && e.card) return false;
+      if (f === 'noacct' && !e.noacct) return false; if (f === 'notrain' && e.trains !== 'no') return false;
+    }
+    if (state.q) {
+      const q = state.q.toLowerCase();
+      const hay = [e.name, e.id, fOffering(e), e.offering, fLimits(e), e.limits, fNote(e), e.note, (e.model_ids || []).join(' '), (e.models || []).join(' '), e.base].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }
+  function fmtNum(n) { return Number(n).toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US'); }
+  function quotaRowLabel(q, kind) {
+    const Q = T.quota, rows = (q && q.rows) || [];
+    if (!rows.length) return Q.none;
+    let best = rows[0];
+    for (const r of rows) if (r.amount > best.amount) best = r;
+    const scope = Q.scopes[best.scope] || best.scope || Q.scopes.unspecified;
+    const cond = isRu() ? (best.condition_ru || best.condition || '') : (best.condition || '');
+    const varies = rows.some(r => r.amount !== best.amount);
+    return (varies ? Q.upto : '') + fmtNum(best.amount) + ' ' + (kind === 'req' ? Q.reqUnit : Q.tokUnit) + ' · ' + scope + (cond ? ' · ' + cond : '');
+  }
+  function quotaLineHTML(e) {
+    const kind = state.sort === 'req' ? 'req' : state.sort === 'tok' ? 'tok' : null;
+    if (!kind) return '';
+    const q = kind === 'req' ? e.q_req : e.q_tok;
+    if (!q || !q.rows || !q.rows.length) return '<div class="quota-line none">⏱ ' + esc(T.quota.none) + '</div>';
+    return '<div class="quota-line" title="' + esc(T.quota.title) + '">⏱ ' + esc(quotaRowLabel(q, kind)) + '</div>';
+  }
+  function quotaModalHTML(e) {
+    const Q = T.quota;
+    const block = (kind, label, q) => {
+      if (!q || !q.rows || !q.rows.length) return '';
+      return '<div class="quota-kind"><div class="quota-kind-head">' + esc(label) + '</div><div class="quota-list">' +
+        q.rows.map(r => {
+          const scope = Q.scopes[r.scope] || r.scope || Q.scopes.unspecified;
+          const cond = isRu() ? (r.condition_ru || r.condition || '') : (r.condition || '');
+          return '<div class="quota-row"><b>' + esc(fmtNum(r.amount)) + '</b> ' + esc(kind === 'req' ? Q.reqUnit : Q.tokUnit) + ' · ' + esc(scope) + (cond ? ' · ' + esc(cond) : '') + '</div>';
+        }).join('') + '</div></div>';
+    };
+    const html = block('req', Q.reqKind, e.q_req) + block('tok', Q.tokKind, e.q_tok);
+    if (!html) return '';
+    return '<div class="sec"><h3>' + esc(Q.title) + '</h3>' + html + '<p class="muted" style="margin-top:8px;font-size:12.5px">' + esc(Q.note) + '</p></div>';
+  }
+  function sortList(list) {
+    const s = state.sort;
+    return list.slice().sort((a, b) => {
+      if (s === 'req' || s === 'tok') {
+        const key = s === 'req' ? 'q_req' : 'q_tok';
+        const av = a[key] && typeof a[key].max === 'number' ? a[key].max : -1;
+        const bv = b[key] && typeof b[key].max === 'number' ? b[key].max : -1;
+        if (av !== bv) return bv - av;
+        return b.score - a.score || a.name.localeCompare(b.name, lang);
+      }
+      if (s === 'name') return a.name.localeCompare(b.name, lang);
+      if (s === 'check') return String(b.check).localeCompare(String(a.check));
+      if (s === 'models') return ((b.model_ids || []).length + (b.model_more || 0)) - ((a.model_ids || []).length + (a.model_more || 0));
+      if (s === 'rank') { const ra = a.rank == null ? 9999 : a.rank, rb = b.rank == null ? 9999 : b.rank; return ra !== rb ? ra - rb : b.score - a.score; }
+      return b.score - a.score || a.name.localeCompare(b.name, lang);
+    });
+  }
+  function anyFilter() { return state.q || state.cat !== 'all' || state.flags.size || state.favOnly; }
+  function filtered() { return sortList(DATA.filter(passes)); }
+
+  function trainBadge(e) {
+    if (e.trains === 'no') return '<span class="badge good">' + esc(T.badges.notrain) + '</span>';
+    if (e.trains === 'opt-out') return '<span class="badge warn">' + esc(T.badges.optout) + '</span>';
+    if (e.trains === 'yes') return '<span class="badge bad">' + esc(T.badges.train) + '</span>';
+    return '';
+  }
+
+  function cardHTML(e, idx) {
+    const flags = [];
+    flags.push(trainBadge(e));
+    if (e.ru_no_vpn) flags.push('<span class="badge acc">' + esc(T.badges.ruvpn) + '</span>');
+    if (e.ru_ui) flags.push('<span class="badge">' + esc(T.badges.ruui) + '</span>');
+    if (e.rub) flags.push('<span class="badge">' + esc(T.badges.rub) + '</span>');
+    if (e.noacct) flags.push('<span class="badge good">' + esc(T.badges.noacct) + '</span>');
+    if (!e.card) flags.push('<span class="badge">' + esc(T.badges.nocard) + '</span>');
+    if (e.prov) flags.push('<span class="badge warn">' + esc(T.badges.new) + '</span>');
+    if (e.stale_fixes && e.stale_fixes.length) flags.push('<span class="badge warn">' + esc(T.badges.stale) + '</span>');
+    if (e.source === 'habr') flags.push('<span class="badge">' + esc(T.badges.habr) + '</span>');
+    const models = (e.model_ids || []).slice(0, 4).map(m => '<span class="mchip" data-model="' + esc(m) + '">' + esc(m) + '</span>').join('') +
+      ((e.model_more || 0) > 0 ? '<span class="mchip" data-more="' + esc(e.id) + '">+' + e.model_more + '</span>' : '');
+    const urlHtml = e.base
+      ? '<div class="url-row"><span class="url">' + esc(e.base) + '</span><button class="copy-mini" data-copy-base="' + esc(e.base) + '">' + esc(T.card.copy) + '</button></div>'
+      : '<div class="url-row"><span class="url none">' + esc(T.card.noBase) + '</span></div>';
+    const isFav = favs.has(e.id), inCfg = cfgIds.includes(e.id);
+    const CL = CAT_LABEL[lang];
+    return '<article class="card' + (isFav ? ' is-fav' : '') + (inCfg ? ' is-cfg' : '') + '" data-cat="' + esc(e.cat) + '" data-id="' + esc(e.id) + '" style="animation-delay:' + Math.min(idx, 10) * 22 + 'ms">' +
+      '<div class="card-head">' +
+        '<div class="avatar">' + esc(e.name.trim().charAt(0).toUpperCase()) + '</div>' +
+        '<div style="min-width:0"><div class="name">' + esc(e.name) + '</div><div class="cat">' + esc(CAT_ICON[e.cat] || '') + ' ' + esc(CL[e.cat] || e.cat) + '</div></div>' +
+        '<div class="head-btns">' +
+          '<button class="iconact' + (inCfg ? ' cfg on' : '') + '" data-addcfg="' + esc(e.id) + '" title="' + esc(inCfg ? T.card.rmCfg : T.card.addCfg) + '"' + (e.base ? '' : ' disabled') + '>' + (inCfg ? '✓' : '＋') + '</button>' +
+          '<button class="iconact fav' + (isFav ? ' on' : '') + '" data-fav="' + esc(e.id) + '" title="' + esc(isFav ? T.card.favRm : T.card.favAdd) + '">' + (isFav ? '★' : '☆') + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="reliability" title="' + esc(scReasons(e).join(' · ')) + '">' +
+        '<span class="score-badge ' + scClass(e.score) + '">' + e.score.toFixed(1) + '</span>' +
+        '<span class="rel-label">' + esc(scGradeShort(e.score)) + '</span>' +
+        '<span class="bar"><i style="width:' + e.score * 10 + '%;background:' + scColor(e.score) + '"></i></span>' +
+        '<span class="rel-date">' + esc((e.check || '').slice(5).replace('-', '.')) + '</span>' +
+      '</div>' +
+      quotaLineHTML(e) +
+      '<div class="badges">' + flags.filter(Boolean).join('') + '</div>' +
+      '<div class="offering">' + esc(fOffering(e)) + '</div>' +
+      urlHtml +
+      phWarnHtml(e.base) +
+      (models ? '<div class="models">' + models + '</div>' : '') +
+      '<div class="limits">' + esc(fLimits(e)) + '</div>' +
+      '<div class="card-foot">' +
+        '<a class="btn primary sm" href="' + esc(outUrl(e)) + '" target="_blank" rel="noopener">' + esc(T.card.getKey) + '</a>' +
+        '<button class="btn sm" data-details="' + esc(e.id) + '">' + esc(T.card.instruction) + '</button>' +
+        '<button class="btn sm" data-toggle-cfg="' + esc(e.id) + '"' + (e.base ? '' : ' disabled title="' + esc(T.card.noBase) + '"') + '>' + esc(T.card.config) + '</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function render() {
+    const list = filtered();
+    $('#grid').innerHTML = list.map(cardHTML).join('');
+    $('#empty').style.display = list.length ? 'none' : 'block';
+    $('#count').textContent = T.count(list.length, DATA.length);
+    $('#reset').style.display = anyFilter() ? '' : 'none';
+    const fn = document.getElementById('fav-n'); if (fn) fn.textContent = favs.size;
+    $('#export-btn').disabled = !list.length;
+    list.forEach(e => {
+      if (!e.base) return;
+      const card = document.querySelector('.card[data-id="' + cssEsc(e.id) + '"]');
+      if (!card) return;
+      const box = document.createElement('div');
+      box.className = 'cfg-box'; box.dataset.cfg = e.id;
+      box.innerHTML = phWarnHtml(e.base) + '<pre class="kv" style="margin:0">' + esc(opencodeConfig(e)) + '</pre>';
+      card.insertBefore(box, card.querySelector('.card-foot'));
+    });
+    updateDock();
+  }
+  function updateDock() {
+    $('#dock-cfg-n').textContent = cfgIds.length;
+    $('#dock-cmp-n').textContent = cmpIds.length;
+    $('#dock-cfg').style.display = cfgIds.length ? '' : 'none';
+    $('#dock-cmp').style.display = cmpIds.length ? '' : 'none';
+    $('#dock').classList.toggle('show', cfgIds.length + cmpIds.length > 0);
+  }
+
+  /* ================= modal ================= */
+  let modalState = { type: null, id: null };
+  function rerenderModal() {
+    if (!modalState.type) return;
+    if (modalState.type === 'provider') renderProvider(modalState.id, false);
+    else if (modalState.type === 'guide') renderGuide();
+    else if (modalState.type === 'builder') renderBuilder();
+    else if (modalState.type === 'compare') renderCompare();
+    else if (modalState.type === 'quiz') renderQuiz();
+  }
+  function showModal() {
+    $('#overlay').classList.add('open'); $('#overlay').scrollTop = 0; document.body.style.overflow = 'hidden';
+  }
+  function openModal(id, push) {
+    if (!BY_ID[id]) return;
+    modalState = { type: 'provider', id };
+    renderProvider(id, push);
+  }
+  function renderProvider(id, push) {
+    const e = BY_ID[id]; if (!e) return;
+    const M = T.modal, CL = CAT_LABEL[lang];
+    const models = (e.model_ids || []).map(m => '<span class="mchip" data-model="' + esc(m) + '">' + esc(m) + '</span>').join('');
+    const isFav = favs.has(id), inCfg = cfgIds.includes(id), inCmp = cmpIds.includes(id);
+    const links = [
+      '<a class="btn primary" href="' + esc(outUrl(e)) + '" target="_blank" rel="noopener">' + esc(M.getKey) + '</a>',
+      SAFE.isSafeHref(e.url) ? '<a class="btn" href="' + esc(SAFE.safeHref(e.url)) + '" target="_blank" rel="noopener">' + esc(M.site) + '</a>' : '',
+      SAFE.isSafeHref(e.page) ? '<a class="btn" href="' + esc(SAFE.safeHref(e.page)) + '" target="_blank" rel="noopener">' + esc(M.source) + '</a>' : '',
+      '<button class="btn" data-copy-link="' + esc(e.id) + '">' + esc(M.copyLink) + '</button>',
+      '<button class="btn' + (inCfg ? ' on' : '') + '" data-addcfg="' + esc(e.id) + '"' + (e.base ? '' : ' disabled') + '>' + esc(inCfg ? M.inCfg : M.addCfg) + '</button>',
+      '<button class="btn' + (inCmp ? ' on' : '') + '" data-cmp="' + esc(e.id) + '">' + esc(inCmp ? M.inCmp : M.cmp) + '</button>',
+      '<a class="btn" href="' + esc(pageHref(e.id)) + '">' + esc(M.page) + '</a>',
+    ].join('');
+    const quote = fQuote(e);
+    $('#modal').className = 'modal';
+    $('#modal').innerHTML =
+      '<div class="modal-head">' +
+        '<div class="avatar">' + esc(e.name.trim().charAt(0).toUpperCase()) + '</div>' +
+        '<div style="min-width:0"><h2>' + esc(e.name) + '</h2><div class="cat">' + esc(CAT_ICON[e.cat] || '') + ' ' + esc(CL[e.cat] || e.cat) + ' · ' + esc(M.checked) + ' ' + esc(e.check || '—') + (e.prov ? ' · ' + esc(M.newTag) : '') + '</div></div>' +
+        '<button class="iconact fav' + (isFav ? ' on' : '') + '" data-fav="' + esc(e.id) + '" title="' + esc(M.favTitle) + '" style="margin-left:auto">' + (isFav ? '★' : '☆') + '</button>' +
+        '<button class="mclose" data-close="1" aria-label="Close">×</button>' +
+      '</div>' +
+      '<div class="modal-body">' +
+        '<div class="sec"><div class="rel-big">' +
+          '<div class="ring" style="background:conic-gradient(' + scColor(e.score) + ' ' + (e.score * 10) + '%, rgba(255,255,255,.1) 0)"><b>' + e.score.toFixed(1) + '</b></div>' +
+          '<div><div style="font-weight:700;font-size:15px">' + esc(scGrade(e.score)) + '</div><div class="rel-explain">' + esc(scReasons(e).join(' · ')) + '</div></div>' +
+        '</div></div>' +
+        '<div class="sec"><h3>' + esc(M.what) + '</h3><p>' + esc(fOffering(e)) + '</p>' + ((e.stale_fixes && e.stale_fixes.length) ? '<div class="ph-warn">' + esc(M.staleNote) + '</div>' : '') + '</div>' +
+        '<div class="sec"><h3>' + esc(M.steps) + '</h3>' + stepsHTML(e) + '</div>' +
+        '<div class="sec"><h3>' + esc(M.connect) + '</h3>' +
+          (e.base
+            ? '<div class="kv">' + esc(e.base) + '</div>' + phWarnHtml(e.base) + '<div style="margin-top:7px;display:flex;gap:8px;flex-wrap:wrap"><button class="copy-mini" data-copy-base="' + esc(e.base) + '">' + esc(M.copyBase) + '</button></div>'
+            : '<p class="muted">' + esc(M.noBase) + '</p>') +
+          (e.anthro ? '<p class="muted" style="margin-top:10px;font-size:13px">' + esc(M.anthro) + '</p><div class="kv">' + esc(e.anthro) + '</div>' : '') +
+          (e.auth ? '<p class="muted" style="margin-top:10px;font-size:13px">' + esc(M.auth) + (e.auth === 'none' ? esc(M.authNone) : esc(M.authKey)) + (e.oai ? esc(M.oai) : '') + '</p>' : '') +
+          (fNote(e) ? '<p class="muted" style="margin-top:8px;font-size:13px">💡 ' + esc(fNote(e)) + '</p>' : '') +
+        '</div>' +
+        (models ? '<div class="sec"><h3>' + esc(M.models) + '</h3><div class="models">' + models + (e.model_more ? '<span class="mchip">+' + e.model_more + '</span>' : '') + '</div></div>' : '') +
+        (fLimits(e) ? '<div class="sec"><h3>' + esc(M.limits) + '</h3><p class="muted" style="font-size:13.5px;white-space:pre-line">' + esc(fLimits(e)) + '</p></div>' : '') +
+        quotaModalHTML(e) +
+        (e.base ? '<div class="sec"><h3>' + esc(M.config) + '</h3>' +
+          phWarnHtml(e.base) +
+          '<div class="kv">' + esc(opencodeConfig(e)) + '</div>' +
+          '<div style="margin-top:9px;display:flex;gap:8px;flex-wrap:wrap">' +
+            '<button class="btn primary sm" data-copy-cfg="' + esc(e.id) + '">' + esc(M.copyCfg) + '</button>' +
+            (envCmd(e) ? '<button class="btn sm" data-copy-env="' + esc(e.id) + '">' + esc(M.copyEnv) + '</button>' : '') +
+          '</div>' +
+          '<p class="muted" style="margin-top:9px;font-size:13px">' + M.cfgHint + '</p>' +
+          '<div class="kv">' + esc(envLine(e)) + '</div>' +
+        '</div>' : '') +
+        ((quote || e.trains) ? '<div class="sec"><h3>' + esc(M.data) + '</h3><p style="font-size:13.5px">' +
+          (e.trains === 'no' ? M.dataNo : e.trains === 'opt-out' ? M.dataOpt : e.trains === 'yes' ? M.dataYes : M.dataUnk) +
+          '</p>' + (quote ? '<p class="muted" style="font-size:13px;font-style:italic">«' + esc(quote) + '»' + (e.trains_url && SAFE.isSafeHref(e.trains_url) ? ' — <a href="' + esc(SAFE.safeHref(e.trains_url)) + '" target="_blank" rel="noopener">' + esc(M.sourceLink) + '</a>' : '') + '</p>' : '') + '</div>' : '') +
+        (e.health ? '<div class="sec"><h3>' + (isRu() ? 'Доступность (замер из одной точки)' : 'Availability (single-point measurement)') + '</h3>' +
+          '<p class="muted" style="font-size:13px">' +
+          (e.health.uptimePercent === null || e.health.uptimePercent === undefined
+            ? (isRu() ? 'мало данных' : 'not enough data')
+            : esc(String(e.health.uptimePercent)) + '% ' + (isRu() ? 'аптайм' : 'uptime')) +
+          ' · ' + (isRu() ? 'замеров: ' : 'measurements: ') + esc(String(e.health.totalChecks || 0)) +
+          (e.health.firstTrySuccessPercent !== null && e.health.firstTrySuccessPercent !== undefined ? ' · ' + (isRu() ? 'с первой попытки: ' : 'first-try: ') + esc(String(e.health.firstTrySuccessPercent)) + '%' : '') +
+          (e.health.medianLatencyMs !== null && e.health.medianLatencyMs !== undefined ? ' · ' + esc(String(e.health.medianLatencyMs)) + (isRu() ? ' мс медиана' : ' ms median') : '') +
+          (e.health.lastCheck ? ' · ' + (isRu() ? 'проверка ' : 'checked ') + esc(e.health.lastCheck) : '') +
+          '</p>' + (e.health.resultCounts && e.health.resultCounts.request_error > 0 ? '<p class="muted" style="font-size:13px;color:#ffc1c1!important">' + (isRu() ? 'Ошибки запроса (4xx, кроме 429): ' : 'Request errors (4xx except 429): ') + esc(String(e.health.resultCounts.request_error)) + '</p>' : '') +
+          '<p class="muted" style="font-size:12px">' + (isRu() ? 'Ошибки ключа, ошибки запроса (4xx, кроме 429) и 429 не считаются недоступностью; на рейтинг не влияет.' : 'Key errors, request errors (4xx except 429) and 429 are not counted as downtime; does not affect the rating.') + '</p></div>' : '') +
+        '<div class="modal-foot">' + links + '</div>' +
+      '</div>';
+    showModal();
+    if (push !== false) { try { history.replaceState(null, '', '#p/' + id); } catch (err) {} }
+  }
+  function closeModal() {
+    $('#overlay').classList.remove('open'); document.body.style.overflow = '';
+    modalState = { type: null, id: null };
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+  }
+
+  /* guide */
+  function openGuide() { modalState = { type: 'guide' }; renderGuide(); }
+  function renderGuide() {
+    $('#modal').className = 'modal';
+    $('#modal').innerHTML =
+      '<div class="modal-head">' +
+        '<div class="avatar" style="background:var(--grad)">🚀</div>' +
+        '<div><h2>' + (isRu() ? 'Как подключить бесплатный API за 3 минуты' : 'How to connect a free API in 3 minutes') + '</h2><div class="cat">' + (isRu() ? 'Универсальная инструкция для OpenCode, Claude Code, Cline и любого OpenAI-совместимого клиента' : 'Universal guide for OpenCode, Claude Code, Cline and any OpenAI-compatible client') + '</div></div>' +
+        '<button class="mclose" data-close="1" aria-label="Close" style="margin-left:auto">×</button>' +
+      '</div>' +
+      '<div class="modal-body guide">' + T.guide +
+        '<div class="modal-foot">' + T.guideFoot + '</div>' +
+      '</div>';
+    showModal();
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+  }
+
+  /* builder */
+  function openBuilder() { modalState = { type: 'builder' }; renderBuilder(); }
+  function renderBuilder() {
+    const B = T.builder;
+    const items = cfgIds.map(id => BY_ID[id]).filter(e => e && e.base);
+    const merged = mergedConfig();
+    const lt = litellmBuild();
+    const envs = items.map(e => envCmd(e) || (lt.groups.some(g => g.e.id === e.id) ? 'setx ' + envName(e) + ' "not-needed"' : '')).filter(Boolean);
+    $('#modal').className = 'modal wide';
+    $('#modal').innerHTML =
+      '<div class="modal-head">' +
+        '<div class="avatar" style="background:linear-gradient(135deg,#34d399,#6ea8fe)">⚙</div>' +
+        '<div><h2>' + esc(B.title) + '</h2><div class="cat">' + esc(B.sub(items.length)) + '</div></div>' +
+        '<button class="mclose" data-close="1" aria-label="Close" style="margin-left:auto">×</button>' +
+      '</div>' +
+      '<div class="modal-body">' +
+        (items.length ?
+          '<div class="sec"><h3>' + esc(B.providers) + '</h3><div class="models">' +
+            items.map(e => '<span class="badge" style="font-size:12.5px;padding:4px 10px">' + esc(e.name) + ' <button class="copy-mini" data-removecfg="' + esc(e.id) + '" style="border:0;padding:0 0 0 4px" title="' + esc(B.removeT) + '">✕</button></span>').join('') +
+          '</div></div>' +
+          (envs.length ? '<div class="sec"><h3>' + esc(B.envs) + '</h3><div class="kv">' + esc(envs.join('\n')) + '</div><div style="margin-top:8px"><button class="btn sm" data-copy-allenv="1">' + esc(B.copyEnv) + '</button></div></div>' : '') +
+          '<div class="sec"><h3>' + esc(B.cfg) + '</h3>' + items.map(e => phWarnHtml(e.base)).join('') + '<div class="kv" id="merged-cfg">' + esc(merged) + '</div>' +
+            '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' +
+              '<button class="btn primary sm" data-copy-merged="1">' + esc(B.copyCfg) + '</button>' +
+              '<button class="btn sm" id="download-cfg">' + esc(B.download) + '</button>' +
+              '<button class="btn sm" id="merge-into-existing">' + esc(B.copyProvider) + '</button>' +
+            '</div>' +
+            '<p class="muted" style="margin-top:10px;font-size:13px">' + B.hint + '</p>' +
+          '</div>' +
+          '<div class="sec"><h3>' + esc(B.ltTitle) + '</h3>' +
+            (lt.groups.length ? (
+              lt.groups.map(g => phWarnHtml(g.e.base)).join('') +
+              '<div class="kv" id="litellm-cfg">' + esc(lt.yaml) + '</div>' +
+              '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' +
+                '<button class="btn primary sm" data-copy-litellm="1">' + esc(B.ltCopy) + '</button>' +
+                '<button class="btn sm" id="download-litellm">' + esc(B.ltDownload) + '</button>' +
+              '</div>' +
+              '<p class="muted" style="margin-top:10px;font-size:13px">' + B.ltHint + '</p>' +
+              '<div class="kv">' + esc('litellm --config litellm_config.yaml --port 4000') + '</div>'
+            ) : '<p class="muted">' + esc(B.ltNone) + '</p>') +
+            (lt.skippedNoBase.length ? '<p class="muted" style="margin-top:8px;font-size:13px">' + esc(B.ltSkippedNoBase) + esc(lt.skippedNoBase.map(e => e.name).join(', ')) + '</p>' : '') +
+            (lt.skippedNoModels.length ? '<p class="muted" style="margin-top:6px;font-size:13px">' + esc(B.ltSkippedNoModels) + esc(lt.skippedNoModels.map(e => e.name).join(', ')) + '</p>' : '') +
+            (lt.groups.some(g => g.e.auth === 'none' || g.e.noacct) ? '<p class="muted" style="margin-top:6px;font-size:13px">' + B.ltAnon + '</p>' : '') +
+          '</div>' +
+          '<div class="sec"><h3>' + esc(B.quick) + '</h3><p class="muted" style="font-size:13px">' + B.quickText + '</p></div>'
+          : '<p class="muted">' + esc(B.empty) + '</p>') +
+        '<div class="modal-foot"><button class="btn" data-close="1">' + esc(B.close) + '</button>' + (items.length ? '<button class="btn ghost" id="clear-cfg">' + esc(B.clear) + '</button>' : '') + '</div>' +
+      '</div>';
+    showModal();
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+  }
+
+  /* compare */
+  function openCompare() { modalState = { type: 'compare' }; renderCompare(); }
+  function renderCompare() {
+    const C = T.compare, CL = CAT_LABEL[lang];
+    const items = cmpIds.map(id => BY_ID[id]).filter(Boolean);
+    const rows = [
+      [C.rows.score, e => '<b class="' + scClass(e.score) + '" style="padding:2px 6px;border-radius:6px">' + e.score.toFixed(1) + '</b> <span class="muted" style="font-size:12px">' + esc(scGradeShort(e.score)) + '</span>'],
+      [C.rows.cat, e => esc(CL[e.cat] || e.cat)],
+      [C.rows.base, e => e.base ? '<span style="font:12px var(--mono);color:#b9d4ff;overflow-wrap:anywhere">' + esc(e.base) + '</span>' : '<span class="muted">—</span>'],
+      [C.rows.models, e => (e.model_ids || []).length ? (e.model_ids || []).slice(0, 6).map(m => '<span class="mchip">' + esc(m) + '</span>').join(' ') + ((e.model_more || 0) ? ' +' + e.model_more : '') : '<span class="muted">—</span>'],
+      [C.rows.limits, e => '<span class="muted" style="font-size:12.5px;white-space:pre-line">' + esc((fLimits(e) || '—').slice(0, 340)) + (fLimits(e).length > 340 ? '…' : '') + '</span>'],
+      [C.rows.data, e => e.trains === 'no' ? C.dataY : e.trains === 'opt-out' ? C.dataO : e.trains === 'yes' ? C.dataN : C.dataU],
+      [C.rows.ru, e => e.ru_no_vpn ? C.ruY : (e.ru_no_vpn === false ? C.ruN : C.none)],
+      [C.rows.card, e => e.card ? C.cardY : C.cardN],
+      [C.rows.check, e => esc(e.check || '—')],
+    ];
+    $('#modal').className = 'modal wide';
+    $('#modal').innerHTML =
+      '<div class="modal-head">' +
+        '<div class="avatar" style="background:linear-gradient(135deg,#a78bfa,#6ea8fe)">⇄</div>' +
+        '<div><h2>' + esc(C.title) + '</h2><div class="cat">' + esc(C.sub(items.length)) + '</div></div>' +
+        '<button class="mclose" data-close="1" aria-label="Close" style="margin-left:auto">×</button>' +
+      '</div>' +
+      '<div class="modal-body">' +
+        (items.length ?
+          '<div class="cmp-wrap"><table class="cmp"><thead><tr><th></th>' +
+            items.map(e => '<th><span style="display:inline-flex;align-items:center;gap:8px"><span class="avatar" style="width:28px;height:28px;flex-basis:28px;font-size:12px;border-radius:8px">' + esc(e.name.trim().charAt(0)) + '</span>' + esc(e.name) + '<button class="rm" data-rmcmp="' + esc(e.id) + '" title="' + esc(C.rmTitle) + '">×</button></span></th>').join('') +
+          '</tr></thead><tbody>' +
+            rows.map(([label, fn]) => '<tr><th>' + esc(label) + '</th>' + items.map(e => '<td>' + fn(e) + '</td>').join('') + '</tr>').join('') +
+          '</tbody></table></div>' +
+          '<div class="modal-foot">' +
+            '<button class="btn primary" data-close="1">' + esc(C.done) + '</button>' +
+            '<button class="btn" data-addallcfg="1">' + esc(C.addAll) + '</button>' +
+            '<button class="btn ghost" id="clear-cmp">' + esc(C.clear) + '</button>' +
+          '</div>'
+          : '<p class="muted">' + esc(C.empty) + '</p><div class="modal-foot"><button class="btn" data-close="1">' + esc(C.close) + '</button></div>') +
+      '</div>';
+    showModal();
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+  }
+
+  /* ================= quiz: find an API in 30 seconds ================= */
+  let quizState = { answers: {}, step: 0 };
+  const QUIZ_KEYS = ['model', 'from', 'trains', 'format'];
+  function openQuiz() { modalState = { type: 'quiz' }; quizState = { answers: {}, step: 0 }; renderQuiz(); }
+  function quizMatch() {
+    const a = quizState.answers;
+    const map = { deepseek: ['deepseek'], gemini: ['gemini'], glm: ['glm', 'z-ai', 'zai', 'zhipu'], qwen: ['qwen'] };
+    return DATA.filter(e => {
+      if (a.model && a.model !== 'any') {
+        const hay = [e.id, e.name, e.offering, e.offering_ru || '', (e.model_ids || []).join(' '), (e.models || []).join(' ')].join(' ').toLowerCase();
+        if (!map[a.model].some(k => hay.includes(k))) return false;
+      }
+      if (a.from === 'ru' && !e.ru_no_vpn) return false;
+      if (a.trains === 'notrain' && e.trains !== 'no') return false;
+      if (a.format === 'api' && (e.cat === 'agent' || !e.base)) return false;
+      if (a.format === 'claude' && !e.anthro) return false;
+      if (a.format === 'agent' && e.cat !== 'agent') return false;
+      return true;
+    }).sort((x, y) => y.score - x.score);
+  }
+  function renderQuiz() {
+    const Q = T.quiz, CL = CAT_LABEL[lang];
+    const step = quizState.step;
+    let body = '';
+    if (step < Q.qs.length) {
+      const q = Q.qs[step], key = QUIZ_KEYS[step];
+      body = '<div class="quiz-dots">' + Q.qs.map((_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('') + '</div>' +
+        '<div class="muted" style="font-size:12.5px;letter-spacing:.06em;text-transform:uppercase">' + esc(Q.step(step + 1)) + '</div>' +
+        '<div class="quiz-q">' + esc(q.q) + '</div>' +
+        '<div class="quiz-opts">' + q.opts.map(o => '<button class="quiz-opt" data-quiz-pick="' + esc(o[0]) + '"><span>' + esc(o[1]) + '</span><span class="arrow">→</span></button>').join('') + '</div>' +
+        '<div class="modal-foot">' + (step > 0 ? '<button class="btn" id="quiz-back">' + esc(Q.back) + '</button>' : '') + '<button class="btn ghost" data-close="1">' + esc(Q.close) + '</button></div>';
+    } else {
+      const res = quizMatch();
+      const show = res.length ? res.slice(0, 8) : DATA.slice().sort((a, b) => b.score - a.score).slice(0, 5);
+      body = '<div class="muted" style="font-size:12.5px;letter-spacing:.06em;text-transform:uppercase">' + esc(Q.results) + '</div>' +
+        '<div class="quiz-q">' + esc(res.length ? Q.found(res.length) : Q.none) + (res.length ? '' : ' — ' + esc(Q.relax)) + '</div>' +
+        '<div class="quiz-res">' + show.map(e => '<div class="quiz-card">' +
+          '<span class="score-badge ' + scClass(e.score) + '">' + e.score.toFixed(1) + '</span>' +
+          '<div class="qc-main"><div class="qc-name">' + esc(e.name) + '</div><div class="qc-off">' + esc(CAT_ICON[e.cat] || '') + ' ' + esc(CL[e.cat] || e.cat) + ' · ' + esc(fOffering(e)) + '</div></div>' +
+          '<div class="qc-btns"><button class="btn sm" data-quiz-open="' + esc(e.id) + '">' + esc(Q.instr) + '</button><a class="btn sm" href="' + esc(pageHref(e.id)) + '">' + esc(Q.page) + '</a></div>' +
+        '</div>').join('') + '</div>' +
+        '<div class="modal-foot"><button class="btn primary" id="quiz-restart">' + esc(Q.restart) + '</button><button class="btn" data-close="1">' + esc(Q.close) + '</button></div>';
+    }
+    $('#modal').className = 'modal wide';
+    $('#modal').innerHTML =
+      '<div class="modal-head">' +
+        '<div class="avatar" style="background:linear-gradient(135deg,#6ea8fe,#f472b6)">🎯</div>' +
+        '<div><h2>' + esc(Q.title) + '</h2><div class="cat">' + esc(Q.sub) + '</div></div>' +
+        '<button class="mclose" data-close="1" aria-label="Close" style="margin-left:auto">×</button>' +
+      '</div>' +
+      '<div class="modal-body">' + body + '</div>';
+    showModal();
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+  }
+
+  /* ================= spotlight ================= */
+  const sp = { open: false, items: [], active: 0 };
+  const RUNNERS = { guide: () => openGuide(), builder: () => openBuilder(), compare: () => openCompare(), random: () => randomApi(), export: () => exportJSON() };
+  function spRender() {
+    const P = T.palette;
+    const q = $('#sp-input').value.trim().toLowerCase();
+    const actions = P.acts.filter(a => !q || a.t.toLowerCase().includes(q));
+    const provs = DATA.filter(e => {
+      if (!q) return true;
+      return [e.name, e.id, fOffering(e), e.offering, (e.model_ids || []).join(' '), (e.models || []).join(' ')].join(' ').toLowerCase().includes(q);
+    }).sort((a, b) => b.score - a.score).slice(0, q ? 8 : 5);
+    const CL = CAT_LABEL[lang];
+    sp.items = [...actions.map(a => ({ type: 'act', a })), ...provs.map(e => ({ type: 'prov', e }))];
+    sp.active = Math.min(sp.active, Math.max(0, sp.items.length - 1));
+    let html = '';
+    if (actions.length) html += '<div class="sp-sec">' + esc(P.actions) + '</div>' + actions.map((a, i) => '<div class="sp-item' + (i === sp.active ? ' active' : '') + '" data-sp="' + i + '"><span class="ico">' + a.ico + '</span><span class="sp-t">' + esc(a.t) + '</span><span class="sp-d">' + esc(a.d) + '</span></div>').join('');
+    if (provs.length) {
+      const off = actions.length;
+      html += '<div class="sp-sec">' + esc(P.services) + '</div>' + provs.map((e, i) => '<div class="sp-item' + (off + i === sp.active ? ' active' : '') + '" data-sp="' + (off + i) + '"><span class="avatar">' + esc(e.name.trim().charAt(0)) + '</span><span class="sp-t">' + esc(e.name) + '</span><span class="sp-d">' + e.score.toFixed(1) + ' · ' + esc(CL[e.cat] || '') + '</span></div>').join('');
+    }
+    if (!html) html = '<div class="sp-empty">' + esc(P.empty) + '</div>';
+    $('#sp-list').innerHTML = html;
+    const el = document.querySelector('.sp-item.active'); if (el && q) el.scrollIntoView({ block: 'nearest' });
+  }
+  function spOpen() { sp.open = true; $('#sp-overlay').classList.add('open'); $('#sp-input').value = ''; sp.active = 0; spRender(); setTimeout(() => $('#sp-input').focus(), 30); }
+  function spClose() { sp.open = false; $('#sp-overlay').classList.remove('open'); }
+  function spRun(i) {
+    const it = sp.items[i]; if (!it) return;
+    spClose();
+    if (it.type === 'act') RUNNERS[it.a.run](); else openModal(it.e.id);
+  }
+  function spHighlight() {
+    document.querySelectorAll('.sp-item').forEach((x, i) => x.classList.toggle('active', i === sp.active));
+    const el = document.querySelector('.sp-item.active'); if (el) el.scrollIntoView({ block: 'nearest' });
+  }
+
+  /* ================= misc actions ================= */
+  function randomApi() { const pool = DATA.filter(e => e.base); const e = pool[Math.floor(Math.random() * pool.length)]; if (e) openModal(e.id); }
+  function download(filename, text, mime) {
+    const blob = new Blob([text], { type: mime || 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  function exportJSON() { download('free-apis.json', JSON.stringify(filtered(), null, 2)); toast(T.toasts.exported); }
+  function exportCSV() {
+    const rows = filtered();
+    const head = ['id', 'name', 'category', 'score', 'base_url', 'key_url', 'models', 'no_vpn_ru', 'no_card', 'trains_on_data', 'verified'];
+    const cell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const lines = [head.join(',')];
+    rows.forEach(e => lines.push([e.id, e.name, e.cat, e.score, e.base, e.key_url, (e.model_ids || []).join(' '), e.ru_no_vpn ? 'yes' : '', !e.card ? 'yes' : '', e.trains || '', e.check || ''].map(cell).join(',')));
+    download('free-apis.csv', '\uFEFF' + lines.join('\r\n'), 'text/csv;charset=utf-8');
+    toast(T.toasts.csv);
+  }
+  function shareLink() {
+    const p = new URLSearchParams();
+    if (state.q) p.set('q', state.q);
+    if (state.cat !== 'all') p.set('cat', state.cat);
+    if (state.flags.size) p.set('flags', [...state.flags].join(','));
+    if (state.sort !== 'score') p.set('sort', state.sort);
+    if (state.favOnly) p.set('fav', '1');
+    const qs = p.toString();
+    copy(location.href.split('#')[0] + (qs ? '#f/' + qs : ''), T.toasts.share);
+  }
+  function applyHashFilters() {
+    const m = location.hash.match(/^#f\/(.*)$/);
+    if (!m) return false;
+    const p = new URLSearchParams(m[1]);
+    state.q = p.get('q') || ''; $('#q').value = state.q;
+    state.cat = p.get('cat') || 'all';
+    state.flags = new Set((p.get('flags') || '').split(',').filter(f => FLAG_DEFS.includes(f)));
+    state.sort = p.get('sort') || 'score'; $('#sort').value = state.sort;
+    state.favOnly = p.get('fav') === '1';
+    renderChips(); render();
+    return true;
+  }
+  function toggleFav(id) {
+    if (favs.has(id)) { favs.delete(id); toast(T.toasts.favRm); } else { favs.add(id); toast(T.toasts.favAdd); }
+    writeLS(LS.fav, [...favs]);
+    document.querySelectorAll('[data-fav="' + cssEsc(id) + '"]').forEach(b => {
+      const on = favs.has(id);
+      b.classList.toggle('on', on); b.textContent = on ? '★' : '☆';
+      const card = b.closest('.card'); if (card) card.classList.toggle('is-fav', on);
+      b.title = on ? T.card.favRm : T.card.favAdd;
+    });
+    const fn = document.getElementById('fav-n'); if (fn) fn.textContent = favs.size;
+    if (state.favOnly) render();
+  }
+  function toggleCfg(id) {
+    const e = BY_ID[id]; if (!e || !e.base) return;
+    const i = cfgIds.indexOf(id);
+    if (i >= 0) { cfgIds.splice(i, 1); toast(T.toasts.cfgRm); } else { cfgIds.push(id); toast(T.toasts.cfgAdd); }
+    writeLS(LS.cfg, cfgIds);
+    syncCardStates(id); updateDock();
+    if (modalState.type === 'builder') renderBuilder();
+    else if (modalState.type === 'provider' && modalState.id === id) renderProvider(id, false);
+  }
+  function toggleCmp(id) {
+    if (!BY_ID[id]) return;
+    const i = cmpIds.indexOf(id);
+    if (i >= 0) { cmpIds.splice(i, 1); toast(T.toasts.cmpRm); }
+    else { if (cmpIds.length >= 3) { toast(T.toasts.cmpMax); return; } cmpIds.push(id); toast(T.toasts.cmpAdd); }
+    writeLS(LS.cmp, cmpIds); updateDock();
+    if (modalState.type === 'compare') renderCompare();
+    else if (modalState.type === 'provider' && modalState.id === id) renderProvider(id, false);
+  }
+  function syncCardStates(id) {
+    const card = document.querySelector('.card[data-id="' + cssEsc(id) + '"]');
+    if (!card) return;
+    const on = cfgIds.includes(id);
+    card.classList.toggle('is-cfg', on);
+    const b = card.querySelector('[data-addcfg]');
+    if (b) { b.classList.toggle('on', on); b.textContent = on ? '✓' : '＋'; b.title = on ? T.card.rmCfg : T.card.addCfg; }
+  }
+
+  /* clipboard / toast */
+  let toastTimer = null;
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg || T.toasts.copied;
+    t.classList.add('show'); clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 1600);
+  }
+  async function copy(text, msg) {
+    try { await navigator.clipboard.writeText(text); toast(msg || T.toasts.copied); }
+    catch (err) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast(msg || T.toasts.copied); } catch (e2) { toast(T.toasts.fail); }
+      ta.remove();
+    }
+  }
+
+  /* ================= language switch ================= */
+  function setLang(l) {
+    if (l !== 'ru' && l !== 'en') return;
+    lang = l; writeLS(LS.lang, lang); T = I18N[lang];
+    applyStatic(); renderChips(); renderLeaders(); renderBonuses(); render();
+    if (sp.open) spRender();
+    rerenderModal();
+  }
+  $('#lang-switch').addEventListener('click', e => { const b = e.target.closest('button[data-lang]'); if (b) setLang(b.dataset.lang); });
+
+  /* ================= events ================= */
+  $('#q').addEventListener('input', e => { state.q = e.target.value.trim(); render(); });
+  $('#sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
+  $('#cats').addEventListener('click', e => {
+    if (e.target.closest('#fav-chip')) { state.favOnly = !state.favOnly; $('#fav-chip').classList.toggle('on', state.favOnly); render(); return; }
+    const chip = e.target.closest('.chip.cat'); if (!chip) return;
+    state.cat = chip.dataset.cat; renderChips(); render();
+  });
+  $('#flags').addEventListener('click', e => {
+    const chip = e.target.closest('.chip'); if (!chip) return;
+    const f = chip.dataset.flag;
+    if (state.flags.has(f)) state.flags.delete(f); else state.flags.add(f);
+    chip.classList.toggle('on', state.flags.has(f)); render();
+  });
+  function resetFilters() { state.q = ''; $('#q').value = ''; state.cat = 'all'; state.flags.clear(); state.favOnly = false; if (location.hash.indexOf('#f/') === 0) { try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {} } renderChips(); render(); }
+  $('#reset').addEventListener('click', resetFilters);
+  $('#random-btn').addEventListener('click', randomApi);
+  $('#export-btn').addEventListener('click', exportJSON);
+  $('#csv-btn').addEventListener('click', exportCSV);
+  $('#share-btn').addEventListener('click', shareLink);
+  $('#quiz-btn').addEventListener('click', openQuiz);
+  $('#btn-quiz').addEventListener('click', openQuiz);
+  $('#all-bonuses').addEventListener('click', () => {
+    resetFilters();
+    const chip = [...document.querySelectorAll('#cats .chip.cat')].find(c => c.dataset.cat === 'trial');
+    if (chip) chip.click();
+    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+  });
+  $('#btn-guide').addEventListener('click', openGuide);
+  $('#btn-guide-2').addEventListener('click', openGuide);
+  $('#nav-guide').addEventListener('click', e => { e.preventDefault(); openGuide(); });
+  $('#sp-open').addEventListener('click', spOpen);
+  $('#sp-overlay').addEventListener('click', e => { if (e.target.id === 'sp-overlay') spClose(); });
+  $('#sp-input').addEventListener('input', () => { sp.active = 0; spRender(); });
+  $('#sp-list').addEventListener('click', e => { const it = e.target.closest('[data-sp]'); if (it) spRun(Number(it.dataset.sp)); });
+  $('#sp-list').addEventListener('mousemove', e => { const it = e.target.closest('[data-sp]'); if (it && Number(it.dataset.sp) !== sp.active) { sp.active = Number(it.dataset.sp); document.querySelectorAll('.sp-item').forEach(x => x.classList.toggle('active', x === it)); } });
+  $('#dock-cfg').addEventListener('click', openBuilder);
+  $('#dock-cmp').addEventListener('click', openCompare);
+  $('#dock-clear').addEventListener('click', () => { cfgIds = []; cmpIds = []; writeLS(LS.cfg, []); writeLS(LS.cmp, []); updateDock(); render(); toast(T.toasts.cleared); });
+  $('#to-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K' || e.code === 'KeyK')) { e.preventDefault(); sp.open ? spClose() : spOpen(); return; }
+    if (sp.open) {
+      if (e.key === 'Escape') { spClose(); e.preventDefault(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); sp.active = Math.min(sp.items.length - 1, sp.active + 1); spHighlight(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); sp.active = Math.max(0, sp.active - 1); spHighlight(); }
+      else if (e.key === 'Enter') { e.preventDefault(); spRun(sp.active); }
+      return;
+    }
+    if (e.key === 'Escape') closeModal();
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '') && !$('#overlay').classList.contains('open')) {
+      e.preventDefault(); $('#q').focus();
+    }
+  });
+
+  document.addEventListener('mousemove', e => {
+    const c = e.target.closest('.top-card, .card'); if (!c) return;
+    const r = c.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width * 100) + '%', y = ((e.clientY - r.top) / r.height * 100) + '%';
+    if (c.classList.contains('top-card')) { c.style.setProperty('--mx', x); c.style.setProperty('--my', y); }
+    else { c.style.setProperty('--gx', x); c.style.setProperty('--gy', y); }
+  });
+
+  document.addEventListener('click', e => {
+    const t = e.target;
+    const qpick = t.closest('[data-quiz-pick]');
+    if (qpick) { quizState.answers[QUIZ_KEYS[quizState.step]] = qpick.dataset.quizPick; quizState.step++; renderQuiz(); return; }
+    if (t.closest('#quiz-back')) { if (quizState.step > 0) quizState.step--; renderQuiz(); return; }
+    if (t.closest('#quiz-restart')) { quizState = { answers: {}, step: 0 }; renderQuiz(); return; }
+    const qopen = t.closest('[data-quiz-open]');
+    if (qopen) { openModal(qopen.dataset.quizOpen); return; }
+    const topCard = t.closest('[data-open]'); if (topCard) { openModal(topCard.dataset.open); return; }
+    const fav = t.closest('[data-fav]'); if (fav) { e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
+    const addcfg = t.closest('[data-addcfg]'); if (addcfg) { e.stopPropagation(); toggleCfg(addcfg.dataset.addcfg); return; }
+    const cmp = t.closest('[data-cmp]'); if (cmp) { e.stopPropagation(); toggleCmp(cmp.dataset.cmp); return; }
+    if (t.closest('[data-close]') || t.id === 'overlay') { closeModal(); return; }
+    const rmc = t.closest('[data-rmcmp]'); if (rmc) { cmpIds = cmpIds.filter(x => x !== rmc.dataset.rmcmp); writeLS(LS.cmp, cmpIds); updateDock(); renderCompare(); return; }
+    const rmcfg = t.closest('[data-removecfg]'); if (rmcfg) { toggleCfg(rmcfg.dataset.removecfg); return; }
+    if (t.id === 'clear-cfg') { cfgIds = []; writeLS(LS.cfg, []); render(); renderBuilder(); return; }
+    if (t.id === 'clear-cmp') { cmpIds = []; writeLS(LS.cmp, []); updateDock(); renderCompare(); return; }
+    if (t.closest('[data-addallcfg]')) { cmpIds.forEach(id => { if (BY_ID[id] && BY_ID[id].base && !cfgIds.includes(id)) cfgIds.push(id); }); writeLS(LS.cfg, cfgIds); render(); renderBuilder(); return; }
+    const cb = t.closest('[data-copy-base]'); if (cb) { copy(cb.dataset.copyBase, T.toasts.base); return; }
+    const cc = t.closest('[data-copy-cfg]'); if (cc) { const en = BY_ID[cc.dataset.copyCfg]; if (en) copy(opencodeConfig(en), T.toasts.cfg); return; }
+    const ce = t.closest('[data-copy-env]'); if (ce) { const en = BY_ID[ce.dataset.copyEnv]; if (en) copy(envCmd(en), T.toasts.env); return; }
+    const cu = t.closest('[data-copy-curl]'); if (cu) { const en = BY_ID[cu.dataset.copyCurl]; if (en) copy(curlExample(en, firstModel(en)), T.toasts.curl); return; }
+    const cl = t.closest('[data-copy-link]'); if (cl) { copy(location.href.split('#')[0] + '#p/' + cl.dataset.copyLink, T.toasts.link); return; }
+    if (t.closest('[data-copy-merged]')) { copy(mergedConfig(), T.toasts.merged); return; }
+    if (t.closest('[data-copy-litellm]')) { copy(litellmBuild().yaml, T.toasts.ltCopied); return; }
+    if (t.closest('#download-litellm')) { download('litellm_config.yaml', litellmBuild().yaml, 'text/yaml;charset=utf-8'); toast(T.toasts.ltDl); return; }
+    if (t.closest('[data-copy-allenv]')) { copy(cfgIds.map(id => envCmd(BY_ID[id])).filter(Boolean).join('\r\n'), T.toasts.envs); return; }
+    if (t.closest('#merge-into-existing')) { copy(JSON.stringify({ provider: JSON.parse(mergedConfig()).provider }, null, 2), T.toasts.provider); return; }
+    if (t.closest('#download-cfg')) { download('opencode.json', mergedConfig()); toast(T.toasts.dl); return; }
+    const tc = t.closest('[data-toggle-cfg]');
+    if (tc) {
+      const id = tc.dataset.toggleCfg;
+      const box = document.querySelector('.cfg-box[data-cfg="' + id + '"]');
+      if (box) { const show = box.style.display !== 'block'; box.style.display = show ? 'block' : 'none'; tc.textContent = show ? T.card.hide : T.card.config; }
+      return;
+    }
+    const m = t.closest('[data-model]');
+    if (m) { state.q = m.dataset.model; $('#q').value = state.q; closeModal(); render(); $('#catalog').scrollIntoView({ behavior: 'smooth' }); return; }
+    const more = t.closest('[data-more]'); if (more) { openModal(more.dataset.more); return; }
+    const d = t.closest('[data-details]'); if (d) { openModal(d.dataset.details); return; }
+  });
+
+  /* scroll effects */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    $('#progress').style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    $('#to-top').classList.toggle('show', h.scrollTop > 700);
+  }, { passive: true });
+
+  /* deep link */
+  function fromHash() {
+    const m = location.hash.match(/^#p\/(.+)$/);
+    if (m) { const id = decodeURIComponent(m[1]); if (BY_ID[id]) { modalState = { type: 'provider', id }; renderProvider(id, false); } }
+  }
+  window.addEventListener('hashchange', () => { if (!applyHashFilters()) fromHash(); });
+
+  /* boot */
+  applyStatic(); renderChips(); renderLeaders(); renderBonuses(); render();
+  if (!applyHashFilters()) fromHash();
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Правовая информация — FreeAPIs</title>
+<meta name="description" content="Правовая информация FreeAPIs: что такое каталог, рейтинг — оценка редакции, лимиты могут устареть, сайт не связан с провайдерами.">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body data-title-ru="Правовая информация — FreeAPIs" data-title-en="Legal information — FreeAPIs">
+<div class="liquids" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<header class="pg-top">
+  <a class="pg-logo" href="index.html"><span class="pg-logo-mark">F</span>Free<em>APIs</em></a>
+  <nav class="pg-nav"><a href="index.html">Каталог</a><a href="recipes.html">Рецепты</a><a href="rating.html">Методика рейтинга</a><a href="changes.html">Изменения</a></nav>
+  <div class="pg-lang"><button class="on" data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+</header>
+<main class="pg-wrap">
+  <section class="lang-block" data-lang="ru"><h1 class="pg-h1">Правовая информация</h1>
+   <p class="pg-lead">Коротко о том, что такое FreeAPIs и как относиться к данным на сайте.</p>
+   <section class="pg-card"><h2>О каталоге</h2><p>FreeAPIs — информационный каталог бесплатных тарифов LLM API. Сайт не является официальным представителем провайдеров и не связан с ними. Названия сервисов и моделей принадлежат их владельцам.</p></section>
+   <section class="pg-card"><h2>Рейтинг</h2><p>Оценка репутации и полноты данных — эвристика редакции, а не рекомендация, аудит или гарантия качества.</p></section>
+   <section class="pg-card"><h2>Лимиты и условия</h2><p>Бесплатные тарифы, лимиты, модели и условия меняются без предупреждения и могут устареть. Проверяйте актуальные условия на сайте провайдера.</p></section>
+   <section class="pg-card"><h2>Независимость</h2><p>Сайт не связан с провайдерами и не гарантирует бесперебойность или полноту их сервисов. Используйте информацию на свой риск.</p></section></section>
+  <section class="lang-block" data-lang="en" style="display:none"><h1 class="pg-h1">Legal information</h1>
+   <p class="pg-lead">Briefly about what FreeAPIs is and how to treat the data on this site.</p>
+   <section class="pg-card"><h2>About the catalog</h2><p>FreeAPIs is an informational catalog of free LLM API tiers. It is not an official representative of the providers and is not affiliated with them. Service and model names belong to their owners.</p></section>
+   <section class="pg-card"><h2>Rating</h2><p>The reputation and data completeness score is an editorial heuristic, not a recommendation, audit or quality guarantee.</p></section>
+   <section class="pg-card"><h2>Limits and terms</h2><p>Free tiers, limits, models and terms change without notice and may become outdated. Check current terms on the provider's website.</p></section>
+   <section class="pg-card"><h2>Independence</h2><p>The site is not affiliated with the providers and does not guarantee their uptime or completeness. Use the information at your own risk.</p></section></section>
+</main>
+<footer class="pg-foot">
+  <div><a href="index.html">← Все бесплатные API</a> · <a href="legal.html">Правовая информация</a> · <a href="changes.html">Что изменилось</a></div>
+</footer>
+<script>
+(function () {
+  var lang = 'ru';
+  try { var s = localStorage.getItem('freeapis_lang'); if (s === 'en' || s === 'ru') lang = s; } catch (e) {}
+  function apply(l) {
+    lang = l; try { localStorage.setItem('freeapis_lang', l); } catch (e) {}
+    document.documentElement.lang = l;
+    document.querySelectorAll('.lang-block').forEach(function (b) { b.style.display = b.getAttribute('data-lang') === l ? '' : 'none'; });
+    document.querySelectorAll('.pg-lang button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === l); });
+    var t = document.body.getAttribute('data-title-' + l); if (t) document.title = t;
+  }
+  document.querySelectorAll('.pg-lang button').forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); }); });
+  apply(lang);
+})();
+</script>
+</body>
+</html>

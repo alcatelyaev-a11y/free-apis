@@ -1,0 +1,62 @@
+name: Build, test and deploy to Cloudflare Pages
+description: Restores the latest health summary, runs tests, builds dist/ and deploys it with Wrangler.
+inputs:
+  cf_api_token:
+    description: Cloudflare API token (from GitHub secrets)
+    required: true
+  cf_account_id:
+    description: Cloudflare account ID (from GitHub secrets)
+    required: true
+  cf_pages_project:
+    description: Cloudflare Pages project name (from repository variables)
+    required: true
+  site_url:
+    description: Public site URL (from repository variables)
+    required: false
+    default: ''
+  branch:
+    description: Cloudflare Pages branch (main = production)
+    required: false
+    default: main
+
+runs:
+  using: composite
+  steps:
+    - name: Restore fresh health summary from health-history
+      shell: bash
+      run: |
+        if git fetch origin health-history --depth=1 2>/dev/null; then
+          if git show FETCH_HEAD:summary.json > health.summary.json 2>/dev/null; then
+            echo "Health summary restored from health-history"
+          else
+            echo "health-history has no summary.json yet"
+            rm -f health.summary.json
+          fi
+        else
+          echo "health-history branch does not exist yet"
+          rm -f health.summary.json
+        fi
+
+    - name: Run tests (deploy is blocked on failure)
+      shell: bash
+      run: node test.js
+
+    - name: Build dist/ with the latest summary
+      shell: bash
+      env:
+        SITE_URL: ${{ inputs.site_url }}
+      run: node build-dist.js
+
+    - name: Deploy dist/ to Cloudflare Pages
+      shell: bash
+      env:
+        CLOUDFLARE_API_TOKEN: ${{ inputs.cf_api_token }}
+        CLOUDFLARE_ACCOUNT_ID: ${{ inputs.cf_account_id }}
+        CLOUDFLARE_PAGES_PROJECT: ${{ inputs.cf_pages_project }}
+        DEPLOY_BRANCH: ${{ inputs.branch }}
+      run: |
+        if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$CLOUDFLARE_PAGES_PROJECT" ]; then
+          echo "Missing Cloudflare deploy configuration: set secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and variable CLOUDFLARE_PAGES_PROJECT" >&2
+          exit 1
+        fi
+        npx --yes wrangler@4 pages deploy dist --project-name "$CLOUDFLARE_PAGES_PROJECT" --branch "$DEPLOY_BRANCH" --commit-dirty=true

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEA-LION (AI Singapore) — бесплатный API, лимиты и инструкция | FreeAPIs</title>
+<meta name="description" content="OpenAI-совместимый API Сингапура для языковых моделей Юго-Восточной Азии.">
+<meta property="og:title" content="SEA-LION (AI Singapore) — бесплатный API">
+<meta property="og:description" content="OpenAI-совместимый API Сингапура для языковых моделей Юго-Восточной Азии.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../page.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SEA-LION (AI Singapore)","description":"OpenAI-совместимый API Сингапура для языковых моделей Юго-Восточной Азии.","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"aggregateRating":{"@type":"AggregateRating","ratingValue":6.5,"bestRating":10,"worstRating":3,"ratingCount":1}}</script>
+</head>
+<body>
+<div class="liquids" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<header class="pg-top">
+  <a class="pg-logo" href="../index.html"><span class="pg-logo-mark">F</span>Free<em>APIs</em></a>
+  <nav class="pg-nav">
+    <a href="../index.html">Каталог</a>
+    <a href="../recipes.html">Рецепты</a>
+    <a href="../rating.html">Методика рейтинга</a>
+    <a href="../changes.html">Изменения</a>
+  </nav>
+  <a class="pg-btn primary" href="https://playground.sea-lion.ai/key-manager" target="_blank" rel="noopener">Получить ключ ↗</a>
+</header>
+<main class="pg-wrap">
+  <nav class="pg-crumbs"><a href="../index.html">Каталог</a> <span>/</span> <a href="../index.html#f/cat=api">API с бесплатным тарифом</a> <span>/</span> <b>SEA-LION (AI Singapore)</b></nav>
+  <section class="pg-hero pg-card">
+    <div class="pg-hero-left">
+      <div class="pg-head">
+        <div class="pg-avatar">S</div>
+        <div>
+          <h1>SEA-LION (AI Singapore)</h1>
+          <div class="pg-sub">⚡ API с бесплатным тарифом · проверено 2026-12-23</div>
+        </div>
+      </div>
+      <div class="pg-badges"><span class="pg-badge">без карты</span></div>
+      
+      <p class="pg-offer">OpenAI-совместимый API Сингапура для языковых моделей Юго-Восточной Азии.</p>
+      <div class="pg-actions">
+        <a class="pg-btn primary" href="https://playground.sea-lion.ai/key-manager" target="_blank" rel="noopener">Получить ключ ↗</a>
+        <a class="pg-btn" href="https://sea-lion.ai" target="_blank" rel="noopener">Сайт провайдера ↗</a>
+        <a class="pg-btn" href="../index.html#p/sea-lion">Открыть в каталоге</a>
+      </div>
+    </div>
+    <div class="pg-score-box">
+      <div class="pg-ring" style="background:conic-gradient(#fbbf24 65%, rgba(255,255,255,.1) 0)"><b>6.5</b></div>
+      <div>
+        <div class="pg-score-title">Средняя репутация и полнота</div>
+        <div class="pg-score-sub">проверен живым запросом в реестре · проверка 1 дн. назад · указан base URL · прямая ссылка на ключ</div>
+        <a class="pg-link" href="../rating.html">Как считается рейтинг →</a>
+      </div>
+    </div>
+  </section>
+  <div class="pg-grid">
+    <div class="pg-main">
+      <section class="pg-card">
+        <h2>Что дают бесплатно</h2>
+        <p>OpenAI-совместимый API Сингапура для языковых моделей Юго-Восточной Азии.</p>
+        <p class="pg-muted">💡 Создайте пробный ключ API. Срок действия или кредитный баланс не публикуются; документально подтвержденный потолок составляет 10 вызовов в минуту. /v1/models требует ключ. На странице бесплатного предложения не указано, какие модели она обслуживает.</p>
+      </section>
+      <section class="pg-card"><h2>Бесплатные модели (ID для запроса)</h2><div class="pg-models"><code class="pg-mchip">aisingapore/Qwen-SEA-LION-v4.5-27B-IT</code><code class="pg-mchip">aisingapore/Llama-SEA-LION-v3.5-70B-R</code></div></section>
+      <section class="pg-card"><h2>Лимиты и условия</h2><p class="pg-pre">10 запросов/минуту на аккаунт. Бесплатный API предназначен для прототипирования; производственное использование направлено на облачных партнеров. На странице бесплатного предложения модель не указана, а в документации API модели публикуется цена за пользователя. Никакой токен, кредитный бюджет или срок действия не указаны.</p></section>
+      
+      <section class="pg-card">
+        <h2>Пошаговая инструкция: как получить ключ и подключить</h2>
+        <ol class="pg-steps"><li>Открой <a href="https://sea-lion.ai" target="_blank" rel="noopener">sea-lion.ai</a> и зарегистрируйся — карта не нужна.</li><li>Создай API-ключ: <a href="https://playground.sea-lion.ai/key-manager" target="_blank" rel="noopener">playground.sea-lion.ai → раздел ключей</a>. Скопируй ключ (обычно показывается один раз).</li><li>Сохрани ключ в переменную окружения:<span class="pg-kvline pg-kv">setx FREEAPI_SEA_LION "твой_ключ"
+# Linux/macOS:
+# export FREEAPI_SEA_LION="твой_ключ"</span></li><li>Добавь провайдера в <code>opencode.json</code> (блок справа, кнопка «Скопировать конфиг»), перезапусти OpenCode и выбери модель в <code>/models</code>.</li><li>Проверь работу (вместо <code>$KEY</code> подставь ключ):<pre class="pg-kv">curl https://api.sea-lion.ai/v1/chat/completions \
+  -H &quot;Authorization: Bearer $KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{&quot;model&quot;:&quot;aisingapore/Qwen-SEA-LION-v4.5-27B-IT&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Привет&quot;}]}&#39;</pre></li><li>Готово. Следи за остатком лимита в кабинете провайдера — у бесплатных тарифов квоты небольшие.</li></ol>
+      </section>
+      <section class="pg-card"><h2>Похожие бесплатные сервисы</h2><div class="pg-related"><a class="pg-rel" href="groq-free.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">9.4</span> Groq</span><span class="pg-rel-cat">API с бесплатным тарифом</span></a><a class="pg-rel" href="google-ai-studio.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">9.3</span> Google AI Studio (Gemini API)</span><span class="pg-rel-cat">API с бесплатным тарифом</span></a><a class="pg-rel" href="alibaba-model-studio.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">9.2</span> Alibaba Cloud Model Studio (DashScope, international)</span><span class="pg-rel-cat">API с бесплатным тарифом</span></a><a class="pg-rel" href="nvidia-nim.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">9.1</span> NVIDIA NIM (build.nvidia.com)</span><span class="pg-rel-cat">API с бесплатным тарифом</span></a></div></section>
+      
+    </div>
+    <aside class="pg-side">
+      <section class="pg-card">
+        <h2>Подключение</h2>
+        <div class="pg-label">Base URL (OpenAI-совместимый)</div>
+        <div class="pg-kvrow"><code>https://api.sea-lion.ai/v1</code><button class="pg-copy" data-copy="https://api.sea-lion.ai/v1">копир.</button></div>
+        
+        
+        <div class="pg-auth">Авторизация: <code>Authorization: Bearer &lt;ключ&gt;</code></div>
+      </section>
+      <section class="pg-card">
+        <h2>Конфиг для OpenCode</h2>
+        
+        <pre class="pg-kv">{
+  &quot;provider&quot;: {
+    &quot;sea-lion&quot;: {
+      &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
+      &quot;name&quot;: &quot;SEA-LION (AI Singapore)&quot;,
+      &quot;options&quot;: {
+        &quot;baseURL&quot;: &quot;https://api.sea-lion.ai/v1&quot;,
+        &quot;apiKey&quot;: &quot;{env:FREEAPI_SEA_LION}&quot;
+      },
+      &quot;models&quot;: {
+        &quot;aisingapore/Qwen-SEA-LION-v4.5-27B-IT&quot;: {
+          &quot;name&quot;: &quot;aisingapore/Qwen-SEA-LION-v4.5-27B-IT&quot;
+        },
+        &quot;aisingapore/Llama-SEA-LION-v3.5-70B-R&quot;: {
+          &quot;name&quot;: &quot;aisingapore/Llama-SEA-LION-v3.5-70B-R&quot;
+        }
+      }
+    }
+  }
+}</pre>
+        <div class="pg-copyrow">
+          <button class="pg-btn primary" data-copy="{
+  &quot;provider&quot;: {
+    &quot;sea-lion&quot;: {
+      &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
+      &quot;name&quot;: &quot;SEA-LION (AI Singapore)&quot;,
+      &quot;options&quot;: {
+        &quot;baseURL&quot;: &quot;https://api.sea-lion.ai/v1&quot;,
+        &quot;apiKey&quot;: &quot;{env:FREEAPI_SEA_LION}&quot;
+      },
+      &quot;models&quot;: {
+        &quot;aisingapore/Qwen-SEA-LION-v4.5-27B-IT&quot;: {
+          &quot;name&quot;: &quot;aisingapore/Qwen-SEA-LION-v4.5-27B-IT&quot;
+        },
+        &quot;aisingapore/Llama-SEA-LION-v3.5-70B-R&quot;: {
+          &quot;name&quot;: &quot;aisingapore/Llama-SEA-LION-v3.5-70B-R&quot;
+        }
+      }
+    }
+  }
+}">Скопировать конфиг</button>
+          <a class="pg-btn" href="../index.html#p/sea-lion">Все параметры</a>
+        </div>
+        <div class="pg-label" style="margin-top:12px">Команда для ключа</div>
+        <div class="pg-kvrow"><code>setx FREEAPI_SEA_LION "твой_ключ"</code><button class="pg-copy" data-copy="setx FREEAPI_SEA_LION &quot;твой_ключ&quot;">копир.</button></div>
+        <p class="pg-muted" style="margin-top:10px">Вставь блок в <code>opencode.json</code> в объект <code>"provider"</code>, перезапусти OpenCode и выбери модель в <code>/models</code>.</p>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="pg-foot">
+  <div>Источники: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/" target="_blank" rel="noopener">awesome-free-ai-coding</a>. Данные проверены 2026-12-23; лимиты и бесплатные модели меняются — сверяйся с сайтом провайдера.</div>
+  <div>Оценка репутации и полноты данных — эвристика FreeAPIs (3–10), не гарантия бесперебойности. Бесплатные тарифы часто означают, что запросы могут использовать для обучения: не отправляй пароли, ключи и конфиденциальный код.</div>
+  <div><a href="../index.html">← Все бесплатные API</a> · <a href="../recipes.html">Рецепты</a> · <a href="../rating.html">Методика рейтинга</a> · <a href="../legal.html">Правовая информация</a></div>
+</footer>
+<div class="pg-toast" id="pg-toast">Скопировано</div>
+<script>
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('[data-copy]');
+  if (!b) return;
+  var text = b.getAttribute('data-copy');
+  function done() { var t = document.getElementById('pg-toast'); t.classList.add('show'); clearTimeout(window.__pt); window.__pt = setTimeout(function () { t.classList.remove('show'); }, 1500); }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function () { fallback(); }); } else { fallback(); }
+  function fallback() { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
+});
+document.querySelectorAll('.pg-health').forEach(function (box) {
+  var btns = box.querySelectorAll('.pg-hbtn');
+  var blocks = box.querySelectorAll('.pg-hblock');
+  btns.forEach(function (b) { b.addEventListener('click', function () {
+    var l = b.getAttribute('data-hlang');
+    btns.forEach(function (x) { x.classList.toggle('on', x === b); });
+    blocks.forEach(function (bl) { bl.style.display = bl.getAttribute('data-hlang') === l ? '' : 'none'; });
+  }); });
+});
+</script>
+</body>
+</html>

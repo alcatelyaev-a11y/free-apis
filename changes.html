@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что изменилось — история обновлений каталога бесплатных API | FreeAPIs</title>
+<meta name="description" content="История реальных обновлений реестра бесплатных LLM API: новые и пропавшие сервисы, изменения лимитов и списков моделей.">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="liquids" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<header class="pg-top">
+  <a class="pg-logo" href="index.html"><span class="pg-logo-mark">F</span>Free<em>APIs</em></a>
+  <nav class="pg-nav"><a href="index.html" data-i18n="catalog">Каталог</a><a href="recipes.html" data-i18n="recipes">Рецепты</a><a href="rating.html" data-i18n="method">Методика рейтинга</a><a href="changes.html" data-i18n="changes">Изменения</a></nav>
+  <div class="pg-lang"><button class="on" data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+</header>
+<main class="pg-wrap">
+  <section class="lang-block" data-lang="ru">
+    <h1 class="pg-h1">Что изменилось</h1>
+    <p class="pg-lead">Реальные обновления реестра: новые и пропавшие сервисы, изменения лимитов и списков моделей. Правки, меняющие только даты проверки, не показываются. История ведётся с первого реального обновления.</p>
+    <section class="pg-card chg-empty"><h2>История пока пуста</h2><p class="pg-muted">Она начнётся с первого реального обновления реестра через update.js: новые и пропавшие сервисы, изменения лимитов и списков моделей. Обновления, меняющие только даты проверки, сюда не попадают.</p></section>
+  </section>
+  <section class="lang-block" data-lang="en" style="display:none">
+    <h1 class="pg-h1">What changed</h1>
+    <p class="pg-lead">Real registry updates: new and removed services, limits and model list changes. Edits that only touch verification dates are not shown. History starts from the first real update.</p>
+    <section class="pg-card chg-empty"><h2>No history yet</h2><p class="pg-muted">It starts with the first real registry update via update.js: new and removed services, limits and model list changes. Updates that only change verification dates are not recorded here.</p></section>
+  </section>
+</main>
+<footer class="pg-foot">
+  <div data-i18n="foot1"><a href="index.html">← Все бесплатные API</a> · <a href="recipes.html">Рецепты</a> · <a href="rating.html">Методика рейтинга</a> · <a href="legal.html">Правовая информация</a></div>
+  <div>Источник данных: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/" target="_blank" rel="noopener">awesome-free-ai-coding</a>.</div>
+</footer>
+<script>
+(function () {
+  var lang = 'ru';
+  try { var s = localStorage.getItem('freeapis_lang'); if (s === 'en' || s === 'ru') lang = s; } catch (e) {}
+  var T = {
+    ru: { catalog: 'Каталог', recipes: 'Рецепты', method: 'Методика рейтинга', changes: 'Изменения', foot1: '<a href="index.html">← Все бесплатные API</a> · <a href="recipes.html">Рецепты</a> · <a href="rating.html">Методика рейтинга</a> · <a href="legal.html">Правовая информация</a>', title: 'Что изменилось — история обновлений каталога бесплатных API | FreeAPIs' },
+    en: { catalog: 'Catalog', recipes: 'Recipes', method: 'Rating methodology', changes: 'Changes', foot1: '<a href="index.html">← All free APIs</a> · <a href="recipes.html">Recipes</a> · <a href="rating.html">Rating methodology</a> · <a href="legal.html">Legal information</a>', title: 'What changed — free API catalog update history | FreeAPIs' }
+  };
+  function apply(l) {
+    lang = l; try { localStorage.setItem('freeapis_lang', l); } catch (e) {}
+    document.documentElement.lang = l;
+    document.title = T[l].title;
+    document.querySelectorAll('.lang-block').forEach(function (b) { b.style.display = b.getAttribute('data-lang') === l ? '' : 'none'; });
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (T[l][k]) el.innerHTML = T[l][k]; });
+    document.querySelectorAll('.pg-lang button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === l); });
+  }
+  document.querySelectorAll('.pg-lang button').forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); }); });
+  apply(lang);
+})();
+</script>
+</body>
+</html>

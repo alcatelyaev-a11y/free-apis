@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Методика рейтинга репутации и полноты данных бесплатных API | FreeAPIs</title>
+<meta name="description" content="Из чего складывается оценка репутации и полноты данных 3–10: репутация вендора, свежесть проверки, полнота данных, прозрачность политики и источник. Интерактивный калькулятор весов.">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="liquids" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<header class="pg-top">
+  <a class="pg-logo" href="index.html"><span class="pg-logo-mark">F</span>Free<em>APIs</em></a>
+  <nav class="pg-nav"><a href="index.html">Каталог</a><a href="recipes.html">Рецепты</a><a href="rating.html">Методика рейтинга</a><a href="changes.html">Изменения</a></nav>
+</header>
+<main class="pg-wrap">
+  <h1 class="pg-h1">Как считается рейтинг репутации и полноты данных</h1>
+  <p class="pg-lead">Оценка 3–10 — это наша эвристика, а не гарантия бесперебойности. Она помогает быстро сравнить сервисы по открытым признакам: кто вендор, когда сервис проверяли, насколько полно описано подключение и что известно о данных. Ниже — формула и интерактивный калькулятор: меняй важность критериев, и рейтинг пересчитается.</p>
+
+  <section class="pg-card">
+    <h2>Формула</h2>
+    <pre class="pg-kv">score = clamp(3.0 + brand + fresh + complete + transparency + source + penalties, 3.0, 10.0)</pre>
+    <div class="pg-table-wrap">
+    <table class="pg-table">
+      <thead><tr><th>Компонент</th><th>Что учитывается</th><th>Максимум</th></tr></thead>
+      <tbody>
+        <tr><td><b>Репутация вендора</b> (brand)</td><td>Крупные компании и известные шлюзы (Google, NVIDIA, Groq, OpenRouter, Cloudflare и т.п.) — 1.8–3.2; средние сервисы — 1.0–1.6; небольшие — 0.6 (базовое значение). Это субъективная часть: мы опираемся на публичную репутацию и историю сервиса.</td><td>3.2</td></tr>
+        <tr><td><b>Свежесть проверки</b> (fresh)</td><td>Насколько давно сервис проверяли живым запросом в реестре: ≤7 дней — 1.0; ≤14 дней — 0.7; ≤45 дней — 0.3; иначе 0.1.</td><td>1.0</td></tr>
+        <tr><td><b>Полнота данных</b> (complete)</td><td>Есть base URL (+0.5), прямая ссылка на ключ (+0.3), список моделей (≥3 — +0.4, ≥1 — +0.2), описание (+0.2). Чем проще подключить — тем выше оценка.</td><td>1.4</td></tr>
+        <tr><td><b>Прозрачность политики данных</b> (transparency)</td><td>Если политика явно говорит «не обучается» или «opt-out» — +0.5. Если «обучается» или политика не указана — +0.15: бонуса за прозрачность сервисам, которые обучаются на ваших запросах, мы не даём.</td><td>0.5</td></tr>
+        <tr><td><b>Источник</b> (source)</td><td>Сервис из живого реестра awesome-free-ai-coding, проверяемого запросами дважды в неделю — +0.5; из обзора Хабра — +0.2.</td><td>0.5</td></tr>
+        <tr><td><b>Штрафы</b> (penalties)</td><td>Новый, ещё не подтверждённый сервис — −0.4; обязательная карта — −0.2.</td><td>0</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="pg-muted">Итог округляется до 0.1 и ограничивается диапазоном 3.0–10.0. Градации: 9.0+ «Отличная», 8.0+ «Высокая», 7.0+ «Хорошая», 6.0+ «Средняя», ниже — «Осторожно: мало данных».</p>
+  </section>
+
+  <section class="pg-card">
+    <h2>Калькулятор: настрой веса под себя</h2>
+    <p class="pg-muted">Двигай ползунки — важность каждого критерия умножается на коэффициент от 0 до 2. Таблица пересчитывается сразу.</p>
+    <div class="pg-sliders">
+      <label>Репутация вендора <input type="range" id="w-brand" min="0" max="2" step="0.1" value="1"><output id="o-brand">×1.0</output></label>
+      <label>Свежесть проверки <input type="range" id="w-fresh" min="0" max="2" step="0.1" value="1"><output id="o-fresh">×1.0</output></label>
+      <label>Полнота данных <input type="range" id="w-comp" min="0" max="2" step="0.1" value="1"><output id="o-comp">×1.0</output></label>
+      <label>Прозрачность данных <input type="range" id="w-trans" min="0" max="4" step="0.1" value="1"><output id="o-trans">×1.0</output></label>
+      <label>Источник <input type="range" id="w-src" min="0" max="2" step="0.1" value="1"><output id="o-src">×1.0</output></label>
+    </div>
+    <div class="pg-copyrow"><button class="pg-btn" id="reset-w">Сбросить веса</button><span class="pg-muted" id="calc-note"></span></div>
+    <div class="pg-table-wrap"><table class="pg-table" id="calc-table"><thead><tr><th>#</th><th>Сервис</th><th>Базовый</th><th>С твоими весами</th><th>Изменение</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+<footer class="pg-foot">
+  <div><a href="index.html">← Все бесплатные API</a> · <a href="recipes.html">Рецепты</a> · <a href="changes.html">Что изменилось</a> · <a href="legal.html">Правовая информация</a></div>
+  <div>Данные реестра awesome-free-ai-coding (MIT) и обзора Хабра. Оценка — эвристика, не рекомендация и не гарантия.</div>
+</footer>
+<script src="data.js"></script>
+<script>
+(function () {
+  var DATA = (window.FREE_APIS && window.FREE_APIS.entries) || [];
+  var ids = ['brand', 'fresh', 'comp', 'trans', 'src'];
+  function readW() { var w = {}; ids.forEach(function (id) { var el = document.getElementById('w-' + id); w[id] = parseFloat(el.value); document.getElementById('o-' + id).textContent = '×' + Number(el.value).toFixed(1); }); return w; }
+  function calc(e, w) {
+    var p = e.parts || { brand: 0, fresh: 0, comp: 0, trans: 0, src: 0, pen: 0 };
+    var s = 3.0 + p.brand * w.brand + p.fresh * w.fresh + p.comp * w.comp + p.trans * w.trans + p.src * w.src + (p.pen || 0);
+    return Math.round(Math.max(3, Math.min(10, s)) * 10) / 10;
+  }
+  function color(sc) { return sc >= 8.5 ? '#34d399' : sc >= 7.2 ? '#6ea8fe' : sc >= 6 ? '#fbbf24' : '#f87171'; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function safeId(s) { return String(s == null ? '' : s).replace(/[^a-zA-Z0-9._-]/g, ''); }
+  function render() {
+    var w = readW();
+    var rows = DATA.map(function (e) { return { e: e, s: calc(e, w) }; }).sort(function (a, b) { return b.s - a.s || b.e.score - a.e.score; }).slice(0, 25);
+    var html = '';
+    rows.forEach(function (r, i) {
+      var e = r.e, d = Math.round((r.s - e.score) * 10) / 10;
+      var delta = d > 0 ? '<span style="color:#34d399">+' + d.toFixed(1) + '</span>' : d < 0 ? '<span style="color:#f87171">' + d.toFixed(1) + '</span>' : '<span class="pg-muted">0</span>';
+      html += '<tr><td>' + (i + 1) + '</td><td><a href="p/' + encodeURIComponent(safeId(e.id)) + '.html">' + esc(e.name) + '</a></td><td>' + e.score.toFixed(1) + '</td><td><b style="color:' + color(r.s) + '">' + r.s.toFixed(1) + '</b></td><td>' + delta + '</td></tr>';
+    });
+    document.querySelector('#calc-table tbody').innerHTML = html;
+    var w2 = ids.every(function (id) { return Math.abs(w[id] - 1) < 0.001; });
+    document.getElementById('calc-note').textContent = w2 ? 'Базовые веса — рейтинг совпадает с каталогом.' : 'Веса изменены — это твоя персональная оценка.';
+  }
+  ids.forEach(function (id) { document.getElementById('w-' + id).addEventListener('input', render); });
+  document.getElementById('reset-w').addEventListener('click', function () { ids.forEach(function (id) { document.getElementById('w-' + id).value = 1; }); render(); });
+  render();
+})();
+</script>
+</body>
+</html>

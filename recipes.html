@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рецепты: как подключить бесплатные API к OpenCode, Claude Code и своему коду | FreeAPIs</title>
+<meta name="description" content="Готовые рецепты: бесплатный DeepSeek в OpenCode, Claude Code без подписки, OpenAI SDK за 2 минуты, сервисы без обучения на данных и без VPN из России.">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="liquids" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<header class="pg-top">
+  <a class="pg-logo" href="index.html"><span class="pg-logo-mark">F</span>Free<em>APIs</em></a>
+  <nav class="pg-nav"><a href="index.html">Каталог</a><a href="recipes.html">Рецепты</a><a href="rating.html">Методика рейтинга</a><a href="changes.html">Изменения</a></nav>
+  <div class="pg-lang"><button class="on" data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+</header>
+<main class="pg-wrap">
+  <section class="lang-block" data-lang="ru">
+    <h1 class="pg-h1">Рецепты подключения бесплатных API</h1>
+    <p class="pg-lead">Короткие пошаговые сценарии под конкретную задачу. Все ссылки ведут на страницы сервисов с лимитами и инструкциями.</p>
+
+    <section class="pg-card pg-recipe">
+      <h2>1. Бесплатный DeepSeek в OpenCode</h2>
+      <p>Token Harbor отдаёт <code>deepseek-v4.1-flash:free</code> и <code>mimo-v2.6-flash:free</code> по бесплатной недельной квоте. Альтернатива с недельным лимитом ~10 млн токенов — dl.new.</p>
+      <ol class="pg-ol">
+        <li>Зарегистрируйся на <a href="p/token-harbor.html">Token Harbor</a>, подтверди почту и включи бесплатные модели в настройках приватности (согласие на обработку запросов).</li>
+        <li>Создай ключ в кабинете и сохрани его: <span class="pg-kv pg-kvline">setx FREEAPI_TOKEN_HARBOR "твой_ключ"</span></li>
+        <li>Добавь блок в <code>opencode.json</code> и перезапусти OpenCode:</li>
+      </ol>
+      <pre class="pg-kv">"tokenharbor": {
+  "npm": "@ai-sdk/openai-compatible",
+  "name": "Token Harbor",
+  "options": {
+    "baseURL": "https://tokenharbor.ai/v1",
+    "apiKey": "{env:FREEAPI_TOKEN_HARBOR}"
+  },
+  "models": {
+    "deepseek-v4.1-flash:free": { "name": "DeepSeek V4.1 Flash" },
+    "mimo-v2.6-flash:free": { "name": "MiMo V2.6 Flash" }
+  }
+}</pre>
+      <p class="pg-muted">Открой <code>/models</code> и выбери DeepSeek. Собрать конфиг из нескольких провайдеров сразу можно на <a href="index.html#catalog">главной</a> кнопкой ＋ и доком «⚙ Конфиг».</p>
+      <p><a class="pg-btn" href="p/dl-new.html">dl.new — ещё один бесплатный DeepSeek →</a></p>
+    </section>
+
+    <section class="pg-card pg-recipe">
+      <h2>2. Claude Code с Anthropic-совместимым шлюзом</h2>
+      <p>Многие шлюзы поддерживают формат Anthropic Messages API — Claude Code работает с ними без патчей. Задай две переменные окружения и запускай <code>claude</code>:</p>
+      <pre class="pg-kv">set ANTHROPIC_BASE_URL=https://tokenharbor.ai
+set ANTHROPIC_AUTH_TOKEN=твой_ключ
+claude</pre>
+      <p>Другие сервисы с Anthropic-совместимым эндпоинтом:</p>
+      <div class="pg-related"><a class="pg-rel" href="p/openrouter-free.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">9.4</span> OpenRouter (free models)</span><span class="pg-rel-cat">Один API-ключ для меняющегося набора бесплатных вариантов моделей с суффиксом :free — сред…</span></a><a class="pg-rel" href="p/vercel-ai-gateway.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">9.0</span> Vercel AI Gateway</span><span class="pg-rel-cat">OpenAI-совместимый шлюз к моделям: ежемесячный бесплатный кредит после привязки способа оп…</span></a><a class="pg-rel" href="p/fireworks-ai.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">8.8</span> Fireworks AI</span><span class="pg-rel-cat">Бессерверный инференс open-weight моделей: пробный кредит $1 упомянут в FAQ по биллингу, н…</span></a><a class="pg-rel" href="p/tencent-tokenhub.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">8.8</span> Tencent Cloud TokenHub</span><span class="pg-rel-cat">Модельная платформа Tencent Cloud: единоразово по 1 млн токенов на каждую языковую модель,…</span></a><a class="pg-rel" href="p/siliconflow-cn.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">8.8</span> SiliconFlow (China)</span><span class="pg-rel-cat">Небольшие чат-модели по нулевой цене на SiliconFlow China — после проверки личности по док…</span></a><a class="pg-rel" href="p/zai-glm.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">8.7</span> Z.ai (Zhipu GLM)</span><span class="pg-rel-cat">Бесплатные текстовые и vision-модели GLM Flash на OpenAI-совместимом API Z.ai (Zhipu).…</span></a><a class="pg-rel" href="p/modelscope.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">8.7</span> ModelScope API-Inference (Alibaba)</span><span class="pg-rel-cat">Сообщество моделей Alibaba: бесплатный ежедневный лимит на инференс через API в кредитах —…</span></a><a class="pg-rel" href="p/requesty.html"><span class="pg-rel-head"><span class="pg-score" style="color:#6ea8fe">8.1</span> Requesty</span><span class="pg-rel-cat">OpenAI-совместимый маршрутизатор с бесплатными моделями, а также лимитным каталогом, маршр…</span></a></div>
+    </section>
+
+    <section class="pg-card pg-recipe">
+      <h2>3. OpenAI SDK / Python за 2 минуты</h2>
+      <p>Любой OpenAI-совместимый сервис подключается заменой <code>base_url</code> и ключа. Пример на Groq:</p>
+      <pre class="pg-kv">from openai import OpenAI
+client = OpenAI(
+    base_url="https://api.groq.com/openai/v1",
+    api_key="твой_ключ",
+)
+r = client.chat.completions.create(
+    model="gpt-oss-120b",
+    messages=[{"role": "user", "content": "Привет"}],
+)
+print(r.choices[0].message.content)</pre>
+      <p>ID моделей и точный base URL — на страницах сервисов, например <a href="p/groq-free.html">Groq</a> или <a href="p/google-ai-studio.html">Google AI Studio</a>.</p>
+    </section>
+
+    <section class="pg-card pg-recipe">
+      <h2>4. Cline, Cursor, Zed, LibreChat и другие клиенты</h2>
+      <p>В настройках провайдера выбери «OpenAI Compatible» и заполни три поля:</p>
+      <ul class="pg-ul">
+        <li><b>Base URL</b> — из карточки сервиса (например, <code>https://openrouter.ai/api/v1</code>).</li>
+        <li><b>API Key</b> — ключ из кабинета провайдера.</li>
+        <li><b>Model ID</b> — бесплатный ID с суффиксом <code>:free</code> или <code>-free</code>.</li>
+      </ul>
+    </section>
+
+    <section class="pg-card pg-recipe">
+      <h2>5. Сервисы, которые не обучаются на ваших данных</h2>
+      <p>Подборка с пометкой «не обучается на данных» — для кода и текстов, которые не хочется отдавать в обучение:</p>
+      <div class="pg-related"><a class="pg-rel" href="p/groq-free.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">9.4</span> Groq</span><span class="pg-rel-cat">Быстрый инференс по бесплатному тарифу Groq с опубликованной таблицей лимитов по каждой мо…</span></a><a class="pg-rel" href="p/alibaba-model-studio.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">9.2</span> Alibaba Cloud Model Studio (DashScope, international)</span><span class="pg-rel-cat">Бесплатные пакеты токенов для отдельных моделей в Сингапуре через OpenAI-совместимый API. …</span></a><a class="pg-rel" href="p/cloudflare-workers-ai.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">9.0</span> Cloudflare Workers AI</span><span class="pg-rel-cat">Бессерверный инференс моделей на Cloudflare: OpenAI-совместимый API и ежедневный бесплатны…</span></a><a class="pg-rel" href="p/fireworks-ai.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">8.8</span> Fireworks AI</span><span class="pg-rel-cat">Бессерверный инференс open-weight моделей: пробный кредит $1 упомянут в FAQ по биллингу, н…</span></a><a class="pg-rel" href="p/tencent-tokenhub.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">8.8</span> Tencent Cloud TokenHub</span><span class="pg-rel-cat">Модельная платформа Tencent Cloud: единоразово по 1 млн токенов на каждую языковую модель,…</span></a><a class="pg-rel" href="p/siliconflow-cn.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">8.8</span> SiliconFlow (China)</span><span class="pg-rel-cat">Небольшие чат-модели по нулевой цене на SiliconFlow China — после проверки личности по док…</span></a></div>
+    </section>
+
+    <section class="pg-card pg-recipe">
+      <h2>6. Бесплатные API из России без VPN</h2>
+      <p>Сервисы, которые по отзывам и документации работают из РФ без VPN (часть — с оплатой в рублях):</p>
+      <div class="pg-related"><a class="pg-rel" href="p/token-harbor.html"><span class="pg-rel-head"><span class="pg-score" style="color:#6ea8fe">7.5</span> Token Harbor</span><span class="pg-rel-cat">OpenAI- и Anthropic-совместимый шлюз с бесплатным тарифом: ротируемый набор моделей с суфф…</span></a><a class="pg-rel" href="p/gen202.html"><span class="pg-rel-head"><span class="pg-score" style="color:#fbbf24">7.0</span> GEN202</span><span class="pg-rel-cat">Шлюз к GPT, Claude, Gemini, DeepSeek, Grok, Kimi и медиамоделям. За первый вход начисляют …</span></a><a class="pg-rel" href="p/teamorouter.html"><span class="pg-rel-head"><span class="pg-score" style="color:#fbbf24">6.3</span> TeamoRouter</span><span class="pg-rel-cat">Акционные модели с суффиксом -free по 0,1% от базового прайса (DeepSeek, Gemini 4 Hydrogen…</span></a><a class="pg-rel" href="p/srazu.html"><span class="pg-rel-head"><span class="pg-score" style="color:#f87171">5.6</span> Srazu (пробные запросы)</span><span class="pg-rel-cat">Российский сервис с Playground и API: 5 пробных запросов в день к ограниченному списку мод…</span></a><a class="pg-rel" href="p/rockapi.html"><span class="pg-rel-head"><span class="pg-score" style="color:#f87171">5.4</span> RockAPI (бонус 10 ₽)</span><span class="pg-rel-cat">Российский агрегатор (OpenAI, Claude и др.) с бонусом 10 ₽ за регистрацию без карты; бонус…</span></a></div>
+    </section>
+  </section>
+
+  <section class="lang-block" data-lang="en" style="display:none">
+    <h1 class="pg-h1">Free API setup recipes</h1>
+    <p class="pg-lead">Short step-by-step scenarios for a specific task. Every link opens a provider page with limits and setup instructions (pages are in Russian).</p>
+    <section class="pg-card pg-recipe">
+      <h2>1. Free DeepSeek in OpenCode</h2>
+      <p>Token Harbor serves <code>deepseek-v4.1-flash:free</code> and <code>mimo-v2.6-flash:free</code> on a free weekly allowance. Alternative: dl.new with ~10M tokens/week.</p>
+      <pre class="pg-kv">"tokenharbor": {
+  "npm": "@ai-sdk/openai-compatible",
+  "name": "Token Harbor",
+  "options": {
+    "baseURL": "https://tokenharbor.ai/v1",
+    "apiKey": "{env:FREEAPI_TOKEN_HARBOR}"
+  },
+  "models": {
+    "deepseek-v4.1-flash:free": { "name": "DeepSeek V4.1 Flash" }
+  }
+}</pre>
+      <p class="pg-muted">Set <code>setx FREEAPI_TOKEN_HARBOR "your_key"</code>, restart OpenCode and pick the model in <code>/models</code>. More details on the <a href="p/token-harbor.html">Token Harbor page</a>.</p>
+    </section>
+    <section class="pg-card pg-recipe">
+      <h2>2. Claude Code with an Anthropic-compatible gateway</h2>
+      <pre class="pg-kv">set ANTHROPIC_BASE_URL=https://tokenharbor.ai
+set ANTHROPIC_AUTH_TOKEN=your_key
+claude</pre>
+      <div class="pg-related"><a class="pg-rel" href="p/openrouter-free.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">9.4</span> OpenRouter (free models)</span><span class="pg-rel-cat">Один API-ключ для меняющегося набора бесплатных вариантов моделей с суффиксом :free — сред…</span></a><a class="pg-rel" href="p/vercel-ai-gateway.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">9.0</span> Vercel AI Gateway</span><span class="pg-rel-cat">OpenAI-совместимый шлюз к моделям: ежемесячный бесплатный кредит после привязки способа оп…</span></a><a class="pg-rel" href="p/fireworks-ai.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">8.8</span> Fireworks AI</span><span class="pg-rel-cat">Бессерверный инференс open-weight моделей: пробный кредит $1 упомянут в FAQ по биллингу, н…</span></a><a class="pg-rel" href="p/tencent-tokenhub.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">8.8</span> Tencent Cloud TokenHub</span><span class="pg-rel-cat">Модельная платформа Tencent Cloud: единоразово по 1 млн токенов на каждую языковую модель,…</span></a><a class="pg-rel" href="p/siliconflow-cn.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">8.8</span> SiliconFlow (China)</span><span class="pg-rel-cat">Небольшие чат-модели по нулевой цене на SiliconFlow China — после проверки личности по док…</span></a><a class="pg-rel" href="p/zai-glm.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">8.7</span> Z.ai (Zhipu GLM)</span><span class="pg-rel-cat">Бесплатные текстовые и vision-модели GLM Flash на OpenAI-совместимом API Z.ai (Zhipu).…</span></a><a class="pg-rel" href="p/modelscope.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">8.7</span> ModelScope API-Inference (Alibaba)</span><span class="pg-rel-cat">Сообщество моделей Alibaba: бесплатный ежедневный лимит на инференс через API в кредитах —…</span></a><a class="pg-rel" href="p/requesty.html"><span class="pg-rel-head"><span class="pg-score" style="color:#6ea8fe">8.1</span> Requesty</span><span class="pg-rel-cat">OpenAI-совместимый маршрутизатор с бесплатными моделями, а также лимитным каталогом, маршр…</span></a></div>
+    </section>
+    <section class="pg-card pg-recipe">
+      <h2>3. OpenAI SDK in 2 minutes</h2>
+      <pre class="pg-kv">from openai import OpenAI
+client = OpenAI(base_url="https://api.groq.com/openai/v1", api_key="your_key")
+r = client.chat.completions.create(model="gpt-oss-120b", messages=[{"role": "user", "content": "Hello"}])
+print(r.choices[0].message.content)</pre>
+    </section>
+    <section class="pg-card pg-recipe">
+      <h2>4. Services that do not train on your data</h2>
+      <div class="pg-related"><a class="pg-rel" href="p/groq-free.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">9.4</span> Groq</span><span class="pg-rel-cat">Быстрый инференс по бесплатному тарифу Groq с опубликованной таблицей лимитов по каждой мо…</span></a><a class="pg-rel" href="p/alibaba-model-studio.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">9.2</span> Alibaba Cloud Model Studio (DashScope, international)</span><span class="pg-rel-cat">Бесплатные пакеты токенов для отдельных моделей в Сингапуре через OpenAI-совместимый API. …</span></a><a class="pg-rel" href="p/cloudflare-workers-ai.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">9.0</span> Cloudflare Workers AI</span><span class="pg-rel-cat">Бессерверный инференс моделей на Cloudflare: OpenAI-совместимый API и ежедневный бесплатны…</span></a><a class="pg-rel" href="p/fireworks-ai.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">8.8</span> Fireworks AI</span><span class="pg-rel-cat">Бессерверный инференс open-weight моделей: пробный кредит $1 упомянут в FAQ по биллингу, н…</span></a><a class="pg-rel" href="p/tencent-tokenhub.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">8.8</span> Tencent Cloud TokenHub</span><span class="pg-rel-cat">Модельная платформа Tencent Cloud: единоразово по 1 млн токенов на каждую языковую модель,…</span></a><a class="pg-rel" href="p/siliconflow-cn.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">8.8</span> SiliconFlow (China)</span><span class="pg-rel-cat">Небольшие чат-модели по нулевой цене на SiliconFlow China — после проверки личности по док…</span></a></div>
+    </section>
+  </section>
+</main>
+<footer class="pg-foot">
+  <div><a href="index.html">← Все бесплатные API</a> · <a href="rating.html">Методика рейтинга</a> · <a href="changes.html">Что изменилось</a> · <a href="legal.html">Правовая информация</a></div>
+</footer>
+<script>
+(function () {
+  var lang = 'ru';
+  try { var s = localStorage.getItem('freeapis_lang'); if (s === 'en' || s === 'ru') lang = s; } catch (e) {}
+  function apply(l) {
+    lang = l; try { localStorage.setItem('freeapis_lang', l); } catch (e) {}
+    document.documentElement.lang = l;
+    document.querySelectorAll('.lang-block').forEach(function (b) { b.style.display = b.getAttribute('data-lang') === l ? '' : 'none'; });
+    document.querySelectorAll('.pg-lang button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === l); });
+  }
+  document.querySelectorAll('.pg-lang button').forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); }); });
+  apply(lang);
+})();
+</script>
+</body>
+</html>

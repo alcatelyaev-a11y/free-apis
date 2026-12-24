@@ -1,0 +1,133 @@
+{
+ "openrouter-free": {
+  "offering": "c4e668f26aab90cf8d3302f92dbf5a2b6d030b82",
+  "limits": "6a35268d8143068b754d202f8f629de8b7fc9109",
+  "note": "4334287703c91a1c65ff85306d2067f805476a31",
+  "trains_quote": "3f70d1e5a0171d32cb37f6fac45edd2ce7d03b06"
+ },
+ "groq-free": {
+  "offering": "150bf996605150d3653a7af0e90d987e8c52418a",
+  "limits": "b3f60175b5b791c1846baab1cc0f896bd4b2ef1a",
+  "note": "7c2e1ee494683269896834c18f4c7eea48242451",
+  "trains_quote": "d289f07979087787fbcb47a8dd0e662659a3049a"
+ },
+ "google-ai-studio": {
+  "offering": "b41fa915c6a78cd5904203d71fc81d04af864df8",
+  "limits": "6a8e12c599e86a66604b96290e7a33d887cb4fbf",
+  "note": "0acda2c09a63c0d9ff788443900f84c2c87aae93",
+  "trains_quote": "1f40baf007fb4b8e3e95236677f44e85ea8ed689"
+ },
+ "alibaba-model-studio": {
+  "offering": "f216a352dfbd8b08d380b2bb6cf04745adcd9d9d",
+  "limits": "ff5899f51d9cf5f98ba1ef0daf81d2a86e4e45e4",
+  "note": "89f3420d6e6338f0cf2625bc6ea04d283d575a76",
+  "trains_quote": "e28051146314840070a73b4b83e1df588747ac13"
+ },
+ "nvidia-nim": {
+  "offering": "39660ec8908d2165ecaa63978dba6b9f901b043b",
+  "limits": "89c3c6b24ee9b6d3dd7aecba1f54a07013682a21",
+  "note": "85b6953739fc432d272718b18edfed70d2a79879",
+  "trains_quote": "c8e18b6d9dfdd6e40637a9f06aee40e385c1c35d"
+ },
+ "cloudflare-workers-ai": {
+  "offering": "22903437857c5a10b7fd0e360cd368a4cad9ac1a",
+  "limits": "4393cdf0f356f094f785fb75ec0e4c615cad4d27",
+  "note": "e7abbd0111b3d7243785c5b61234717022aad855",
+  "trains_quote": "9609c9ed6b681f82997e64375b99382683bb545b"
+ },
+ "vercel-ai-gateway": {
+  "offering": "a5f31051cabac79e70dd52925d120654b46e3186",
+  "limits": "2c4dfa7462c4ebd018c1219eea9fe2710099b2f3",
+  "note": "dce73a717e889167c86d3701bf04e0499850d217",
+  "trains_quote": "fdf4bcf00fb7314facd6d7d24580517640385db6"
+ },
+ "fireworks-ai": {
+  "offering": "100b995496cd5e0981a9b652528e24926ce1439d",
+  "limits": "bfafea34903b15ef407f412f7e9745e7bc8a8a21",
+  "trains_quote": "607e4e0360ec2ae4b793b92273f4484fe036d2ef"
+ },
+ "tencent-tokenhub": {
+  "offering": "7f93b7cd2717d05d4a70dcf8d89dd0e914b1a84c",
+  "limits": "b288b55b2a2a2c8d9aba9570f5e7f84cded3877c",
+  "note": "8a21f488faba2ff90625403b249fe3dd0ff785da",
+  "trains_quote": "6965adaac377123e5c94587f04517a66d5483e64"
+ },
+ "siliconflow-cn": {
+  "offering": "19beb87026af5fe81507e2da970d995e0d6bd67a",
+  "limits": "ae46903b2b1f70f41c7290f58c3ed52d4095047d",
+  "note": "6037ae6d7bf9414044867857974aeaa48b86b1c5",
+  "trains_quote": "ae361bfd1f0fd78a992af0e7bb8bcf36616e68fb"
+ },
+ "zai-glm": {
+  "offering": "6de4e6b76629a0143bb3acd8a03bc2f6b83f4cc8",
+  "limits": "f93aa6341201d7dc7527c9f7ac9841f74bfdfcbb",
+  "note": "dbef3ac0d94b41e2c026a8fbbbdc0315ebb98416",
+  "trains_quote": "042b17dd8fbba793d9eef7c5c0fa774a1a3c7c7c"
+ },
+ "cohere": {
+  "offering": "e3812174e2679dd12f149271032bb9d68c405d75",
+  "limits": "11842a39463de32f542feabd95b4696d1919ff61",
+  "note": "6460dbbbde763a0590f165109d360e62ee3aa855",
+  "trains_quote": "3c5fb5e66836f2d8fb528c5684e0b106fe154219"
+ },
+ "modelscope": {
+  "offering": "110f2e375881c938c580788ba402300f30a31bbe",
+  "limits": "468c1facb0b0b9860689caf35c88ef5fd4e22c5d",
+  "note": "6e61af253278afa2a658d0b6553509aa49a9c36b"
+ },
+ "ollama-cloud": {
+  "offering": "54cc4a559f963482406eae47b4a1522f535ddef7",
+  "limits": "b514e385ee37c01b356c05fdeecfb8df527e3a93",
+  "note": "23900e0d884b681bbc816d1ad45699ca9cc60434",
+  "trains_quote": "08d6a3477792341a373c3194000cffb93d80710d"
+ },
+ "together-ai": {
+  "offering": "00625b129278e0ef3a1b40a973502181fdd31b85",
+  "limits": "83e839c5a8345854416ea178c7e8c0c5e0c24bb9",
+  "note": "c8105738f6912febb909306c1e66e95a70e52956"
+ },
+ "ibm-watsonx-ai": {
+  "offering": "675d5c2a37f20f1cd8bd0fbf0a50faeaf3de4446",
+  "limits": "16623c11de192d3cdcd7d27a1763e70ec01f1223",
+  "note": "c31d7e7851f54dbba331d2d1d373bdac744937c4",
+  "trains_quote": "74642c0092d200ef502b41df933017ac0c34f9af"
+ },
+ "github-copilot-free": {
+  "offering": "9dbb310b43e80805dedc089ab9aee2d124c40a45",
+  "limits": "eb28c6fe55c258037e401be893501f816d425672",
+  "trains_quote": "243275c81778f561565ba76873ff7124989842fb"
+ },
+ "google-jules": {
+  "offering": "6aaef2c22b883c2f54ceb9cd6f67cdaa5183addc",
+  "limits": "c560ae48d8f06bd1886d18c8c301cdc88a5a5f04",
+  "trains_quote": "a9b83a300a7f0a42d6ba2307c6fa7d0c57e88490"
+ },
+ "upstage": {
+  "offering": "e40c76053c6ab426030f910471c1f1fcab97b31c",
+  "limits": "bae6008aa81321dc7cc9b24333efb91edbe7a464",
+  "trains_quote": "4114a1cfb47ae8f5dc38157a63b2af1bc8f21c35"
+ },
+ "antigravity": {
+  "offering": "08b78c73f478eecce5b7b5a0590bb7a8e768307b",
+  "limits": "2f1d912ba96152757fbcb6d64ab846ba0562b42f",
+  "trains_quote": "d8cf49f423b484d421fef3f4fb4d609124ee179e"
+ },
+ "dl-new": {
+  "offering": "af7c7b42ac3769e22e6cb91be1c82c89c2c7a127"
+ },
+ "token-harbor": {
+  "offering": "7bd04e28363423d4f6f82c1fa6719103e38aa3f3"
+ },
+ "novita": {
+  "offering": "31d662602acee630ac46d02daea3ed2cc4e76346"
+ },
+ "regolo": {
+  "offering": "f62b8ef79a59864a90826ac9c593a391b6b4aea6"
+ },
+ "routerplex": {
+  "offering": "6ec1e83c12b5e34cd1d04d31ec849d4f6a4ef153"
+ },
+ "abliteration-ai": {
+  "offering": "943da9357237abb79d0ccf2ab06a231512136dbb"
+ }
+}

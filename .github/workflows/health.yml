@@ -1,0 +1,101 @@
+name: FreeAPIs Health Check
+
+on:
+  schedule:
+    # Every hour at minute 0 (UTC)
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: health-check
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # Every run starts on a clean machine, so the previous raw history and the
+      # previous summary must be restored before checking. Both live in the
+      # dedicated health-history branch — the main branch is never touched here.
+      - name: Restore history and summary from health-history branch
+        run: |
+          mkdir -p health
+          if git fetch origin health-history --depth=1 2>/dev/null; then
+            if git show FETCH_HEAD:history.json > health/history.json 2>/dev/null; then
+              echo "Restored history: $(node -e "console.log(require('./health/history.json').length)" 2>/dev/null || echo '?') records"
+            else
+              echo "health-history has no history.json yet — starting empty"
+              rm -f health/history.json
+            fi
+            git show FETCH_HEAD:summary.json > health.summary.json 2>/dev/null || echo "no previous summary in health-history"
+          else
+            echo "health-history branch does not exist yet — starting empty"
+          fi
+
+      - name: Run health checks
+        run: node check.js
+        env:
+          FREEAPI_OPENROUTER_KEY: ${{ secrets.FREEAPI_OPENROUTER_KEY }}
+          FREEAPI_GROQ_KEY: ${{ secrets.FREEAPI_GROQ_KEY }}
+          FREEAPI_GOOGLE_AI_STUDIO_KEY: ${{ secrets.FREEAPI_GOOGLE_AI_STUDIO_KEY }}
+
+      - name: Save raw history and summary to health-history branch
+        run: |
+          if [ ! -f health/history.json ] || [ ! -f health.summary.json ]; then
+            echo "Missing history or summary — nothing to save"
+            exit 1
+          fi
+          wt=$(mktemp -d)
+          git worktree add --detach "$wt"
+          cp health/history.json "$wt/history.json"
+          cp health.summary.json "$wt/summary.json"
+          git -C "$wt" config user.name "github-actions[bot]"
+          git -C "$wt" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$wt" checkout --orphan health-history
+          git -C "$wt" rm -rf --cached . >/dev/null 2>&1 || true
+          find "$wt" -mindepth 1 -maxdepth 1 ! -name .git ! -name history.json ! -name summary.json -exec rm -rf {} +
+          git -C "$wt" add history.json summary.json
+          git -C "$wt" commit -q -m "chore: health history and summary $(date -u +%Y-%m-%dT%H:%MZ)"
+          git -C "$wt" push -f origin HEAD:health-history
+          git worktree remove --force "$wt"
+
+      # Read the summary back from the branch so any build uses what was actually
+      # stored, never a stale local copy.
+      - name: Restore fresh summary from health-history
+        run: |
+          git fetch origin health-history --depth=1
+          git show FETCH_HEAD:summary.json > health.summary.json
+          echo "Summary restored: $(node -e "const s=require('./health.summary.json');console.log(s.totalChecks+' checks, '+s.measurementCount+' counted')")"
+
+      # Deploy only when this run actually produced new measurements (all providers
+      # skipped/disabled -> no deploy).
+      - name: Detect new measurements
+        id: new_measurements
+        run: |
+          has=$(node -e "const fs=require('fs');const h=JSON.parse(fs.readFileSync('health/history.json','utf8'));const s=JSON.parse(fs.readFileSync('health.summary.json','utf8'));const n=h.filter(r=>r.ts===s.generatedAt).length;console.error('new measurements: '+n);console.log(n>0?'true':'false')")
+          echo "has=$has" >> "$GITHUB_OUTPUT"
+          echo "New measurements in this run: $has"
+
+      - name: Test, build dist/ and deploy to Cloudflare Pages
+        if: steps.new_measurements.outputs.has == 'true'
+        uses: ./.github/actions/deploy-cloudflare
+        with:
+          cf_api_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          cf_account_id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          cf_pages_project: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+          site_url: ${{ vars.SITE_URL }}
+          branch: main

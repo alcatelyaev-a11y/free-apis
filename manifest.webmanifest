@@ -1,0 +1,19 @@
+{
+ "name": "FreeAPIs — бесплатные AI API",
+ "short_name": "FreeAPIs",
+ "description": "Каталог бесплатных LLM API: ключи, лимиты, рейтинг репутации и полноты данных и конфиги для OpenCode.",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#07090f",
+ "theme_color": "#07090f",
+ "lang": "ru",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
