@@ -1,0 +1,25 @@
+name: "Устаревшие данные / Stale data"
+description: "Сообщить об устаревших лимитах, моделях или ссылке сервиса"
+title: "Stale data: <service>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Укажите сервис, что устарело и ссылку на актуальный источник.
+        / Please name the service, what is outdated and link the current source.
+  - type: input
+    id: service
+    attributes:
+      label: "Сервис / Service"
+      description: "Название сервиса или id страницы p/<id>.html"
+      placeholder: "например, groq-free"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Что устарело и актуальный источник / What is outdated and source"
+      description: "Опишите расхождение и приложите ссылку на актуальные условия провайдера."
+      placeholder: "Было ... / Стало ... / Источник: https://..."
+    validations:
+      required: true

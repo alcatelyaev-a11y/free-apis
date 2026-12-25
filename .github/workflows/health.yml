@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   health:
+    if: github.repository == 'alcatelyaev-a11y/free-apis' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
