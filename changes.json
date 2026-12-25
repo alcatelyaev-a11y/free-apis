@@ -1,1 +1,266 @@
-﻿[]
+[
+ {
+  "date": "2026-12-25T06:10:47.843Z",
+  "dateKey": "2026-12-25",
+  "generated": "2026-12-25",
+  "added": [
+   {
+    "id": "oaklm",
+    "name": "OakLM",
+    "category": "trial"
+   },
+   {
+    "id": "nexroute",
+    "name": "NexRoute",
+    "category": "trial"
+   },
+   {
+    "id": "inferall",
+    "name": "InferAll",
+    "category": "aggregator"
+   }
+  ],
+  "removed": [
+   {
+    "id": "codebuddy",
+    "name": "WorkBuddy (Tencent)",
+    "category": "agent-cli"
+   }
+  ],
+  "limits": [
+   {
+    "id": "opencode",
+    "name": "opencode",
+    "old": "Free model usage: Usage allowance: amount not published (period not published); scope not published\n\nUse `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA offers are trial-only and exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. SubQ Savant 1.4 Free has its own daily request limit, excludes training and allows abuse review. Hy4 flash Free and DeepSeek Flash Free state zero retention and no training.",
+    "new": "Free model usage: Usage allowance: amount not published (period not published); scope not published\n\nSelect the Free variant in OpenCode. Offers rotate. NVIDIA trials exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. The Hy4.1 flash and DeepSeek Flash free variants state zero retention and no training. Check the consent prompt before sending code."
+   },
+   {
+    "id": "alibaba-model-studio",
+    "name": "Alibaba Cloud Model Studio (DashScope, international)",
+    "old": "Typical model token grant: 1,000,000 tokens once per account per model (Where granted; valid for 90 days from activation, model release or approval, whichever is later)\n\nRemoved model-grant campaigns: Usage allowance: see your account for values (period not published) per account per model (only previously issued quotas, until expiry or exhaustion); for `deepseek-v4-pro`, `qwen3.7-flash`, `qwen3.7-max`\n\nSeparate OAuth allowance: 2,000 requests/day; scope not published (separate from API-key token grants)\n\nFree token grants apply in Singapore (international), independently per model and dated snapshot. Current pricing tables decide new-grant eligibility. A dated snapshot can lose its grant independently of the undated model. Check the console for each model's remaining quota. Kimi and glm-5.2-fast-preview have no API-key grant. Account information must be completed before activation. After the grant, usage is automatically billed pay-as-you-go unless Free Quota Only is enabled separately for the model; that switch is disabled by default. OAuth has a separate allowance; its eligible models and reset time are not established here.",
+    "new": "Typical model token grant: 1,000,000 tokens once per account per model (Where granted; valid for 90 days from activation, model release or approval, whichever is later)\n\nSeparate OAuth allowance: 2,000 requests/day; scope not published (separate from API-key token grants)\n\nComplete your account information before activation. Model snapshots have separate quotas. Existing grants last until exhausted or expired. Check the remaining quota in the console. Enable Free Quota Only for each model and wait for it to take effect before calling. Otherwise, usage beyond the grant is billed automatically. The switch is off by default. OAuth has a separate allowance."
+   },
+   {
+    "id": "experiential-labs",
+    "name": "Experiential Labs",
+    "old": "Free core models: 10 requests/minute; 250,000 input tokens/minute per organization per model\n\nFree core models: 1,000,000 tokens/day per service plan. Daily windows reset at 00:00 UTC\n\nPricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free core pool. The DeepSeek Flash Latest card names 1214. Check the version and allowance before use. Clef uses a decision API. Verification can be a temporary hold or a charge credited to your balance. A settled purchase also verifies the organization. Free prompt and response storage cannot be disabled.",
+    "new": "Free core models: 10 requests/minute; 250,000 input tokens/minute per organization per model\n\nFree core models: 1,000,000 tokens/day per service plan. Daily windows reset at 00:00 UTC\n\nPricing lists GPT-6 Luna, DeepSeek Flash Latest 1214 and Clef in the Free core pool. Clef uses a decision API. Verification can be a temporary hold or a charge credited to your balance. A settled purchase also verifies the organization. Free prompt and response storage cannot be disabled."
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "name": "Vercel AI Gateway",
+    "old": "Gateway credit: $5/month per team\n\nFree credit rate limits: Requests allowance: amount not published (period not published); scope not published (Limits apply per model.)\n\nA team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Credit spends at provider list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, \"Every request needs one, including BYOK requests.\" The Beam launch offer has ended. Vercel lists a separate zero-priced Beam Contributor route under terms that say “Reflection may use prompts and outputs to improve its models.”",
+    "new": "Gateway credit: $5/month per team\n\nFree credit rate limits: Requests allowance: amount not published (period not published); scope not published (Lower limit per model)\n\nA team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Free credit covers eligible models at provider list rates. BYOK requires purchased credits. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, \"Every request needs one, including BYOK requests.\" Vercel lists a separate zero-priced Beam Contributor route under terms that say “Reflection may use prompts and outputs to improve its models.”"
+   },
+   {
+    "id": "llmtr",
+    "name": "LLMTR",
+    "old": "Nemotron Ultra and Qwen3.8 27B: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
+    "new": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nHeabsy Qwen3.8 27B: Daily usage allowance: amount not published per account (Text only. Allow data transfer to Heabsy in Settings. Omit reasoning_effort.); for `heabsy/qwen3.8-27b-heabsy-free`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database."
+   },
+   {
+    "id": "freeinference",
+    "name": "FreeInference (Harvard SEAS)",
+    "old": "Usage allowance: amount varies (period not published) per account (Renews daily at 00:00 UTC.)\n\nNo card. This is an experimental research service with capacity-dependent limits. Prompts and responses may be logged for research; sanitized content, usage statistics and routing metrics may be published or open-sourced.",
+    "new": "Daily usage allowance: amount varies per account. Renews at 00:00 UTC.\n\nFor adults with a free account. No card required. Capacity and usage determine the daily allowance. Key and project restrictions can narrow the model list. All prompts and responses are logged for research. Anonymized data may be published."
+   },
+   {
+    "id": "jetbrains-ai",
+    "name": "JetBrains AI (AI Free)",
+    "old": "AI Free: 3 credits/30 days per account (The window starts at first use of the AI licence.)\n\nUnmetered completions per account\n\nActivation depends on the IDE and licence. The AI Free tier excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, and the unified IDEs without their respective Ultimate or Pro subscriptions.",
+    "new": "AI Free: 3 credits/30 days (published sources disagree) per account (The window starts at first use of the AI licence.)\n\nUnmetered completions per account\n\nCheck the AI widget before counting on a refill. The AI Assistant guide describes a recurring allowance. An older licensing page calls it a “one-time, non-renewable limited quota for cloud LLM usage.” AI Free excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, free PyCharm Unified and licenses from License Server. A separate trial may require a card."
+   },
+   {
+    "id": "mixlayer",
+    "name": "Mixlayer",
+    "old": "Usage allowance: see your account for values (period not published) per organization per model\n\nThe free route can be used without prepaid credit. Paid models require a funded balance. The zero-priced Qwen route is separate from metered models. Rate limits are set per organization and model, with actual values unpublished. The operator is Mixlayer Labs Inc.",
+    "new": "Usage allowance: see your account for values (period not published) per organization per model\n\nCreate an API key in the console. Check your organization’s rate limits for the selected model. Paid models are billed separately."
+   },
+   {
+    "id": "abliterator-ai",
+    "name": "Abliterator.ai",
+    "old": "$5 once per person\n\nThe credit “expires 24 hours after it is granted.” The provider issues “a limited number each day.” Email-code registration creates an account without the credit. Confirm the credit in Account before using the API. Requests use the model’s listed token prices.",
+    "new": "$2 once per person\n\nThe credit “expires 24 hours after it is granted.” The provider issues “a limited number each day.” Use a verified Google email. Email-code registration creates an account without the credit. Confirm your balance before calling either model at its listed price."
+   },
+   {
+    "id": "zcode",
+    "name": "ZCode (Z.ai)",
+    "old": "BigModel Start Plan: 3,000,000 tokens/day per account per model (First 5 days only); for `glm-5.4`\n\nBigModel Start Plan: 5,000,000 tokens/day per account per model (First 5 days only); for `glm-5.3-flash`\n\nUse the Start Plan in the official app. BigModel publishes separate daily model quotas. Global Z.ai also offers a Start Plan and shows the exact models and allowances after sign-in. Its former GLM-5.3 and GLM-5-Turbo trial allocations are unconfirmed. The app also supports separately funded coding plans and your own API keys.",
+    "new": "Start Plan: 3,000,000 tokens/day per account per model (the trial lasts 5 days only); for `glm-5.4`\n\nStart Plan: 5,000,000 tokens/day per account per model (the trial lasts 5 days only); for `glm-5.3-flash`\n\nUse the Start Plan in the official app. Check the available models and remaining daily allowances in Model settings after signing in. Coding subscriptions and personal API keys are billed separately."
+   },
+   {
+    "id": "destiny",
+    "name": "Destiny",
+    "old": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan; for `lfm2-8b-a1b`\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in. Sign in for free to use local specialist models. For local Qwen4 the hardware guide specifies \"24 GB–128 GB+ unlocks Qwen4-35B-A3B\". Web runs have separate allowances. The Mac app also offers a separate \"no-card 14-day trial\". The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
+    "new": "Free plan: 1 task at once per service plan\n\nLocal inference: Unmetered usage per service plan\n\nUse the direct Mac download on Apple Silicon with macOS 15 or later. Destiny Swift runs without signing in. Check memory requirements before downloading larger models. Web runs have separate allowances. The Mac app also offers a separate \"14-day trial with no credit card required\". The Swift license allows \"Royalty-free commercial use below $10M USD combined annual revenue\"."
+   },
+   {
+    "id": "ccode",
+    "name": "CCode",
+    "old": "$2/5 hours; $5/week; $10/month; 4 requests at once per account\n\nLink a GitHub account to activate Free. Credits are shared across eligible models at their token prices. The Free allowance works in CCode. The API reference says \"Other tools need a paid plan.\"",
+    "new": "$2/5 hours; $5/week; $5/month; 4 requests at once per account\n\nLink a GitHub account to activate Free. Credits are shared across eligible models at their token prices. The Free allowance works in CCode. The API reference says \"Other tools need a paid plan.\""
+   }
+  ],
+  "models": [
+   {
+    "id": "opencode",
+    "name": "opencode",
+    "added": [],
+    "removed": [],
+    "familiesAdded": [],
+    "familiesRemoved": [
+     "hy4-flash",
+     "subq-savant-1.4"
+    ]
+   },
+   {
+    "id": "kilo-code",
+    "name": "Kilo Code",
+    "added": [
+     "particle-ai/particle-1:free"
+    ],
+    "removed": [],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "llmtr",
+    "name": "LLMTR",
+    "added": [
+     "heabsy/qwen3.8-27b-heabsy-free",
+     "sybil/north-alpha-1"
+    ],
+    "removed": [
+     "qwen/qwen3.8-27b-free"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "cline",
+    "name": "Cline",
+    "added": [],
+    "removed": [],
+    "familiesAdded": [],
+    "familiesRemoved": [
+     "nemotron-3.5-lightning"
+    ]
+   },
+   {
+    "id": "abliteration-ai",
+    "name": "abliteration.ai",
+    "added": [
+     "arlen-1",
+     "abliterated-model-large-flash-v2"
+    ],
+    "removed": [],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "zcode",
+    "name": "ZCode (Z.ai)",
+    "added": [],
+    "removed": [],
+    "familiesAdded": [],
+    "familiesRemoved": [
+     "glm-5-turbo",
+     "glm-5.3"
+    ]
+   },
+   {
+    "id": "infron",
+    "name": "Infron",
+    "added": [],
+    "removed": [
+     "qwen/qwen3.8-27b:free",
+     "deepseek/deepseek-v4.1-flash-1017:free"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "cheapllm-shop",
+    "name": "cheapllm.shop",
+    "added": [],
+    "removed": [],
+    "familiesAdded": [
+     "qwen4-35b-a3b"
+    ],
+    "familiesRemoved": []
+   },
+   {
+    "id": "crowllm",
+    "name": "CrowLLM (free models)",
+    "added": [
+     "deepseek-v4-flash-0731:free",
+     "minimax-m2.7:free"
+    ],
+    "removed": [
+     "minimax-m3.1-flash:free",
+     "jais-3-mova-36b-a4b:free",
+     "k2-horizon-375b-a23b:free"
+    ],
+    "familiesAdded": [
+     "nemotron-3.5-super-vl-120b-a12b",
+     "glm-4.6v-flash",
+     "laguna-xs-2.1",
+     "nemotron-3-ultra",
+     "nemotron-3-ultra-550b-a55b-uncensored",
+     "nemotron-3.5-bolt-e4b",
+     "nemotron-3.5-lightning",
+     "nemotron-3.5-lightning-30b-a3b-uncensored",
+     "particle-1",
+     "particle-1-uncensored",
+     "solar-mini-4",
+     "step-5-preview-600b-a27b",
+     "typhoon-v2.5-30b-a3b-instruct"
+    ],
+    "familiesRemoved": []
+   },
+   {
+    "id": "destiny",
+    "name": "Destiny",
+    "added": [],
+    "removed": [],
+    "familiesAdded": [],
+    "familiesRemoved": [
+     "inkling-2-mini",
+     "qwen3.8-27b"
+    ]
+   },
+   {
+    "id": "thegitai",
+    "name": "TheGitAI",
+    "added": [],
+    "removed": [],
+    "familiesAdded": [],
+    "familiesRemoved": [
+     "glm-5.4"
+    ]
+   }
+  ],
+  "staleFixes": [
+   {
+    "id": "alibaba-model-studio",
+    "field": "offering"
+   },
+   {
+    "id": "alibaba-model-studio",
+    "field": "limits"
+   },
+   {
+    "id": "alibaba-model-studio",
+    "field": "note"
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "field": "limits"
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "field": "trains_quote"
+   }
+  ]
+ }
+]

@@ -34,7 +34,7 @@
         <div class="pg-avatar">M</div>
         <div>
           <h1>Mixlayer</h1>
-          <div class="pg-sub">⚡ API с бесплатным тарифом · проверено 2026-12-23</div>
+          <div class="pg-sub">⚡ API с бесплатным тарифом · проверено 2026-12-24</div>
         </div>
       </div>
       <div class="pg-badges"><span class="pg-badge good">не обучается на данных</span><span class="pg-badge">без карты</span></div>
@@ -63,13 +63,13 @@
         
       </section>
       <section class="pg-card"><h2>Бесплатные модели (ID для запроса)</h2><div class="pg-models"><code class="pg-mchip">qwen/qwen3.5-4b-free</code></div><p class="pg-muted" style="margin-top:10px">Семейства: <a href="../m/qwen3.5-4b.html">qwen3.5-4b</a></p></section>
-      <section class="pg-card"><h2>Лимиты и условия</h2><p class="pg-pre">Лимиты: значения (период не публикуется) см. в вашей аккаунта для каждой организации для каждой модели. Бесплатный маршрут можно использовать без предоплаченного кредита. Платные модели требуют наличия накопительного баланса. Маршрут Qwen с нулевой ценой отделен от моделей со счетчиком. Ограничения ставок устанавливаются для каждой организации и модели, а фактические значения не публикуются. Оператор — Mixlayer Labs Inc.</p></section>
+      <section class="pg-card"><h2>Лимиты и условия</h2><p class="pg-pre">Лимиты: смотрите в своей аккаунта значения (период не публикуется) для каждой организации для каждой модели. Создайте ключ API в консоли. Проверьте ограничения тарифов вашей организации для выбранной модели. Платные модели оплачиваются отдельно.</p></section>
       <section class="pg-card"><h2>Что происходит с вашими данными</h2><p>✅ Провайдер заявляет, что не обучает модели на ваших данных.</p><blockquote class="pg-quote">«По умолчанию Mixlayer не использует пользовательский контент (входы/выходы) для обучения или улучшения моделей для общедоступности.» — <a href="https://www.mixlayer.com/privacy-policy" target="_blank" rel="noopener">источник</a></blockquote></section>
       <section class="pg-card">
         <h2>Пошаговая инструкция: как получить ключ и подключить</h2>
         <ol class="pg-steps"><li>Открой <a href="https://www.mixlayer.com" target="_blank" rel="noopener">mixlayer.com</a> и зарегистрируйся — карта не нужна.</li><li>Создай API-ключ: <a href="https://console.mixlayer.com/app/api-keys" target="_blank" rel="noopener">console.mixlayer.com → раздел ключей</a>. Скопируй ключ (обычно показывается один раз).</li><li>Сохрани ключ в переменную окружения:<span class="pg-kvline pg-kv">setx FREEAPI_MIXLAYER "твой_ключ"
 # Linux/macOS:
-# export FREEAPI_MIXLAYER="твой_ключ"</span></li><li>Добавь провайдера в <code>opencode.json</code> (блок справа, кнопка «Скопировать конфиг»), перезапусти OpenCode и выбери модель в <code>/models</code>.</li><li>Проверь работу (вместо <code>$KEY</code> подставь ключ):<pre class="pg-kv">curl https://models.mixlayer.ai/v1/chat/completions \
+# export FREEAPI_MIXLAYER="твой_ключ"</span></li><li>Добавь провайдера в <code>opencode.json</code> (блок справа, кнопка «Скопировать конфиг»), перезапусти OpenCode и выбери модель в <code>/models</code>.</li><li>Проверь работу (вместо <code>$KEY</code> подставь ключ):<pre class="pg-kv">curl https://mixlayer.ai/v1/chat/completions \
   -H &quot;Authorization: Bearer $KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d &#39;{&quot;model&quot;:&quot;qwen/qwen3.5-4b-free&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Привет&quot;}]}&#39;</pre></li><li>Готово. Следи за остатком лимита в кабинете провайдера — у бесплатных тарифов квоты небольшие.</li></ol>
@@ -81,7 +81,7 @@
       <section class="pg-card">
         <h2>Подключение</h2>
         <div class="pg-label">Base URL (OpenAI-совместимый)</div>
-        <div class="pg-kvrow"><code>https://models.mixlayer.ai/v1</code><button class="pg-copy" data-copy="https://models.mixlayer.ai/v1">копир.</button></div>
+        <div class="pg-kvrow"><code>https://mixlayer.ai/v1</code><button class="pg-copy" data-copy="https://mixlayer.ai/v1">копир.</button></div>
         
         
         <div class="pg-auth">Авторизация: <code>Authorization: Bearer &lt;ключ&gt;</code></div>
@@ -95,7 +95,7 @@
       &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
       &quot;name&quot;: &quot;Mixlayer&quot;,
       &quot;options&quot;: {
-        &quot;baseURL&quot;: &quot;https://models.mixlayer.ai/v1&quot;,
+        &quot;baseURL&quot;: &quot;https://mixlayer.ai/v1&quot;,
         &quot;apiKey&quot;: &quot;{env:FREEAPI_MIXLAYER}&quot;
       },
       &quot;models&quot;: {
@@ -113,7 +113,7 @@
       &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
       &quot;name&quot;: &quot;Mixlayer&quot;,
       &quot;options&quot;: {
-        &quot;baseURL&quot;: &quot;https://models.mixlayer.ai/v1&quot;,
+        &quot;baseURL&quot;: &quot;https://mixlayer.ai/v1&quot;,
         &quot;apiKey&quot;: &quot;{env:FREEAPI_MIXLAYER}&quot;
       },
       &quot;models&quot;: {
@@ -134,7 +134,7 @@
   </div>
 </main>
 <footer class="pg-foot">
-  <div>Источники: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/" target="_blank" rel="noopener">awesome-free-ai-coding</a>. Данные проверены 2026-12-23; лимиты и бесплатные модели меняются — сверяйся с сайтом провайдера.</div>
+  <div>Источники: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/" target="_blank" rel="noopener">awesome-free-ai-coding</a>. Данные проверены 2026-12-24; лимиты и бесплатные модели меняются — сверяйся с сайтом провайдера.</div>
   <div>Оценка репутации и полноты данных — эвристика FreeAPIs (3–10), не гарантия бесперебойности. Бесплатные тарифы часто означают, что запросы могут использовать для обучения: не отправляй пароли, ключи и конфиденциальный код.</div>
   <div><a href="../index.html">← Все бесплатные API</a> · <a href="../recipes.html">Рецепты</a> · <a href="../rating.html">Методика рейтинга</a> · <a href="../legal.html">Правовая информация</a></div>
 </footer>

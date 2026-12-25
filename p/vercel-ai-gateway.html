@@ -34,11 +34,11 @@
         <div class="pg-avatar">V</div>
         <div>
           <h1>Vercel AI Gateway</h1>
-          <div class="pg-sub">🔀 Шлюз / агрегатор · проверено 2026-12-23</div>
+          <div class="pg-sub">🔀 Шлюз / агрегатор · проверено 2026-12-24</div>
         </div>
       </div>
-      <div class="pg-badges"><span class="pg-badge warn">учится на данных (opt-out)</span><span class="pg-badge">Anthropic-совместимый (Claude Code)</span></div>
-      
+      <div class="pg-badges"><span class="pg-badge warn">учится на данных (opt-out)</span><span class="pg-badge">Anthropic-совместимый (Claude Code)</span><span class="pg-badge warn">⚠️ ручная RU-правка устарела</span></div>
+      <div class="pg-warn">⚠️ Ручная правка русского текста (limits, trains_quote) устарела: английский оригинал изменился после её написания, поэтому она не используется — показан свежий перевод или английский текст. Сверьтесь с <a href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/" target="_blank" rel="noopener">оригиналом</a>.</div>
       <p class="pg-offer">OpenAI-совместимый шлюз к моделям: ежемесячный бесплатный кредит после привязки способа оплаты плюс отдельные маршруты моделей по нулевой цене.</p>
       <div class="pg-actions">
         <a class="pg-btn primary" href="https://vercel.com/dashboard/ai-gateway/api-keys" target="_blank" rel="noopener">Получить ключ ↗</a>
@@ -63,12 +63,8 @@
         <p class="pg-muted">💡 Используйте перечисленные здесь ID. Цена в каталоге может зависеть от провайдера и меняться после окончания акции. Для Claude Code оставьте ANTHROPIC_API_KEY пустым, если используете Anthropic-совместимый base URL выше.</p>
       </section>
       <section class="pg-card"><h2>Бесплатные модели (ID для запроса)</h2><div class="pg-models"><code class="pg-mchip">nvidia/nemotron-3.5-lightning-free</code><code class="pg-mchip">stealth/glyph-cluster</code><code class="pg-mchip">recursive/flint-v1.1</code></div><p class="pg-muted" style="margin-top:10px">Семейства: <a href="../m/beam-1.0.html">beam-1.0</a>, <a href="../m/flint-v1.1.html">flint-v1.1</a>, <a href="../m/nemotron-3.5-lightning.html">nemotron-3.5-lightning</a></p></section>
-      <section class="pg-card"><h2>Лимиты и условия</h2><p class="pg-pre">Кредит шлюза: $5 в месяц на команду.
-
-Лимиты бесплатного кредита: объём и период не публикуются; лимиты применяются к каждой модели.
-
-Чтобы использовать бесплатный кредит, команда должна добавить действующий способ оплаты; иначе запросы возвращают `403 customer_verification_required`. Кредит расходуется по прайсовым ставкам провайдеров и не покрывает BYOK. Покупка кредита отменяет ежемесячный бесплатный кредит. Маршруты моделей по нулевой цене этот баланс не тратят. В FAQ сказано, что положительный баланс нужен «для каждого запроса, включая запросы BYOK». Запускное предложение Beam завершилось. Vercel отдельно указывает бесплатный маршрут Beam Contributor с условиями, где сказано: «Reflection может использовать ваши промпты и выходные данные для улучшения своих моделей».</p></section>
-      <section class="pg-card"><h2>Что происходит с вашими данными</h2><p>⚠️ Может обучаться на данных, пока вы не отключите это в настройках.</p><blockquote class="pg-quote">«По умолчанию AI Gateway не маршрутизирует запросы по политике обучения данных провайдеров. … Если позиция провайдера по обучению нам неизвестна или соглашение с ним ещё не заключено, мы исходим из того, что он обучается на ваших данных.» — <a href="https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training" target="_blank" rel="noopener">источник</a></blockquote></section>
+      <section class="pg-card"><h2>Лимиты и условия</h2><p class="pg-pre">Кредит на шлюз: 5 долларов США в месяц на команду. Ограничения по бесплатным кредитным ставкам: Допуск на запросы: сумма не публикуется (период не публикуется); объем не опубликован (нижний предел для каждой модели). Перед использованием бесплатного кредита команда должна добавить действительный способ оплаты; в противном случае запросы возвращают `403 customer_verification_required`. Бесплатный кредит распространяется на соответствующие модели по ставкам, указанным в списке поставщиков. BYOK требует приобретенных кредитов. Покупка кредита прекращает действие ежемесячного бесплатного кредита. Модельные маршруты с нулевой ценой не тратят этот баланс. В FAQ говорится о положительном кредитном балансе: «Он необходим для каждого запроса, включая запросы BYOK». Vercel перечисляет отдельный маршрут Beam Contributor с нулевой ценой на условиях, в которых говорится: «Reflection может использовать подсказки и выходные данные для улучшения своих моделей».</p></section>
+      <section class="pg-card"><h2>Что происходит с вашими данными</h2><p>⚠️ Может обучаться на данных, пока вы не отключите это в настройках.</p><blockquote class="pg-quote">«По умолчанию AI Gateway не фильтрует поставщиков по их политикам обучения. … В любом плане установите disallowPromptTraining: true в поставщикеOptions.gateway для отдельного запроса AI SDK.» — <a href="https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training" target="_blank" rel="noopener">источник</a></blockquote></section>
       <section class="pg-card">
         <h2>Пошаговая инструкция: как получить ключ и подключить</h2>
         <ol class="pg-steps"><li>Открой <a href="https://vercel.com/ai-gateway" target="_blank" rel="noopener">vercel.com</a> и зарегистрируйся (понадобится карта).</li><li>Создай API-ключ: <a href="https://vercel.com/dashboard/ai-gateway/api-keys" target="_blank" rel="noopener">vercel.com → раздел ключей</a>. Скопируй ключ (обычно показывается один раз).</li><li>Сохрани ключ в переменную окружения:<span class="pg-kvline pg-kv">setx FREEAPI_VERCEL_AI_GATEWAY "твой_ключ"
@@ -150,7 +146,7 @@
   </div>
 </main>
 <footer class="pg-foot">
-  <div>Источники: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/" target="_blank" rel="noopener">awesome-free-ai-coding</a>. Данные проверены 2026-12-23; лимиты и бесплатные модели меняются — сверяйся с сайтом провайдера.</div>
+  <div>Источники: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/" target="_blank" rel="noopener">awesome-free-ai-coding</a>. Данные проверены 2026-12-24; лимиты и бесплатные модели меняются — сверяйся с сайтом провайдера.</div>
   <div>Оценка репутации и полноты данных — эвристика FreeAPIs (3–10), не гарантия бесперебойности. Бесплатные тарифы часто означают, что запросы могут использовать для обучения: не отправляй пароли, ключи и конфиденциальный код.</div>
   <div><a href="../index.html">← Все бесплатные API</a> · <a href="../recipes.html">Рецепты</a> · <a href="../rating.html">Методика рейтинга</a> · <a href="../legal.html">Правовая информация</a></div>
 </footer>
