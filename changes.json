@@ -262,5 +262,67 @@
     "field": "trains_quote"
    }
   ]
+ },
+ {
+  "date": "2026-12-26T05:58:32.255Z",
+  "dateKey": "2026-12-26",
+  "generated": "2026-12-25",
+  "added": [
+   {
+    "id": "supertoken",
+    "name": "SuperToken",
+    "category": "aggregator"
+   }
+  ],
+  "removed": [],
+  "limits": [
+   {
+    "id": "freebuff",
+    "name": "Freebuff",
+    "old": "“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Your daily hours reset at midnight in your local timezone.” The terms say Freebuff “may require an account to verify the identity of the person using it at any time”. The privacy policy describes identity verification “in one case only” — confirming your country over a VPN or proxy. Freebuff says it “disabled that self-serve ID verification flow”. “Suspicious or bulk signups may be asked for a standard SMS phone check”. “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”\n\nDaily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).\n\nHour estimates use the full-access allowance on one model. Solar Pro 4: unmetered offer; available in limited mode; Solar…",
+    "new": "“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Your daily hours reset at midnight in your local timezone.” The terms allow identity checks “at any time”. Once you accept the identity lock, your ID stays tied to that account even after deletion. The privacy policy describes optional ID checks to confirm your country over a VPN or proxy. Freebuff says it “disabled that self-serve ID verification flow”. Free access can require SMS verification. Freebuff shares a hashed phone number with advertising and measurement providers unless you opt out of personalized ads or send a Global Privacy Control signal. For ad targeting, apps may “automatically review project files” and collect “text you type before sending it”. Freebuff says it does not send project files to advertisers. For some models, Freebuff and the model provider may train on your project data, including prompts and agent traces. Freebuff may also “share, license, or sell it to third parties”.\n\nDaily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).\n\nHour…"
+   },
+   {
+    "id": "blockrun",
+    "name": "BlockRun (free models)",
+    "old": "10 requests/minute; 100 requests/hour per IP\n\nBoth IP limits apply across the free lane. The gateway can substitute another free model when an upstream is unavailable. Check the response model even when X-Fallback-Model is absent. Paid models use a separate x402 payment flow.",
+    "new": "10 requests/minute; 100 requests/hour per IP\n\nBoth IP limits apply across all free models. Even a full model ID can be routed to a different free model. Check the response’s `model` field before relying on the result. Paid models use a separate x402 payment flow."
+   },
+   {
+    "id": "freepi",
+    "name": "Freepi",
+    "old": "CLI: Daily credits allowance: amount varies per account (Refill time shown in Eastern Time)\n\nCLI and Handoff: 4 sessions at once per account\n\nSign in with GitHub, Google or email. Use `/usage` for credits and refill time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek V4.1 Flash without spending their daily allowance. Look for Free Unlimited in the picker. Separate stream limits apply. Guests, Web, Bots and the inference API are excluded from the promotion. Free prompts and source code can be retained, licensed or sold. Purchased credits have a separate data-use policy.",
+    "new": "CLI: Daily credits allowance: amount varies per account (Refill time shown in Eastern Time)\n\nCLI and Handoff: 4 sessions at once per account\n\nSign in with GitHub, Google or email. Use `/usage` for credits and refill time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek V4.1 Flash without spending their daily allowance. “Particle-1 and GLM 5.3 Flash are on the same uncounted lane while the server labels them Free Unlimited.” Check the picker before use. Separate stream limits apply. Guests, Web, Bots and the inference API are excluded from the promotion. Free prompts and source code can be retained, licensed or sold. Purchased credits have a separate data-use policy."
+   },
+   {
+    "id": "vaaya",
+    "name": "Vaaya",
+    "old": "200,000 tokens/day per account. Resets at midnight IST\n\n30 requests/minute per account\n\nConnect a GitHub account at least 90 days old for a key without payment. Each GitHub account can activate Free once. For a newer account, pay ₹99 by UPI or $1 by card. The payment becomes prepaid credit. The daily allowance covers all free chat models. At the cap, free calls return HTTP 429 until reset. Paid models use separate credit. Vaaya logs metadata and a short, redacted prefix of the first message. For accounts flagged for abuse it can retain full requests for 7 days.",
+    "new": "200,000 tokens/day per account. Resets at midnight IST\n\n30 requests/minute per account\n\nConnect GitHub to activate Free. “One free key per GitHub account. The account must be at least 90 days old. A newer one works after a one-time payment of ₹99 by UPI or $1 by card, which stays in your balance as credit for paid models.” The daily allowance covers all free chat models. At the daily cap, calls return HTTP 429 by default. Leave “Keep going on credit” off to avoid spending prepaid credit on the same model. Vaaya logs request metadata, a hash of the system prompt and “the first 200 characters of your first message with emails, phone numbers and keys removed”. “Full requests are kept only for accounts flagged for abuse, and deleted after 7 days.”"
+   }
+  ],
+  "models": [],
+  "staleFixes": [
+   {
+    "id": "alibaba-model-studio",
+    "field": "offering"
+   },
+   {
+    "id": "alibaba-model-studio",
+    "field": "limits"
+   },
+   {
+    "id": "alibaba-model-studio",
+    "field": "note"
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "field": "limits"
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "field": "trains_quote"
+   }
+  ]
  }
 ]
