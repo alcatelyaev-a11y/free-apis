@@ -1,0 +1,79 @@
+{
+  "generatedAt": "2026-12-26T21:21:15.218Z",
+  "lastCheck": "2026-12-26",
+  "sourceNote": "замер из одной точки",
+  "totalChecks": 0,
+  "measurementCount": 0,
+  "uptimePercent": null,
+  "firstTrySuccessPercent": null,
+  "medianLatencyMs": null,
+  "resultCounts": {
+    "ok": 0,
+    "rate_limited": 0,
+    "auth_error": 0,
+    "request_error": 0,
+    "server_error": 0,
+    "timeout": 0
+  },
+  "lastResult": "",
+  "note": "мало данных",
+  "providers": {
+    "openrouter-free": {
+      "totalChecks": 0,
+      "measurementCount": 0,
+      "uptimePercent": null,
+      "firstTrySuccessPercent": null,
+      "medianLatencyMs": null,
+      "resultCounts": {
+        "ok": 0,
+        "rate_limited": 0,
+        "auth_error": 0,
+        "request_error": 0,
+        "server_error": 0,
+        "timeout": 0
+      },
+      "lastResult": "",
+      "lastCheck": "",
+      "note": "выключен: правила не подтверждают автоматические проверки",
+      "skipped": true
+    },
+    "groq-free": {
+      "totalChecks": 0,
+      "measurementCount": 0,
+      "uptimePercent": null,
+      "firstTrySuccessPercent": null,
+      "medianLatencyMs": null,
+      "resultCounts": {
+        "ok": 0,
+        "rate_limited": 0,
+        "auth_error": 0,
+        "request_error": 0,
+        "server_error": 0,
+        "timeout": 0
+      },
+      "lastResult": "",
+      "lastCheck": "",
+      "note": "выключен: правила не подтверждают автоматические проверки",
+      "skipped": true
+    },
+    "google-ai-studio": {
+      "totalChecks": 0,
+      "measurementCount": 0,
+      "uptimePercent": null,
+      "firstTrySuccessPercent": null,
+      "medianLatencyMs": null,
+      "resultCounts": {
+        "ok": 0,
+        "rate_limited": 0,
+        "auth_error": 0,
+        "request_error": 0,
+        "server_error": 0,
+        "timeout": 0
+      },
+      "lastResult": "",
+      "lastCheck": "",
+      "note": "выключен: правила не подтверждают автоматические проверки",
+      "skipped": true
+    }
+  }
+}
