@@ -50,7 +50,7 @@
       <div class="pg-ring" style="background:conic-gradient(#fbbf24 67%, rgba(255,255,255,.1) 0)"><b>6.7</b></div>
       <div>
         <div class="pg-score-title">Средняя репутация и полнота</div>
-        <div class="pg-score-sub">проверен живым запросом в реестре · проверка 2 дн. назад · указан base URL · прямая ссылка на ключ</div>
+        <div class="pg-score-sub">проверен живым запросом в реестре · проверка 3 дн. назад · указан base URL · прямая ссылка на ключ</div>
         <a class="pg-link" href="../rating.html">Как считается рейтинг →</a>
       </div>
     </div>
@@ -60,16 +60,16 @@
       <section class="pg-card">
         <h2>Что дают бесплатно</h2>
         <p>API без пополнения для бесплатных вариантов текстовой модели.</p>
-        <p class="pg-muted">💡 Используйте ключ в автоматической группе по умолчанию и точный идентификатор -free. Допускается нулевой баланс. Все три перечисленных бесплатных идентификатора поддерживают завершение чата; Бесплатный каталог не обещает Отзывов. Рассуждения потребляют выходной бюджет; Бесплатное руководство рекомендует жетоны «2000 или более».</p>
+        <p class="pg-muted">💡 Используйте завершение чата с ключом в группе «авто» по умолчанию, даже при нулевом балансе. Сохраните суффикс «-free». Хунюань и Кими используют для рассуждений часть выходного бюджета. BeatAPI рекомендует установить для max_tokens значение «2000 или больше» для этих моделей.</p>
       </section>
-      <section class="pg-card"><h2>Бесплатные модели (ID для запроса)</h2><div class="pg-models"><code class="pg-mchip">glm-5.3-flash-free</code><code class="pg-mchip">deepseek-v4.1-flash-free</code><code class="pg-mchip">hy4-flash-free</code></div><p class="pg-muted" style="margin-top:10px">Семейства: <a href="../m/deepseek-v4.1-flash.html">deepseek-v4.1-flash</a>, <a href="../m/glm-5.3-flash.html">glm-5.3-flash</a>, <a href="../m/hy4-flash.html">hy4-flash</a></p></section>
-      <section class="pg-card"><h2>Лимиты и условия</h2><p class="pg-pre">1 запрос/минута на счет (до первого пополнения) 10 запросов/минута на счет (после любого пополнения) Бесплатные звонки учитываются отдельно от лимитов платных тарифов, но также могут быть отклонены при исчерпании обычного лимита счета. Наличие может измениться без предварительного уведомления, и ежедневные выплаты не обещают. Контексты бесплатных моделей, пределы вывода и настройки рассуждений отличаются от платных собратьев.</p></section>
+      <section class="pg-card"><h2>Бесплатные модели (ID для запроса)</h2><div class="pg-models"><code class="pg-mchip">glm-5.3-flash-free</code><code class="pg-mchip">deepseek-v4.1-flash-free</code><code class="pg-mchip">hy4.1-flash-free</code><code class="pg-mchip">kimi-k3.2-flash-free</code></div><p class="pg-muted" style="margin-top:10px">Семейства: <a href="../m/deepseek-v4.1-flash.html">deepseek-v4.1-flash</a>, <a href="../m/glm-5.3-flash.html">glm-5.3-flash</a></p></section>
+      <section class="pg-card"><h2>Лимиты и условия</h2><p class="pg-pre">1 запрос/минута на аккаунт (до первого пополнения) 10 запросов/минуту на аккаунт (после любого пополнения) Возможный дневной лимит: Сумма ежедневных запросов: сумма не публикуется для каждой аккаунта. Учитываются только успешные звонки. Бесплатные запросы имеют отдельный счетчик, но достижение обычного лимита счета также может их заблокировать. На HTTP 429 дождитесь «Retry-After». Платные версии имеют другие ограничения и могут взимать плату.</p></section>
       
       <section class="pg-card">
         <h2>Пошаговая инструкция: как получить ключ и подключить</h2>
         <ol class="pg-steps"><li>Открой <a href="https://beatapi.io" target="_blank" rel="noopener">beatapi.io</a> и зарегистрируйся — карта не нужна.</li><li>Создай API-ключ: <a href="https://beatapi.io/dashboard/apikeys" target="_blank" rel="noopener">beatapi.io → раздел ключей</a>. Скопируй ключ (обычно показывается один раз).</li><li>Сохрани ключ в переменную окружения:<span class="pg-kvline pg-kv">setx FREEAPI_BEATAPI "твой_ключ"
 # Linux/macOS:
-# export FREEAPI_BEATAPI="твой_ключ"</span></li><li>Добавь провайдера в <code>opencode.json</code> (блок справа, кнопка «Скопировать конфиг»), перезапусти OpenCode и выбери модель в <code>/models</code>.</li><li>Проверь работу (вместо <code>$KEY</code> подставь ключ):<pre class="pg-kv">curl https://api.beatapi.io/v1/chat/completions \
+# export FREEAPI_BEATAPI="твой_ключ"</span></li><li>Добавь провайдера в <code>opencode.json</code> (блок справа, кнопка «Скопировать конфиг»), перезапусти OpenCode и выбери модель в <code>/models</code>.</li><li>Проверь работу (вместо <code>$KEY</code> подставь ключ):<pre class="pg-kv">curl https://direct.beatapi.io/v1/chat/completions \
   -H &quot;Authorization: Bearer $KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d &#39;{&quot;model&quot;:&quot;glm-5.3-flash-free&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Привет&quot;}]}&#39;</pre></li><li>Готово. Следи за остатком лимита в кабинете провайдера — у бесплатных тарифов квоты небольшие.</li></ol>
@@ -81,7 +81,7 @@
       <section class="pg-card">
         <h2>Подключение</h2>
         <div class="pg-label">Base URL (OpenAI-совместимый)</div>
-        <div class="pg-kvrow"><code>https://api.beatapi.io/v1</code><button class="pg-copy" data-copy="https://api.beatapi.io/v1">копир.</button></div>
+        <div class="pg-kvrow"><code>https://direct.beatapi.io/v1</code><button class="pg-copy" data-copy="https://direct.beatapi.io/v1">копир.</button></div>
         
         
         <div class="pg-auth">Авторизация: <code>Authorization: Bearer &lt;ключ&gt;</code></div>
@@ -95,7 +95,7 @@
       &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
       &quot;name&quot;: &quot;BeatAPI (free models)&quot;,
       &quot;options&quot;: {
-        &quot;baseURL&quot;: &quot;https://api.beatapi.io/v1&quot;,
+        &quot;baseURL&quot;: &quot;https://direct.beatapi.io/v1&quot;,
         &quot;apiKey&quot;: &quot;{env:FREEAPI_BEATAPI}&quot;
       },
       &quot;models&quot;: {
@@ -105,8 +105,11 @@
         &quot;deepseek-v4.1-flash-free&quot;: {
           &quot;name&quot;: &quot;deepseek-v4.1-flash-free&quot;
         },
-        &quot;hy4-flash-free&quot;: {
-          &quot;name&quot;: &quot;hy4-flash-free&quot;
+        &quot;hy4.1-flash-free&quot;: {
+          &quot;name&quot;: &quot;hy4.1-flash-free&quot;
+        },
+        &quot;kimi-k3.2-flash-free&quot;: {
+          &quot;name&quot;: &quot;kimi-k3.2-flash-free&quot;
         }
       }
     }
@@ -119,7 +122,7 @@
       &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
       &quot;name&quot;: &quot;BeatAPI (free models)&quot;,
       &quot;options&quot;: {
-        &quot;baseURL&quot;: &quot;https://api.beatapi.io/v1&quot;,
+        &quot;baseURL&quot;: &quot;https://direct.beatapi.io/v1&quot;,
         &quot;apiKey&quot;: &quot;{env:FREEAPI_BEATAPI}&quot;
       },
       &quot;models&quot;: {
@@ -129,8 +132,11 @@
         &quot;deepseek-v4.1-flash-free&quot;: {
           &quot;name&quot;: &quot;deepseek-v4.1-flash-free&quot;
         },
-        &quot;hy4-flash-free&quot;: {
-          &quot;name&quot;: &quot;hy4-flash-free&quot;
+        &quot;hy4.1-flash-free&quot;: {
+          &quot;name&quot;: &quot;hy4.1-flash-free&quot;
+        },
+        &quot;kimi-k3.2-flash-free&quot;: {
+          &quot;name&quot;: &quot;kimi-k3.2-flash-free&quot;
         }
       }
     }

@@ -324,5 +324,115 @@
     "field": "trains_quote"
    }
   ]
+ },
+ {
+  "date": "2026-12-27T05:59:52.684Z",
+  "dateKey": "2026-12-27",
+  "generated": "2026-12-26",
+  "added": [
+   {
+    "id": "arka",
+    "name": "Arka API",
+    "category": "trial"
+   },
+   {
+    "id": "omi-cli",
+    "name": "Omi CLI",
+    "category": "agent-cli"
+   },
+   {
+    "id": "vortex",
+    "name": "Vortex by Mergestorm",
+    "category": "agent-cli"
+   }
+  ],
+  "removed": [],
+  "limits": [
+   {
+    "id": "freeinference",
+    "name": "FreeInference (Harvard SEAS)",
+    "old": "Daily usage allowance: amount varies per account. Renews at 00:00 UTC.\n\nFor adults with a free account. No card required. Capacity and usage determine the daily allowance. Key and project restrictions can narrow the model list. All prompts and responses are logged for research. Anonymized data may be published.",
+    "new": "Daily usage allowance: amount varies per account. Renews at 00:00 UTC.\n\nFor adults with a free account. No card required. The allowance depends on usage and system load. Prompts and responses are logged for research. Anonymized data may be published."
+   },
+   {
+    "id": "cline",
+    "name": "Cline",
+    "old": "Free model promotions: Daily usage allowance: amount not published per account per model\n\nChoose a model marked Free in the Cline provider. Promotions exclude the Cline API. You can no longer start Cloud tasks. Free usage may improve model performance and quality. When sign-in and the hosted providers shut down, the open-source apps will still work with local models or your own provider key.\n\nThe vendor announced a shutdown on 2027-01-15.",
+    "new": "Free model promotions: Daily usage allowance: amount not published per account per model\n\nChoose a model marked Free in the Cline provider. The promotion guide excludes the API. The API quickstart uses MiniMax M2.5 as a free example, but the catalog lists token prices. Check the credit cost before sending API requests. New Cloud tasks are disabled. After hosted providers shut down, you can still use local models or your own provider key.\n\nThe vendor announced a shutdown on 2027-01-15."
+   },
+   {
+    "id": "nous-portal",
+    "name": "Nous Portal (Hermes Agent)",
+    "old": "Free models: Usage allowance: amount not published (period not published) per account\n\nThe Free plan covers the models on the portal’s Free Models list and includes no monthly credits. Choose the exact :free variant in Hermes or use a portal key with an API client. Discounted models draw on a paid credit balance.",
+    "new": "Free API: 50 requests/minute; 500,000 tokens/minute; scope not published\n\nIn Hermes Agent, choose a model from the Free list. Paid plans include Hermes usage, but API keys draw on credits for priced models. The API guide says to add credits or activate a subscription before creating a key. Check whether your account can issue one on Free."
+   },
+   {
+    "id": "vertex-ai-express",
+    "name": "Gemini Enterprise Agent Platform express mode (formerly Vertex AI)",
+    "old": "Stable Gemini models: 10 requests/minute per project per model; for `gemini-2.5-pro`, `gemini-2.5-flash`\n\nPreview Gemini models: Per-minute requests allowance: amount varies per project per model; for `gemini-3.1-pro-preview`, `gemini-3-flash-preview`\n\nThe free express trial is for new Google Cloud users and requires no billing information. Stable and Preview model rate policies differ; enabling billing is necessary after the trial. Existing Google Cloud accounts do not get this offer. The separate $300 Cloud Free Trial needs a payment method. Express is Preview and may not process personal data. The Express model list still names gemini-2.5-flash-lite, while its Cloud model card gives a retirement date of \"October 20, 2026\". The documents give conflicting information about its current availability in Express.",
+    "new": "Stable Gemini models: 10 requests/minute per project per model; for `gemini-2.5-pro`, `gemini-2.5-flash`, `gemini-2.5-flash-lite`\n\nPreview Gemini models: Per-minute requests allowance: amount varies per project per model; for `gemini-3.1-pro-preview`, `gemini-3-flash-preview`\n\nThe Express table still lists Gemini 2.5 Pro, 2.5 Flash and 2.5 Flash-Lite. Google lists “October 20, 2026” as the retirement date for all three on the Cloud platform. Check availability in Express before relying on them. Enable billing to continue after the trial. The separate $300 Cloud Free Trial requires a payment method. Express is in Preview and may not process personal data."
+   },
+   {
+    "id": "infron",
+    "name": "Infron",
+    "old": "Free models: 1,000 requests/day per team. 00:00 UTC\n\nFree requests do not consume the required balance on your Personal or shared team. The team's daily allowance covers all of its Free model requests. New accounts start with no credit. For pay-as-you-go top-ups, the pricing guide lists \"Platform Fees (5%+$0.35)\". Cards and Alipay are accepted. Free routes may use different providers from paid variants and have no SLA. The pricing guide describes credits as non-expiring. The terms reserve the right to expire unused credits 365 days after purchase. Infron stores request metadata. Prompt and response logging is off by default. Upstream retention depends on the provider.",
+    "new": "Free models: 1,000 requests/day per team. 00:00 UTC\n\nFree requests share the daily allowance without spending the required team balance. New accounts start with no credit. For pay-as-you-go top-ups the pricing guide lists “Card: 5% + $0.35 per transaction”, “Crypto (USDT or USDC): 4.1%” and “Bank transfer: 3%”. Bank transfer fees reduce the balance received. Other fees are added at checkout. The guide says “Credits never expire”, but the terms let Infron expire unused credits after 365 days. Infron keeps request metadata. Prompt and response logging is off by default. Check the provider on the model page and any fallback before sending code. For zero retention, Infron documents `zdr: true` and `allow_fallbacks: false` in the `provider` object. This can leave no eligible endpoint. Check training separately."
+   },
+   {
+    "id": "beatapi",
+    "name": "BeatAPI (free models)",
+    "old": "1 request/minute per account (before the first top-up)\n\n10 requests/minute per account (after any top-up)\n\nFree calls are counted separately from paid rate limits, but can also be refused when the ordinary account limit is exhausted. Availability can change without notice and no daily allowance is promised. Free model contexts, output limits and reasoning settings are not those of the paid siblings.",
+    "new": "1 request/minute per account (before the first top-up)\n\n10 requests/minute per account (after any top-up)\n\nPossible daily cap: Daily requests allowance: amount not published per account\n\nOnly successful calls count. Free requests have a separate counter, but reaching the ordinary account limit can also block them. On HTTP 429, wait for `Retry-After`. The paid versions have different limits and can incur charges."
+   }
+  ],
+  "models": [
+   {
+    "id": "freeinference",
+    "name": "FreeInference (Harvard SEAS)",
+    "added": [
+     "qwen4-35b-a3b"
+    ],
+    "removed": [],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "beatapi",
+    "name": "BeatAPI (free models)",
+    "added": [
+     "hy4.1-flash-free",
+     "kimi-k3.2-flash-free"
+    ],
+    "removed": [
+     "hy4-flash-free"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": [
+     "hy4-flash"
+    ]
+   }
+  ],
+  "staleFixes": [
+   {
+    "id": "alibaba-model-studio",
+    "field": "offering"
+   },
+   {
+    "id": "alibaba-model-studio",
+    "field": "limits"
+   },
+   {
+    "id": "alibaba-model-studio",
+    "field": "note"
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "field": "limits"
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "field": "trains_quote"
+   }
+  ]
  }
 ]

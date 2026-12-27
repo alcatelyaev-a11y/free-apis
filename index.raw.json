@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -194,7 +194,10 @@
       "OakLM",
       "NexRoute",
       "InferAll",
-      "SuperToken"
+      "SuperToken",
+      "Arka API",
+      "Omi CLI",
+      "Vortex by Mergestorm"
     ],
     "sections": [
       {
@@ -10166,8 +10169,8 @@
         "https://freeinference.org/v1/models"
       ],
       "card_required": false,
-      "offering": "Harvard SEAS's MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup",
-      "limits": "Daily usage allowance: amount varies per account. Renews at 00:00 UTC.\n\nFor adults with a free account. No card required. Capacity and usage determine the daily allowance. Key and project restrictions can narrow the model list. All prompts and responses are logged for research. Anonymized data may be published.",
+      "offering": "Free access to open models through Harvard SEAS MadSys Lab's OpenAI-compatible and Anthropic-compatible APIs.",
+      "limits": "Daily usage allowance: amount varies per account. Renews at 00:00 UTC.\n\nFor adults with a free account. No card required. The allowance depends on usage and system load. Prompts and responses are logged for research. Anonymized data may be published.",
       "quotas": [
         {
           "unit": "usage",
@@ -10177,7 +10180,7 @@
           "reset": "Renews at 00:00 UTC.",
           "source": "https://doc.freeinference.org/models",
           "quote": "Your quota will automatically adjust based on usage and system load.",
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-26",
           "amount": null
         }
       ],
@@ -10203,7 +10206,8 @@
         "model_ids": [
           "glm-5.3-flash",
           "deepseek-v4-flash",
-          "qwen3.6-35b"
+          "qwen3.6-35b",
+          "qwen4-35b-a3b"
         ],
         "model_bindings": {
           "glm-5.3-flash": {
@@ -10223,7 +10227,7 @@
           }
         },
         "anthropic_base_url": "https://freeinference.org/anthropic",
-        "note": "Use a model marked Free in the documentation and returned for your key by authenticated /v1/models. The prices in the catalog govern quota accounting."
+        "note": "Choose a model marked Free in the documentation and listed by `GET /v1/models` with your key. A key or project restriction can hide a model and return `404 Model not found` for it. Catalog prices measure quota usage."
       },
       "border": {
         "left_out": [],
@@ -10274,10 +10278,11 @@
         "ids": [
           "glm-5.3-flash",
           "deepseek-v4-flash",
-          "qwen3.6-35b"
+          "qwen3.6-35b",
+          "qwen4-35b-a3b"
         ],
-        "what": "Harvard SEAS's MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup",
-        "limits": "Daily usage allowance: amount varies per account. Renews at 00:00 UTC.\n\nFor adults with a free account. No card required. Capacity and usage determine the daily allowance. Key and project restrictions can narrow the model list. All prompts and responses are logged for research. Anonymized data may be published.",
+        "what": "Free access to open models through Harvard SEAS MadSys Lab's OpenAI-compatible and Anthropic-compatible APIs.",
+        "limits": "Daily usage allowance: amount varies per account. Renews at 00:00 UTC.\n\nFor adults with a free account. No card required. The allowance depends on usage and system load. Prompts and responses are logged for research. Anonymized data may be published.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -11013,11 +11018,14 @@
         "https://docs.cline.bot/usage/cloud-agents",
         "https://raw.githubusercontent.com/cline/cline/main/apps/cli/src/utils/cline-pass-errors.ts",
         "https://raw.githubusercontent.com/cline/cline/main/sdk/packages/llms/src/catalog/catalog.generated.ts",
+        "https://docs.cline.bot/api/getting-started.md",
+        "https://docs.cline.bot/api/models.md",
+        "https://api.cline.bot/api/v1/ai/cline/models",
         "https://docs.cline.bot/joining-replit"
       ],
       "card_required": false,
       "offering": "Existing Cline accounts can use rotating free models in the coding agent for VS Code, JetBrains, the terminal and Cline Desktop. New account registration is closed.",
-      "limits": "Free model promotions: Daily usage allowance: amount not published per account per model\n\nChoose a model marked Free in the Cline provider. Promotions exclude the Cline API. You can no longer start Cloud tasks. Free usage may improve model performance and quality. When sign-in and the hosted providers shut down, the open-source apps will still work with local models or your own provider key.\n\nThe vendor announced a shutdown on 2027-01-15.",
+      "limits": "Free model promotions: Daily usage allowance: amount not published per account per model\n\nChoose a model marked Free in the Cline provider. The promotion guide excludes the API. The API quickstart uses MiniMax M2.5 as a free example, but the catalog lists token prices. Check the credit cost before sending API requests. New Cloud tasks are disabled. After hosted providers shut down, you can still use local models or your own provider key.\n\nThe vendor announced a shutdown on 2027-01-15.",
       "quotas": [
         {
           "unit": "usage",
@@ -11092,7 +11100,7 @@
           "cline-free/nemotron-3.5-super-vl"
         ],
         "what": "Existing Cline accounts can use rotating free models in the coding agent for VS Code, JetBrains, the terminal and Cline Desktop. New account registration is closed.",
-        "limits": "Free model promotions: Daily usage allowance: amount not published per account per model\n\nChoose a model marked Free in the Cline provider. Promotions exclude the Cline API. You can no longer start Cloud tasks. Free usage may improve model performance and quality. When sign-in and the hosted providers shut down, the open-source apps will still work with local models or your own provider key.\n\nThe vendor announced a shutdown on 2027-01-15.",
+        "limits": "Free model promotions: Daily usage allowance: amount not published per account per model\n\nChoose a model marked Free in the Cline provider. The promotion guide excludes the API. The API quickstart uses MiniMax M2.5 as a free example, but the catalog lists token prices. Check the credit cost before sending API requests. New Cloud tasks are disabled. After hosted providers shut down, you can still use local models or your own provider key.\n\nThe vendor announced a shutdown on 2027-01-15.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -11951,21 +11959,34 @@
         "https://hermes-agent.nousresearch.com/docs/guides/run-nemotron-3-ultra-free",
         "https://inference-api.nousresearch.com/v1/models",
         "https://portal.nousresearch.com/terms",
-        "https://portal.nousresearch.com/privacy"
+        "https://portal.nousresearch.com/privacy",
+        "https://portal.nousresearch.com/api/openapi"
       ],
       "card_required": false,
       "offering": "Nous Research's inference portal with a $0 Free plan for :free models, accessible through an OpenAI-compatible API and Hermes Agent",
-      "limits": "Free models: Usage allowance: amount not published (period not published) per account\n\nThe Free plan covers the models on the portal’s Free Models list and includes no monthly credits. Choose the exact :free variant in Hermes or use a portal key with an API client. Discounted models draw on a paid credit balance.",
+      "limits": "Free API: 50 requests/minute; 500,000 tokens/minute; scope not published\n\nIn Hermes Agent, choose a model from the Free list. Paid plans include Hermes usage, but API keys draw on credits for priced models. The API guide says to add credits or activate a subscription before creating a key. Check whether your account can issue one on Free.",
       "quotas": [
         {
-          "unit": "usage",
-          "scope": "account",
-          "label": "Free models",
-          "source": "https://portal.nousresearch.com/",
-          "quote": "Rate limits Standard",
-          "reviewed_on": "2026-12-18",
-          "amount": null,
-          "period": null
+          "amount": 50.0,
+          "unit": "requests",
+          "period": "minute",
+          "scope": "unspecified",
+          "label": "Free API",
+          "source": "https://portal.nousresearch.com/api/openapi",
+          "quote": "- **Free**: 50 RPM, 500,000 TPM",
+          "value_phrase": "50 RPM",
+          "reviewed_on": "2026-12-26"
+        },
+        {
+          "amount": 500000.0,
+          "unit": "tokens",
+          "period": "minute",
+          "scope": "unspecified",
+          "label": "Free API",
+          "source": "https://portal.nousresearch.com/api/openapi",
+          "quote": "- **Free**: 50 RPM, 500,000 TPM",
+          "value_phrase": "500,000 TPM",
+          "reviewed_on": "2026-12-26"
         }
       ],
       "free_part": "models",
@@ -11990,11 +12011,11 @@
             "source": "https://inference-api.nousresearch.com/v1/models"
           }
         },
-        "note": "For saved configurations using upstage/solar-mini4:free, the API returned a zero-amount x402 quote on December 11, 2026. The portal no longer lists that ID, and the quote does not identify its current model version."
+        "note": "Replace `upstage/solar-mini4:free` in saved configurations with the listed ID. If the API returns `missing tags` or `missing user tag`, try adding `\"tags\":[\"user=my-app\"]` to the request body. Use a non-personal label."
       },
       "data_use": {
         "trains": "opt-out",
-        "quote": "When Privacy Mode is enabled, we will not store your inference payloads and will not use such inference payloads for training, product improvement, or support purposes",
+        "quote": "When Privacy Mode is enabled, we will not store your inference payloads and will not use such inference payloads for training, product improvement, or support purposes, except to the extent necessary to maintain security, integrity, and operation of the Services, comply with applicable law, or detect, prevent, or investigate fraud, abuse, or security incidents.",
         "url": "https://portal.nousresearch.com/privacy"
       },
       "border": {
@@ -12029,7 +12050,7 @@
           "upstage/solar-mini-4-5:free"
         ],
         "what": "Nous Research's inference portal with a $0 Free plan for :free models, accessible through an OpenAI-compatible API and Hermes Agent",
-        "limits": "Free models: Usage allowance: amount not published (period not published) per account\n\nThe Free plan covers the models on the portal’s Free Models list and includes no monthly credits. Choose the exact :free variant in Hermes or use a portal key with an API client. Discounted models draw on a paid credit balance.",
+        "limits": "Free API: 50 requests/minute; 500,000 tokens/minute; scope not published\n\nIn Hermes Agent, choose a model from the Free list. Paid plans include Hermes usage, but API keys draw on credits for priced models. The API guide says to add credits or activate a subscription before creating a key. Check whether your account can issue one on Free.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -15198,11 +15219,11 @@
         "https://cloud.google.com/resources/cloud-express-faqs",
         "https://cloud.google.com/free/docs/free-cloud-features",
         "https://raw.githubusercontent.com/google-gemini/gemini-cli/HEAD/packages/cli/src/config/auth.ts",
-        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/2-5-flash-lite"
+        "https://docs.cloud.google.com/gemini/platform/models/model-versions"
       ],
       "card_required": false,
-      "offering": "Google Cloud's express mode: an API key and 90 days of Gemini models within the free tier's quotas, with no billing information, for a new Google Cloud user on a @gmail.com account",
-      "limits": "Stable Gemini models: 10 requests/minute per project per model; for `gemini-2.5-pro`, `gemini-2.5-flash`\n\nPreview Gemini models: Per-minute requests allowance: amount varies per project per model; for `gemini-3.1-pro-preview`, `gemini-3-flash-preview`\n\nThe free express trial is for new Google Cloud users and requires no billing information. Stable and Preview model rate policies differ; enabling billing is necessary after the trial. Existing Google Cloud accounts do not get this offer. The separate $300 Cloud Free Trial needs a payment method. Express is Preview and may not process personal data. The Express model list still names gemini-2.5-flash-lite, while its Cloud model card gives a retirement date of \"October 20, 2026\". The documents give conflicting information about its current availability in Express.",
+      "offering": "A Google Cloud express mode API key for new users with a Gmail account. Try Gemini within the free quotas for up to 90 days without billing information.",
+      "limits": "Stable Gemini models: 10 requests/minute per project per model; for `gemini-2.5-pro`, `gemini-2.5-flash`, `gemini-2.5-flash-lite`\n\nPreview Gemini models: Per-minute requests allowance: amount varies per project per model; for `gemini-3.1-pro-preview`, `gemini-3-flash-preview`\n\nThe Express table still lists Gemini 2.5 Pro, 2.5 Flash and 2.5 Flash-Lite. Google lists “October 20, 2026” as the retirement date for all three on the Cloud platform. Check availability in Express before relying on them. Enable billing to continue after the trial. The separate $300 Cloud Free Trial requires a payment method. Express is in Preview and may not process personal data.",
       "quotas": [
         {
           "amount": 10.0,
@@ -15222,7 +15243,8 @@
             "column": "Maximum requests per minute",
             "rows": [
               "gemini-2.5-pro",
-              "gemini-2.5-flash"
+              "gemini-2.5-flash",
+              "gemini-2.5-flash-lite"
             ],
             "row_column": 1,
             "where": {},
@@ -15232,9 +15254,10 @@
           },
           "model_ids": [
             "gemini-2.5-pro",
-            "gemini-2.5-flash"
+            "gemini-2.5-flash",
+            "gemini-2.5-flash-lite"
           ],
-          "reviewed_on": "2026-11-10"
+          "reviewed_on": "2026-12-26"
         },
         {
           "unit": "requests",
@@ -15338,8 +15361,8 @@
           "gemini-2.5-flash",
           "gemini-2.5-flash-lite"
         ],
-        "what": "Google Cloud's express mode: an API key and 90 days of Gemini models within the free tier's quotas, with no billing information, for a new Google Cloud user on a @gmail.com account",
-        "limits": "Stable Gemini models: 10 requests/minute per project per model; for `gemini-2.5-pro`, `gemini-2.5-flash`\n\nPreview Gemini models: Per-minute requests allowance: amount varies per project per model; for `gemini-3.1-pro-preview`, `gemini-3-flash-preview`\n\nThe free express trial is for new Google Cloud users and requires no billing information. Stable and Preview model rate policies differ; enabling billing is necessary after the trial. Existing Google Cloud accounts do not get this offer. The separate $300 Cloud Free Trial needs a payment method. Express is Preview and may not process personal data. The Express model list still names gemini-2.5-flash-lite, while its Cloud model card gives a retirement date of \"October 20, 2026\". The documents give conflicting information about its current availability in Express.",
+        "what": "A Google Cloud express mode API key for new users with a Gmail account. Try Gemini within the free quotas for up to 90 days without billing information.",
+        "limits": "Stable Gemini models: 10 requests/minute per project per model; for `gemini-2.5-pro`, `gemini-2.5-flash`, `gemini-2.5-flash-lite`\n\nPreview Gemini models: Per-minute requests allowance: amount varies per project per model; for `gemini-3.1-pro-preview`, `gemini-3-flash-preview`\n\nThe Express table still lists Gemini 2.5 Pro, 2.5 Flash and 2.5 Flash-Lite. Google lists “October 20, 2026” as the retirement date for all three on the Cloud platform. Check availability in Express before relying on them. Enable billing to continue after the trial. The separate $300 Cloud Free Trial requires a payment method. Express is in Preview and may not process personal data.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -17557,10 +17580,12 @@
         "https://infron.ai/terms-of-use",
         "https://infron.ai/privacy-policy",
         "https://llm.onerouter.pro/v1/models",
-        "https://infron.ai/models/qwen/qwen3.8-27b:free",
         "https://infron.ai/models/qwen/qwen4-35b-a3b-uncensored:free",
         "https://infron.ai/models/z-ai/glm-5.3-flash-abliterated:free",
-        "https://infron.ai/models/deepseek/deepseek-v4.1-flash-1017:free"
+        "https://infron.ai/collections/free-models",
+        "https://infronai.gitbook.io/docs/features/zero-data-retention",
+        "https://infron.ai/api/market/model/id?id=qwen%2Fqwen4-35b-a3b-uncensored%3Afree",
+        "https://infron.ai/api/market/model/id?id=z-ai%2Fglm-5.3-flash-abliterated%3Afree"
       ],
       "card_required": false,
       "access": {
@@ -17569,7 +17594,7 @@
         "balance_quote": "Your Personal or shared team balance must be $5 or more."
       },
       "offering": "OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance",
-      "limits": "Free models: 1,000 requests/day per team. 00:00 UTC\n\nFree requests do not consume the required balance on your Personal or shared team. The team's daily allowance covers all of its Free model requests. New accounts start with no credit. For pay-as-you-go top-ups, the pricing guide lists \"Platform Fees (5%+$0.35)\". Cards and Alipay are accepted. Free routes may use different providers from paid variants and have no SLA. The pricing guide describes credits as non-expiring. The terms reserve the right to expire unused credits 365 days after purchase. Infron stores request metadata. Prompt and response logging is off by default. Upstream retention depends on the provider.",
+      "limits": "Free models: 1,000 requests/day per team. 00:00 UTC\n\nFree requests share the daily allowance without spending the required team balance. New accounts start with no credit. For pay-as-you-go top-ups the pricing guide lists “Card: 5% + $0.35 per transaction”, “Crypto (USDT or USDC): 4.1%” and “Bank transfer: 3%”. Bank transfer fees reduce the balance received. Other fees are added at checkout. The guide says “Credits never expire”, but the terms let Infron expire unused credits after 365 days. Infron keeps request metadata. Prompt and response logging is off by default. Check the provider on the model page and any fallback before sending code. For zero retention, Infron documents `zdr: true` and `allow_fallbacks: false` in the `provider` object. This can leave no eligible endpoint. Check training separately.",
       "quotas": [
         {
           "amount": 1000.0,
@@ -17598,6 +17623,12 @@
           "qwen/qwen4-35b-a3b-uncensored:free",
           "z-ai/glm-5.3-flash-abliterated:free"
         ],
+        "model_access": {
+          "z-ai/glm-5.3-flash-abliterated:free": {
+            "source": "https://infron.ai/api/market/model/id?id=z-ai%2Fglm-5.3-flash-abliterated%3Afree",
+            "until": "2027-01-01T00:00:00Z"
+          }
+        },
         "free_since": [
           {
             "id": "z-ai/glm-5.3-flash-abliterated:free",
@@ -17608,8 +17639,8 @@
         "note": "Use a key belonging to the team whose balance and allowance you intend to use. Select the exact `:free` ID."
       },
       "data_use": {
-        "trains": "opt-out",
-        "quote": "If you opt out of training in your account settings, Infron AI will not route to providers that train.",
+        "trains": "unknown",
+        "quote": "Where training restrictions are required, review the routing configuration and any fallback providers with your team admin.",
         "url": "https://infronai.gitbook.io/docs/support/privacy-logging"
       },
       "border": {
@@ -17626,7 +17657,18 @@
         "keywords": [],
         "free_marker": "",
         "require_zero_price": true,
-        "machinery_keywords": []
+        "machinery_keywords": [],
+        "model_cards": {
+          "url_prefix": "https://infron.ai/api/market/model/id?id=",
+          "id_path": "data.model_id_str",
+          "requires": {
+            "success": true,
+            "data.is_free": true,
+            "data.is_display_only": false,
+            "data.deprecated": false
+          },
+          "until_path": "data.deprecated_at"
+        }
       },
       "first_seen": "2026-11-01",
       "last_verified": "2026-12-24",
@@ -17645,7 +17687,7 @@
           "z-ai/glm-5.3-flash-abliterated:free"
         ],
         "what": "OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance",
-        "limits": "Free models: 1,000 requests/day per team. 00:00 UTC\n\nFree requests do not consume the required balance on your Personal or shared team. The team's daily allowance covers all of its Free model requests. New accounts start with no credit. For pay-as-you-go top-ups, the pricing guide lists \"Platform Fees (5%+$0.35)\". Cards and Alipay are accepted. Free routes may use different providers from paid variants and have no SLA. The pricing guide describes credits as non-expiring. The terms reserve the right to expire unused credits 365 days after purchase. Infron stores request metadata. Prompt and response logging is off by default. Upstream retention depends on the provider.",
+        "limits": "Free models: 1,000 requests/day per team. 00:00 UTC\n\nFree requests share the daily allowance without spending the required team balance. New accounts start with no credit. For pay-as-you-go top-ups the pricing guide lists “Card: 5% + $0.35 per transaction”, “Crypto (USDT or USDC): 4.1%” and “Bank transfer: 3%”. Bank transfer fees reduce the balance received. Other fees are added at checkout. The guide says “Credits never expire”, but the terms let Infron expire unused credits after 365 days. Infron keeps request metadata. Prompt and response logging is off by default. Check the provider on the model page and any fallback before sending code. For zero retention, Infron documents `zdr: true` and `allow_fallbacks: false` in the `provider` object. This can leave no eligible endpoint. Check training separately.",
         "why": "",
         "access": "requires a balance of at least $5",
         "modelAccess": {
@@ -17665,7 +17707,7 @@
         },
         "ids": {
           "qwen/qwen4-35b-a3b-uncensored:free": "requires a balance of at least $5",
-          "z-ai/glm-5.3-flash-abliterated:free": "requires a balance of at least $5"
+          "z-ai/glm-5.3-flash-abliterated:free": "requires a balance of at least $5; free until 2027-01-01 00:00+00:00"
         }
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/infron/"
@@ -19340,11 +19382,13 @@
         "https://beatapi.io/pricing",
         "https://beatapi.io/terms-of-service",
         "https://docs.beatapi.io/free-models",
-        "https://docs.beatapi.io/faq/account-billing"
+        "https://docs.beatapi.io/faq/account-billing",
+        "https://docs.beatapi.io/text-api",
+        "https://api.beatapi.io/v1/free-tier"
       ],
       "card_required": false,
       "offering": "A no-top-up API for free text-model variants",
-      "limits": "1 request/minute per account (before the first top-up)\n\n10 requests/minute per account (after any top-up)\n\nFree calls are counted separately from paid rate limits, but can also be refused when the ordinary account limit is exhausted. Availability can change without notice and no daily allowance is promised. Free model contexts, output limits and reasoning settings are not those of the paid siblings.",
+      "limits": "1 request/minute per account (before the first top-up)\n\n10 requests/minute per account (after any top-up)\n\nPossible daily cap: Daily requests allowance: amount not published per account\n\nOnly successful calls count. Free requests have a separate counter, but reaching the ordinary account limit can also block them. On HTTP 429, wait for `Retry-After`. The paid versions have different limits and can incur charges.",
       "quotas": [
         {
           "amount": 1.0,
@@ -19382,6 +19426,16 @@
             "active_tab": "",
             "active_class": ""
           }
+        },
+        {
+          "unit": "requests",
+          "period": "day",
+          "scope": "account",
+          "label": "Possible daily cap",
+          "source": "https://docs.beatapi.io/free-models",
+          "quote": "A daily cap on successful free requests may also apply.",
+          "reviewed_on": "2026-12-26",
+          "amount": null
         }
       ],
       "free_part": "models",
@@ -19393,23 +19447,20 @@
         {
           "family": "glm-5.3-flash",
           "aa_auto": false
-        },
-        {
-          "family": "hy4-flash",
-          "aa_auto": false
         }
       ],
       "api": {
-        "base_url": "https://api.beatapi.io/v1",
+        "base_url": "https://direct.beatapi.io/v1",
         "key_url": "https://beatapi.io/dashboard/apikeys",
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
           "glm-5.3-flash-free",
           "deepseek-v4.1-flash-free",
-          "hy4-flash-free"
+          "hy4.1-flash-free",
+          "kimi-k3.2-flash-free"
         ],
-        "note": "Use a key in the default auto group and the exact -free ID. A zero balance is allowed. All three listed Free IDs support Chat Completions; the Free catalog does not promise Responses. Reasoning consumes the output budget; the Free guide recommends \"2000 or more\" tokens."
+        "note": "Use Chat Completions with a key in the default `auto` group, even at zero balance. Keep the `-free` suffix. Hunyuan and Kimi use part of the output budget for reasoning. BeatAPI recommends setting `max_tokens` to “2000 or more” for those models."
       },
       "border": {
         "left_out": [],
@@ -19426,7 +19477,8 @@
           "A zero balance is fine, and so is an account that has never topped up",
           "glm-5.3-flash-free",
           "deepseek-v4.1-flash-free",
-          "hy4-flash-free"
+          "hy4.1-flash-free",
+          "kimi-k3.2-flash-free"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -19444,22 +19496,21 @@
         "name": "BeatAPI (free models)",
         "models": [
           "glm-5.3-flash",
-          "deepseek-v4.1-flash",
-          "hy4-flash"
+          "deepseek-v4.1-flash"
         ],
         "ids": [
           "glm-5.3-flash-free",
           "deepseek-v4.1-flash-free",
-          "hy4-flash-free"
+          "hy4.1-flash-free",
+          "kimi-k3.2-flash-free"
         ],
         "what": "A no-top-up API for free text-model variants",
-        "limits": "1 request/minute per account (before the first top-up)\n\n10 requests/minute per account (after any top-up)\n\nFree calls are counted separately from paid rate limits, but can also be refused when the ordinary account limit is exhausted. Availability can change without notice and no daily allowance is promised. Free model contexts, output limits and reasoning settings are not those of the paid siblings.",
+        "limits": "1 request/minute per account (before the first top-up)\n\n10 requests/minute per account (after any top-up)\n\nPossible daily cap: Daily requests allowance: amount not published per account\n\nOnly successful calls count. Free requests have a separate counter, but reaching the ordinary account limit can also block them. On HTTP 429, wait for `Retry-After`. The paid versions have different limits and can incur charges.",
         "why": "",
         "access": "",
         "modelAccess": {
           "glm-5.3-flash": "",
-          "deepseek-v4.1-flash": "",
-          "hy4-flash": ""
+          "deepseek-v4.1-flash": ""
         },
         "section": {
           "id": "aggregator"
@@ -20030,20 +20081,22 @@
         "https://teapotrouter.com/api/pricing",
         "https://teapotrouter.com/en/pricing",
         "https://teapotrouter.com/en/terms",
-        "https://teapotrouter.com/en/privacy"
+        "https://teapotrouter.com/en/privacy",
+        "https://teapotrouter.com/llms.txt"
       ],
       "card_required": false,
       "offering": "Independent prepaid API gateway with discretionary signup credit",
-      "limits": "Discretionary signup credit: One-time credits allowance: amount not published per account\n\nEmail verification and an account key are required. The vendor says signup credit is usually unavailable and advertises it on the homepage when offered. The amount appears on an eligible account. Signed-in users can check the homepage gift for eligibility. A platform administrator can separately grant test credit for real requests. The vendor publishes no expiry for signup credit. Purchased balances do not expire. The pricing page says “Minimum top-up $3”. Models and channels depend on account access. Requests go to configured upstream providers; usage, billing and audit records are retained for operational, accounting, security and legal needs. Upstream retention and training rules are not established.",
+      "limits": "Discretionary signup credit: One-time credits allowance: published sources disagree per account\n\nThe homepage says signup usually comes without credit. The machine-readable guide still says “Signup includes trial credit”. Verify your email and check the balance in your workspace before using a live key. The homepage now advertises a draw for a first top-up bonus. Eligible users must top up before their coupon expires. A platform administrator can separately grant test credit for real requests. Demo balances cannot pay for requests. Purchased balances do not expire. The pricing page says “Minimum top-up $3”. Available models depend on account access. The gateway sends requests to upstream providers and keeps usage, billing and audit records. Upstream retention and training rules are not established.",
       "quotas": [
         {
           "unit": "credits",
           "period": "one-time",
           "scope": "account",
+          "state": "disputed",
           "label": "Discretionary signup credit",
           "source": "https://teapotrouter.com",
-          "quote": "Whether sign-up credit is granted is decided by our risk-control policy — usually it is not",
-          "reviewed_on": "2026-12-11",
+          "quote": "We used to offer trial credit at signup. Today, signup usually comes without credit.",
+          "reviewed_on": "2026-12-26",
           "amount": null
         }
       ],
@@ -20092,7 +20145,7 @@
           "gpt-6.1-sol"
         ],
         "what": "Independent prepaid API gateway with discretionary signup credit",
-        "limits": "Discretionary signup credit: One-time credits allowance: amount not published per account\n\nEmail verification and an account key are required. The vendor says signup credit is usually unavailable and advertises it on the homepage when offered. The amount appears on an eligible account. Signed-in users can check the homepage gift for eligibility. A platform administrator can separately grant test credit for real requests. The vendor publishes no expiry for signup credit. Purchased balances do not expire. The pricing page says “Minimum top-up $3”. Models and channels depend on account access. Requests go to configured upstream providers; usage, billing and audit records are retained for operational, accounting, security and legal needs. Upstream retention and training rules are not established.",
+        "limits": "Discretionary signup credit: One-time credits allowance: published sources disagree per account\n\nThe homepage says signup usually comes without credit. The machine-readable guide still says “Signup includes trial credit”. Verify your email and check the balance in your workspace before using a live key. The homepage now advertises a draw for a first top-up bonus. Eligible users must top up before their coupon expires. A platform administrator can separately grant test credit for real requests. Demo balances cannot pay for requests. Purchased balances do not expire. The pricing page says “Minimum top-up $3”. Available models depend on account access. The gateway sends requests to upstream providers and keeps usage, billing and audit records. Upstream retention and training rules are not established.",
         "why": "11 failed probes in a row, last passed 2026-11-19",
         "access": "",
         "modelAccess": {},
@@ -23300,6 +23353,288 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/supertoken/"
+    },
+    {
+      "id": "arka",
+      "name": "Arka API",
+      "category": "trial",
+      "url": "https://arka.builditomi.com",
+      "source_urls": [
+        "https://arka.builditomi.com/llms.txt",
+        "https://arka.builditomi.com/pricing",
+        "https://arka.builditomi.com/docs",
+        "https://help.builditomi.com/articles/get-started-with-arka-api",
+        "https://auth.builditomi.com/signup",
+        "https://builditomi.com/privacy",
+        "https://builditomi.com/terms"
+      ],
+      "card_required": false,
+      "offering": "One-time token grant for the BuildItOmi API and playground. No top-up required.",
+      "limits": "1,000,000 tokens once per account\n\nInput and output share the grant. “The balance and the free tokens do not expire while your account is open.” A request that exceeds the remaining grant can spend your prepaid balance. If funds are insufficient, the API returns `429 insufficient_quota`. BuildItOmi keeps token counts, timestamps, model names and account details for billing.",
+      "quotas": [
+        {
+          "amount": 1000000.0,
+          "unit": "tokens",
+          "period": "one-time",
+          "scope": "account",
+          "source": "https://arka.builditomi.com/llms.txt",
+          "quote": "Every account gets 1,000,000 tokens once (input plus output)"
+        }
+      ],
+      "free_part": "sum",
+      "models": [],
+      "api": {
+        "base_url": "https://api.builditomi.com/v1",
+        "key_url": "https://arka.builditomi.com/keys",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "arka-1.2-max"
+        ],
+        "note": "Sign up with Google or an email link. Copy the key when it appears and send it as a Bearer token. Use Chat Completions for streaming and tool calls. Set `max_tokens` to limit the amount reserved for output."
+      },
+      "data_use": {
+        "trains": "no",
+        "quote": "We do not train any AI model on your requests, on the answers or on what you save, and no outside AI company receives them.",
+        "url": "https://help.builditomi.com/articles/what-we-keep-and-never-keep"
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-26",
+        "source": "https://builditomi.com/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://arka.builditomi.com/llms.txt",
+        "keywords": [
+          "Every account gets 1,000,000 tokens once (input plus output)",
+          "No card needed",
+          "arka-1.2-max"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 105,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "Arka API",
+        "models": [],
+        "ids": [
+          "arka-1.2-max"
+        ],
+        "what": "One-time token grant for the BuildItOmi API and playground. No top-up required.",
+        "limits": "1,000,000 tokens once per account\n\nInput and output share the grant. “The balance and the free tokens do not expire while your account is open.” A request that exceeds the remaining grant can spend your prepaid balance. If funds are insufficient, the API returns `429 insufficient_quota`. BuildItOmi keeps token counts, timestamps, model names and account details for billing.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "trial"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/arka/"
+    },
+    {
+      "id": "omi-cli",
+      "name": "Omi CLI",
+      "category": "agent-cli",
+      "url": "https://cli.builditomi.com",
+      "source_urls": [
+        "https://builditomi.com/one-plan",
+        "https://cli.builditomi.com/docs",
+        "https://help.builditomi.com/articles/what-we-keep-and-never-keep",
+        "https://builditomi.com/privacy",
+        "https://builditomi.com/terms"
+      ],
+      "card_required": false,
+      "offering": "Terminal coding agent for your own projects. A free BuildItOmi account includes access to Arka 1.2 Max.",
+      "limits": "5-hour usage allowance: amount not published; Weekly usage allowance: amount not published per account\n\nRun `npm install -g @builditomi/cli`, then `omi login`. Check the code in your browser before approving. You can sign in on two devices. Use `omi logout` to sign out locally. Omi CLI shares the free budget with Omi Build, Work and Done. Your first request starts both windows. BuildItOmi estimates “About 52 in 5 hours, 150 a week” for typical CLI tasks. Actual use depends on tokens. Work pauses at either limit. Check reset times with `omi usage`. Sessions stay on your computer. Each turn can send file contents, command output, screenshots and repository metadata to BuildItOmi. The service keeps usage records and any cross-project memories you save.",
+      "quotas": [
+        {
+          "unit": "usage",
+          "period": "hour",
+          "window": 5,
+          "scope": "account",
+          "source": "https://builditomi.com/one-plan",
+          "quote": "Every plan, Free included, has one usage for all four products, with a 5-hour limit and a weekly limit.",
+          "period_quote": "5-hour",
+          "reviewed_on": "2026-12-26",
+          "amount": null
+        },
+        {
+          "unit": "usage",
+          "period": "week",
+          "scope": "account",
+          "source": "https://builditomi.com/one-plan",
+          "quote": "Every plan, Free included, has one usage for all four products, with a 5-hour limit and a weekly limit.",
+          "reviewed_on": "2026-12-26",
+          "amount": null
+        }
+      ],
+      "free_part": "sum",
+      "models": [],
+      "data_use": {
+        "trains": "no",
+        "quote": "We don't save your code or conversations, and we don't train models on them.",
+        "url": "https://builditomi.com/privacy"
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-26",
+        "source": "https://builditomi.com/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://builditomi.com/one-plan",
+        "keywords": [
+          "Every plan, Free included, has one usage for all four products, with a 5-hour limit and a weekly limit.",
+          "No card needed",
+          "2 signed-in devices"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 93,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "Omi CLI",
+        "models": [],
+        "ids": [],
+        "what": "Terminal coding agent for your own projects. A free BuildItOmi account includes access to Arka 1.2 Max.",
+        "limits": "5-hour usage allowance: amount not published; Weekly usage allowance: amount not published per account\n\nRun `npm install -g @builditomi/cli`, then `omi login`. Check the code in your browser before approving. You can sign in on two devices. Use `omi logout` to sign out locally. Omi CLI shares the free budget with Omi Build, Work and Done. Your first request starts both windows. BuildItOmi estimates “About 52 in 5 hours, 150 a week” for typical CLI tasks. Actual use depends on tokens. Work pauses at either limit. Check reset times with `omi usage`. Sessions stay on your computer. Each turn can send file contents, command output, screenshots and repository metadata to BuildItOmi. The service keeps usage records and any cross-project memories you save.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "agent-cli"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/omi-cli/"
+    },
+    {
+      "id": "vortex",
+      "name": "Vortex by Mergestorm",
+      "category": "agent-cli",
+      "url": "https://mergestorm.ai/ai-code-review",
+      "source_urls": [
+        "https://mergestorm.ai/pricing",
+        "https://mergestorm.ai/billing",
+        "https://mergestorm.ai/docs",
+        "https://mergestorm.ai/security",
+        "https://mergestorm.ai/privacy",
+        "https://mergestorm.ai/terms",
+        "https://github.com/apps/mergestorm-vortex"
+      ],
+      "card_required": false,
+      "offering": "AI reviews of GitHub pull requests with inline comments and checks. Free accounts get separate monthly credits for public and private reviews.",
+      "limits": "Public reviews and Cyclone patches in any repository: 40 credits/month per account\n\nPrivate review trial: 25 credits once per account (up to 14 days)\n\nPrivate reviews after the trial: 10 credits/month per account\n\nCheck Share Data before continuing at signup. It can start enabled depending on your location. Install the Vortex GitHub App on selected repositories. It reads code and posts reviews but cannot push changes. New pull requests and pushes trigger reviews by default. You can turn this off and comment `@mergestorm-vortex review` to request a review. Larger changes cost more credits. Monthly credits reset on the signup anniversary. The separate Cyclone app can push fixes if you enable it. Mergestorm sends code and pull request context to AI providers. It keeps repository snapshots for seven days after last use and review history until account deletion.",
+      "quotas": [
+        {
+          "amount": 40.0,
+          "unit": "credits",
+          "period": "month",
+          "scope": "account",
+          "label": "Public reviews and Cyclone patches in any repository",
+          "source": "https://mergestorm.ai/pricing",
+          "quote": "40 monthly credits for public reviews and Cyclone patches in any repository"
+        },
+        {
+          "amount": 25.0,
+          "unit": "credits",
+          "period": "one-time",
+          "scope": "account",
+          "label": "Private review trial",
+          "condition": "up to 14 days",
+          "condition_quote": "up to 14 days",
+          "source": "https://mergestorm.ai/pricing",
+          "quote": "private trial of 25 credits"
+        },
+        {
+          "amount": 10.0,
+          "unit": "credits",
+          "period": "month",
+          "scope": "account",
+          "label": "Private reviews after the trial",
+          "source": "https://mergestorm.ai/pricing",
+          "quote": "10 monthly credits for private reviews after a private trial"
+        }
+      ],
+      "free_part": "unnamed",
+      "models": [],
+      "data_use": {
+        "trains": "opt-out",
+        "quote": "Mergestorm does not train models on your code unless Share Data is on for your account.",
+        "url": "https://mergestorm.ai/privacy"
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-26",
+        "source": "https://mergestorm.ai/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://mergestorm.ai/pricing",
+        "keywords": [
+          "Start free on public and private GitHub repositories. No card required.",
+          "40 monthly credits for public reviews and Cyclone patches in any repository",
+          "10 monthly credits for private reviews after a private trial",
+          "private trial of 25 credits",
+          "up to 14 days"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 90,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "Vortex by Mergestorm",
+        "models": [],
+        "ids": [],
+        "what": "AI reviews of GitHub pull requests with inline comments and checks. Free accounts get separate monthly credits for public and private reviews.",
+        "limits": "Public reviews and Cyclone patches in any repository: 40 credits/month per account\n\nPrivate review trial: 25 credits once per account (up to 14 days)\n\nPrivate reviews after the trial: 10 credits/month per account\n\nCheck Share Data before continuing at signup. It can start enabled depending on your location. Install the Vortex GitHub App on selected repositories. It reads code and posts reviews but cannot push changes. New pull requests and pushes trigger reviews by default. You can turn this off and comment `@mergestorm-vortex review` to request a review. Larger changes cost more credits. Monthly credits reset on the signup anniversary. The separate Cyclone app can push fixes if you enable it. Mergestorm sends code and pull request context to AI providers. It keeps repository snapshots for seven days after last use and review history until account deletion.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "agent-cli"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/vortex/"
     }
   ],
   "countries": [
@@ -24384,6 +24719,7 @@
       "sensenova",
       "tencent-tokenhub",
       "siliconflow-cn",
+      "arka",
       "abliterator-ai",
       "oaklm",
       "uncensoredlabs",
@@ -24468,6 +24804,7 @@
       "sensenova",
       "tencent-tokenhub",
       "siliconflow-cn",
+      "arka",
       "abliterator-ai",
       "oaklm",
       "uncensoredlabs",
@@ -24582,6 +24919,7 @@
       "sensenova",
       "tencent-tokenhub",
       "siliconflow-cn",
+      "arka",
       "abliterator-ai",
       "oaklm",
       "uncensoredlabs",
@@ -25127,8 +25465,7 @@
     {
       "family": "hy4-flash",
       "rows": [
-        "amd-token-factory",
-        "beatapi"
+        "amd-token-factory"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/"
     },
@@ -26040,9 +26377,9 @@
         "siliconflow.com"
       ],
       "name": "SiliconFlow (international)",
-      "checked_on": "2026-09-26",
-      "reason": "The international site prices every model and offers \"postpaid billing—plus $1 in free credits to get you started!\", a one-off grant, and no page read says whether the dollar can be spent before a payment method is added (2026-09-18). Read again 2026-09-26: all 87 models on its models page carry a price (from $0.003 per million input tokens), the console's sign-in says \"Get started now and enjoy $1 credit to explore our platform!\", and still no page says whether a card is asked first. The Chinese site, siliconflow.cn, is a row: its free chat models open to an account verified with Chinese, Hong Kong, Macau or Taiwan papers, which is rank and not a reason to leave it off, as for Tencent TokenHub.",
-      "reopen_if": "A siliconflow.com page says the $1 needs no payment method, or a model there is priced at zero.",
+      "checked_on": "2026-12-26",
+      "reason": "The international pricing FAQ offers $1 in starter credits. The pricing page and sign-in screen do not say whether you can spend them before adding a payment method. The model library did not establish a free chat route. See https://www.siliconflow.com/pricing and https://www.siliconflow.com/models.",
+      "reopen_if": "The international service documents a free chat model or confirms that new users can spend the starter credits without a card.",
       "current": true
     },
     {
@@ -28265,9 +28602,9 @@
         "tencentcloud.com"
       ],
       "name": "Tencent Cloud TokenHub (international)",
-      "checked_on": "2026-09-26",
-      "reason": "The international site's New User Free Trial Package gives each language model a million tokens valid a year, in a campaign to 2026-12-31, but \"Each time you claim a free resource package for a model or enable postpaid service for a model, USD 1 will be automatically frozen in your account. If your account balance or credit limit is insufficient, the claim or enablement will fail\" — a funded account, model by model (read 2026-09-26 in a browser). Its docs answer the project's client and the runners alike with EdgeOne's JavaScript challenge, so no probe could read a row back. The Chinese site, cloud.tencent.com, is a row (tencent-tokenhub) for accounts verified with mainland, Hong Kong, Macau or Taiwan papers.",
-      "reopen_if": "The package can be claimed without a balance, or the offer is published on a page a probe can read.",
+      "checked_on": "2026-12-26",
+      "reason": "The international trial includes a million tokens per language model for one year. Claiming a model requires enough balance or credit for a hold of $30 for Hunyuan or $10 for other language models. The hold is released after you delete all endpoints for that model. See https://indonesia.tencentcloud.com/document/product/1300/80423 and https://indonesia.tencentcloud.com/document/product/1300/78936.",
+      "reopen_if": "The international trial becomes available without a funded balance or credit line. Check both the claim rules and the billing guide.",
       "current": true
     },
     {
@@ -28667,9 +29004,9 @@
         "opencsg.com"
       ],
       "name": "OpenCSG",
-      "checked_on": "2026-12-11",
-      "reason": "The Yancheng hackathon offers token vouchers to applicants who bind a project account and submit a proposal for review. The gift terms allow discretionary grants. Billing accepts eligible model vouchers for API calls. The general registration and billing guides do not establish a guaranteed signup voucher. The event rules, gift terms and billing guide are at https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a, https://opencsg.com/policy#benefits and https://opencsg.com/docs/en/billing/.",
-      "reopen_if": "Official terms document an obtainable signup model voucher, including identity and payment requirements, eligible API usage and expiry.",
+      "checked_on": "2026-12-26",
+      "reason": "The Yancheng hackathon ranks voucher applicants by when they complete account verification, project account binding and proposal submission. The issuer determines the amount and expiry. A valid model voucher can cover eligible API calls even at a low balance. Ordinary signup does not guarantee one. See the event rules at https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a, the benefits policy at https://opencsg.com/policy#benefits and the billing guide at https://opencsg.com/docs/en/billing/.",
+      "reopen_if": "Current terms establish who can obtain a model voucher through signup or an open event, its value, eligible API calls, expiry, and any identity checks or payment requirements.",
       "current": true
     },
     {
@@ -28690,6 +29027,16 @@
       "checked_on": "2026-12-21",
       "reason": "The cloud terms list two ways to run the terminal agent. Users can supply their own keys or local endpoints, or pay for Evot Premium. The former shared free pool is absent. Signing in without an API key does not establish that hosted inference is free.",
       "reopen_if": "Evot documents bundled free inference or an eligible no-card trial for the terminal agent. Verify the allowance and activation terms.",
+      "current": true
+    },
+    {
+      "domains": [
+        "alook.ai"
+      ],
+      "name": "Alook",
+      "checked_on": "2026-12-26",
+      "reason": "The Free plan lets teammates share agents running on their own computers. Model access and billing stay with each agent's provider. The configuration tools also require a separate source of inference.",
+      "reopen_if": "Alook includes model usage for coding in a free plan or offers trial credits without a card.",
       "current": true
     }
   ]
