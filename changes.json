@@ -434,5 +434,150 @@
     "field": "trains_quote"
    }
   ]
+ },
+ {
+  "date": "2026-12-28T06:20:18.075Z",
+  "dateKey": "2026-12-28",
+  "generated": "2026-12-28",
+  "added": [
+   {
+    "id": "yingsuan",
+    "name": "YingSuan AI",
+    "category": "trial"
+   },
+   {
+    "id": "reflection",
+    "name": "Reflection API",
+    "category": "api-free-tier"
+   }
+  ],
+  "removed": [
+   {
+    "id": "cheapllm-shop",
+    "name": "cheapllm.shop",
+    "category": "api-free-tier"
+   }
+  ],
+  "limits": [
+   {
+    "id": "ollama-cloud",
+    "name": "Ollama Cloud",
+    "old": "Monthly credits allowance: published sources disagree per account\n\nThe launch announcement described monthly usage for selected models. Current pricing says “Pay as you go accounts pay for each request with usage credits.” It lists monthly credits for Pro, Max and Team. Running models locally is free.",
+    "new": "Monthly credits per account (published sources disagree)\n\nThe launch announcement described monthly usage for selected models. Current pricing says “Pay as you go accounts pay for each request with usage credits.” It lists monthly credits for Pro, Max and Team. Running models locally is free."
+   },
+   {
+    "id": "routeway",
+    "name": "Routeway",
+    "old": "Rate-limits documentation: 5 requests/minute (published sources disagree) per account\n\nFAQ: 20 requests/minute (published sources disagree) per account\n\nFree models: 200 requests/day per account\n\nThe FAQ and rate-limit docs disagree on the per-minute cap. Free IDs end in :free, rotate and may be removed at any time. At a cap they return 429; paid twins require a positive balance. The FAQ describes signup and key creation without payment, but the older terms list a payment method. No legal entity is named; support is email and Discord.",
+    "new": "Rate-limits documentation: 5 requests/minute per account (published sources disagree)\n\nFAQ: 20 requests/minute per account (published sources disagree)\n\nFree models: 200 requests/day per account\n\nThe FAQ and rate-limit docs disagree on the per-minute cap. Free IDs end in :free, rotate and may be removed at any time. At a cap they return 429; paid twins require a positive balance. The FAQ describes signup and key creation without payment, but the older terms list a payment method. No legal entity is named; support is email and Discord."
+   },
+   {
+    "id": "jetbrains-ai",
+    "name": "JetBrains AI (AI Free)",
+    "old": "AI Free: 3 credits/30 days (published sources disagree) per account (The window starts at first use of the AI licence.)\n\nUnmetered completions per account\n\nCheck the AI widget before counting on a refill. The AI Assistant guide describes a recurring allowance. An older licensing page calls it a “one-time, non-renewable limited quota for cloud LLM usage.” AI Free excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, free PyCharm Unified and licenses from License Server. A separate trial may require a card.",
+    "new": "AI Free: 3 credits/30 days per account (published sources disagree) (The window starts at first use of the AI licence.)\n\nUnmetered completions per account\n\nCheck the AI widget before counting on a refill. The AI Assistant guide describes a recurring allowance. An older licensing page calls it a “one-time, non-renewable limited quota for cloud LLM usage.” AI Free excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, free PyCharm Unified and licenses from License Server. A separate trial may require a card."
+   },
+   {
+    "id": "fireworks-ai",
+    "name": "Fireworks AI",
+    "old": "Documented credit; signup eligibility unverified: $1 (period not published) (published sources disagree) per account\n\n10 requests/minute per account\n\nThe billing FAQ describes a credit and account suspension after exhaustion without a payment method. Current pricing instead emphasizes prepaid credit and does not promise a signup grant; new-account eligibility remains unverified. No expiry or recurrence is stated. Credit spends at list token prices. The low account rate applies when no payment method or no credit is present.",
+    "new": "Documented credit; signup eligibility unverified: $1 (period not published) per account (published sources disagree)\n\n10 requests/minute per account\n\nThe billing FAQ describes a credit and account suspension after exhaustion without a payment method. Current pricing instead emphasizes prepaid credit and does not promise a signup grant; new-account eligibility remains unverified. No expiry or recurrence is stated. Credit spends at list token prices. The low account rate applies when no payment method or no credit is present."
+   },
+   {
+    "id": "opper",
+    "name": "Opper",
+    "old": "Advertised route; free access unconfirmed: Usage allowance: published sources disagree (period not published); scope not published\n\nThe signup guide advertises a free US-hosted Gemma route before adding a card, but the current directory has no free routes and its Gemma page lists paid alternatives. The API catalog retains the ID without a price or availability claim. Free access remains unconfirmed. Check the serving provider's training and retention policies before sending code.",
+    "new": "Free API access: Usage allowance: amount not published (period not published); scope not published\n\nGoogle Cloud hosts the Gemma routes in the US. Both Google Cloud and Poolside retain content for abuse monitoring. Check the provider's data policy before sending code."
+   },
+   {
+    "id": "minimax-code",
+    "name": "MiniMax Code",
+    "old": "Check-in: Daily points allowance: published sources disagree per account\n\nGlobal users report failed check-ins on free accounts. Before starting a task, confirm the credit balance in desktop Settings or check the reward and expiry with /checkin in the terminal. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
+    "new": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Before starting a task, confirm the credit balance in desktop Settings or check the reward and expiry with /checkin in the terminal. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16."
+   },
+   {
+    "id": "infron",
+    "name": "Infron",
+    "old": "Free models: 1,000 requests/day per team. 00:00 UTC\n\nFree requests share the daily allowance without spending the required team balance. New accounts start with no credit. For pay-as-you-go top-ups the pricing guide lists “Card: 5% + $0.35 per transaction”, “Crypto (USDT or USDC): 4.1%” and “Bank transfer: 3%”. Bank transfer fees reduce the balance received. Other fees are added at checkout. The guide says “Credits never expire”, but the terms let Infron expire unused credits after 365 days. Infron keeps request metadata. Prompt and response logging is off by default. Check the provider on the model page and any fallback before sending code. For zero retention, Infron documents `zdr: true` and `allow_fallbacks: false` in the `provider` object. This can leave no eligible endpoint. Check training separately.",
+    "new": "Free models: 1,000 requests/day per team. 00:00 UTC\n\nAll free models and keys on the same team share one daily allowance. Free model tokens do not reduce the balance. Check add-on prices separately. Under Quota Limit, check requests and tokens per minute for your team and model. For pay-as-you-go top-ups the pricing guide lists “Card: 5% + $0.35 per transaction”, “Crypto (USDT or USDC): 4.1%” and “Bank transfer: 3%”. Bank transfer fees reduce the balance received. Other fees are added at checkout. Infron may “expire unused credits 365 days after purchase”. Infron keeps request metadata. Prompt and response logging is off by default at the gateway. Check the provider on the model page and any fallback before sending code. For zero retention, set `zdr: true` and `allow_fallbacks: false` in the `provider` object. This can leave no eligible endpoint. Check training separately."
+   },
+   {
+    "id": "blockrun",
+    "name": "BlockRun (free models)",
+    "old": "10 requests/minute; 100 requests/hour per IP\n\nBoth IP limits apply across all free models. Even a full model ID can be routed to a different free model. Check the response’s `model` field before relying on the result. Paid models use a separate x402 payment flow.",
+    "new": "10 requests/minute; 100 requests/hour per IP\n\nBoth IP limits apply across all free models. HTTP 429 can mean an IP limit or exhausted capacity. Follow `Retry-After`. On a rerouted request, compare `X-Original-Model` with `X-Served-Model` or `X-Fallback-Model`. Paid models use a separate x402 payment flow."
+   }
+  ],
+  "models": [
+   {
+    "id": "opper",
+    "name": "Opper",
+    "added": [
+     "gemini/gemma-4-26b-moe",
+     "poolside/laguna-s-2.1"
+    ],
+    "removed": [],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "blockrun",
+    "name": "BlockRun (free models)",
+    "added": [
+     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+    ],
+    "removed": [
+     "poolside/laguna-xs-2.1"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "crowllm",
+    "name": "CrowLLM (free models)",
+    "added": [],
+    "removed": [
+     "particle-1-uncensored:free",
+     "particle-1:free",
+     "solar-mini4:free"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": [
+     "particle-1",
+     "particle-1-uncensored",
+     "solar-mini-4"
+    ]
+   }
+  ],
+  "staleFixes": [
+   {
+    "id": "alibaba-model-studio",
+    "field": "offering"
+   },
+   {
+    "id": "alibaba-model-studio",
+    "field": "limits"
+   },
+   {
+    "id": "alibaba-model-studio",
+    "field": "note"
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "field": "limits"
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "field": "trains_quote"
+   },
+   {
+    "id": "fireworks-ai",
+    "field": "limits"
+   },
+   {
+    "id": "ollama-cloud",
+    "field": "limits"
+   }
+  ]
  }
 ]
