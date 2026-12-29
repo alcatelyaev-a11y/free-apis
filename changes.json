@@ -579,5 +579,214 @@
     "field": "limits"
    }
   ]
+ },
+ {
+  "date": "2026-12-29T06:43:57.135Z",
+  "dateKey": "2026-12-29",
+  "generated": "2026-12-29",
+  "added": [
+   {
+    "id": "codebuddy",
+    "name": "WorkBuddy (Tencent)",
+    "category": "agent-cli"
+   },
+   {
+    "id": "abliteratedai",
+    "name": "AbliteratedAI",
+    "category": "api-free-tier"
+   },
+   {
+    "id": "inferaft",
+    "name": "Inferaft",
+    "category": "api-free-tier"
+   },
+   {
+    "id": "hackrouter",
+    "name": "hackrouter",
+    "category": "trial"
+   },
+   {
+    "id": "heli",
+    "name": "Heli",
+    "category": "api-free-tier"
+   }
+  ],
+  "removed": [
+   {
+    "id": "inception-labs",
+    "name": "Inception Labs (Mercury)",
+    "category": "trial"
+   },
+   {
+    "id": "thegitai",
+    "name": "TheGitAI",
+    "category": "agent-cli"
+   },
+   {
+    "id": "oaklm",
+    "name": "OakLM",
+    "category": "trial"
+   }
+  ],
+  "limits": [
+   {
+    "id": "trae",
+    "name": "TRAE (TraeCode)",
+    "old": "Basic usage: One-time USD allowance: amount varies per account\n\nAutocompletion (where listed for Free): 5,000 completions/month per account\n\nTRAEWORK (where listed for Free): 2 tasks at once per account\n\nFree uses Auto mode, whose routed models are unpublished. The Basic dollar balance is a one-time grant; its amount differs between served versions of the pricing page. Measurements on 2026-09-16 found $1 and $3 on different networks; a runner read $1 on 2026-09-27. The payload also lists 1,000 advanced-model requests without stating their period. Published completion and concurrent-task figures apply where that Free table is served. Other versions describe limited usage and autocomplete without numbers.",
+    "new": "Basic usage: One-time USD allowance: amount varies per account\n\nAutocompletion (where listed for Free): 5,000 completions/month per account\n\nConcurrent cloud tasks (where listed for Free): 2 tasks at once per account\n\nAdvanced models (Free plan data): 1,000 requests (period not published); scope not published\n\nThe Basic grant varies across versions of the pricing page. TRAE does not say which models Auto selects or how the advanced request limit applies in Auto mode."
+   },
+   {
+    "id": "aihubmix",
+    "name": "AIHubMix (free models)",
+    "old": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`, `coding-glm-5.4-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `coding-minimax-m2.1-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `dots-3-note-preview-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across…",
+    "new": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`, `coding-glm-5.4-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `coding-minimax-m2.1-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply…"
+   },
+   {
+    "id": "impossibl",
+    "name": "Impossibl",
+    "old": "Signup credit: $0.05 (period not published) per account\n\nEmail-claim grant: $1 once per account\n\nAn account can be created by a keyless POST; email sign-in claims the additional grant once per person. Some models require a completed credit purchase and return `403 billing_required` without it; adding a card or holding promotional credit does not meet that condition. The eligible subset is unpublished. Usage bills at provider list prices without token markup; top-ups start at $5 plus a 5% fee.",
+    "new": "Signup credit: $0.05 (period not published) per account\n\nEmail-claim grant: $1 once per account\n\nCreate an account by API and claim it by email. The claim grant applies once per person and mailbox. Some models require a completed credit purchase and return `403 billing_required` without it. A card or promotional credit alone does not qualify. The eligible models are not published. Top-ups start at $5 plus a 5% fee."
+   },
+   {
+    "id": "wallaby",
+    "name": "Wallaby",
+    "old": "Signup trial credit: $0.5 once per account (No card or top-up required)\n\nTrial rate limit: Requests allowance: amount not published (period not published) per account\n\nOne trial per person or organisation, with a verified email and human check. The trial credit does not expire; requests stop when it is exhausted. For optional paid use, \"an eligible first top-up is $5, then regular top-ups start at $10\". Trial access may have lower rate limits or model restrictions; the vendor publishes no numeric trial rate. Wallaby says it does not log or train on prompts, but its privacy policy does not establish the upstream providers' retention or training rules. Users must be at least 18.",
+    "new": "Signup trial credit: $0.5 once per account (No card or top-up required)\n\nTrial rate limit: Requests allowance: amount not published (period not published) per account\n\nOne trial per person or organisation. A human check may apply. The credit does not expire. Requests stop when the balance runs out. Trial access may be limited to selected models. Wallaby says it does not log or train on prompts. Upstream retention and training policies may differ. Users must be at least 18."
+   },
+   {
+    "id": "novai",
+    "name": "NovAI",
+    "old": "Shared free-model calls: 10 requests/day per account (before the first completed top-up). 00:00 UTC+8\n\n5 requests/minute per account (before the first completed top-up)\n\nSeparate signup credit: $2 once per account (valid for 14 days)\n\nFree chat calls: Unmetered requests per account (after any completed top-up; upstream provider limits still apply)\n\nThe daily allowance is shared across free chat, image and video models; media keep separate caps after a top-up. Calls at a cap return 429 until reset. An email account and API key are required. Signup accepts selected email providers and is screened for abuse. Paid models and top-ups are optional. The gateway says it does not store or train on prompts; upstream providers apply their own policies. Users must be at least 18.",
+    "new": "Shared free-model calls: 10 requests/day per account (before the first completed top-up). 00:00 UTC+8\n\n5 requests/minute per account (before the first completed top-up)\n\nSeparate signup credit: $2 once per account (valid for 14 days)\n\nThe daily cap includes free text and image calls. Video has a separate limit and may also count toward the daily total. The first completed top-up removes the gateway request caps. Media and upstream provider limits can still apply. Calls at a cap return 429 until reset. An email account and API key are required. Signup accepts selected email providers and is screened for abuse. Paid models and top-ups are optional. The gateway says it does not store or train on prompts; upstream providers apply their own policies. Users must be at least 18."
+   },
+   {
+    "id": "zro",
+    "name": "Zro (MoonMath)",
+    "old": "Free plan: Daily usage allowance: amount not published; scope not published\n\nReset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage packs. Free allowance requests may have content and logs retained. The Terms exclude requests paid by a plan or usage pack from request-body retention, including paid requests made on a Free account. Inference passes through an EU gateway and runs in Europe or the US. Account, billing and operational metadata are retained, and inference providers follow their own operational logging terms. Optional agent tools have separate prices.",
+    "new": "Free plan: Daily usage allowance: amount not published; scope not published\n\nAn account and API key are required. Zro does not specify the reset hour or rate limits. It may retain request content and logs from the free allowance without specifying how long. Zro does not retain request bodies paid for by a plan or usage pack, apart from short-lived prompt caching. This also applies to paid requests on a Free account. Inference passes through an EU gateway and runs in Europe or the US. Zro keeps account, billing and operational metadata. Inference providers have their own logging policies. Optional agent tools cost extra."
+   },
+   {
+    "id": "orcarouter",
+    "name": "OrcaRouter (free models)",
+    "old": "10 requests/minute; 50 requests/day per workspace (before any top-up)\n\n20 requests/minute; 800 requests/day per workspace ($20 lifetime spend)\n\nDeepSeek tier: 100 requests/minute; 500 requests/day per workspace ($20 lifetime spend); for `deepseek/deepseek-v4.1-flash-1214-free`\n\nThe workspace owner must link a GitHub account registered for some time, unless lifetime spend exempts the workspace. The lowest tier also has a small unpublished per-request prompt cap. Day buckets reset at 00:00 UTC. Free models never fall back to a paid model; availability and limits can change. Requests are routed to upstream providers under their own policies. The rate-limit guide states \"OrcaRouter rate-limits at the workspace level, not per API key.\" The public package lists a separate DeepSeek tier for funded workspaces. The guide does not explain how it interacts with the general limits.",
+    "new": "10 requests/minute; 50 requests/day per workspace (before any top-up)\n\n20 requests/minute; 800 requests/day per workspace ($20 lifetime spend)\n\nDeepSeek tier: 100 requests/minute; 500 requests/day per workspace ($20 lifetime spend); for `deepseek/deepseek-v4.1-flash-1214-free`\n\nThe workspace owner must link a GitHub account registered for some time, unless lifetime spend exempts the workspace. The lowest tier also has a small unpublished per-request prompt cap. Day buckets reset at 00:00 UTC. Free models never fall back to a paid model; availability and limits can change. Requests are routed to upstream providers under their own policies. Keys share workspace limits. Individual keys can have tighter per-minute limits. The public package lists a separate DeepSeek tier for funded workspaces. The guide does not explain how it interacts with the general limits."
+   }
+  ],
+  "models": [
+   {
+    "id": "kilo-code",
+    "name": "Kilo Code",
+    "added": [],
+    "removed": [
+     "nvidia/nemotron-3-ultra-550b-a55b:free"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": [
+     "nemotron-3-ultra"
+    ]
+   },
+   {
+    "id": "aihubmix",
+    "name": "AIHubMix (free models)",
+    "added": [],
+    "removed": [
+     "dots-3-note-preview-free"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": [
+     "dots-3-note"
+    ]
+   },
+   {
+    "id": "amd-token-factory",
+    "name": "AMD Radeon Cloud Token Factory",
+    "added": [
+     "Hy4.1-flash",
+     "Muse-Glimmer-1.5-30B",
+     "ROCm-Handbook-27B"
+    ],
+    "removed": [
+     "Hy4-flash"
+    ],
+    "familiesAdded": [
+     "qwen4-35b-a3b"
+    ],
+    "familiesRemoved": [
+     "hy4-flash"
+    ]
+   },
+   {
+    "id": "blockrun",
+    "name": "BlockRun (free models)",
+    "added": [
+     "nvidia/nemotron-3-super-120b"
+    ],
+    "removed": [
+     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "crowllm",
+    "name": "CrowLLM (free models)",
+    "added": [],
+    "removed": [
+     "minimax-m2.7:free"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "nexroute",
+    "name": "NexRoute",
+    "added": [],
+    "removed": [
+     "moondream3.1-9b-a2b"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "inferall",
+    "name": "InferAll",
+    "added": [],
+    "removed": [
+     "thinkingmachines/inkling-2-small"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   }
+  ],
+  "staleFixes": [
+   {
+    "id": "alibaba-model-studio",
+    "field": "offering"
+   },
+   {
+    "id": "alibaba-model-studio",
+    "field": "limits"
+   },
+   {
+    "id": "alibaba-model-studio",
+    "field": "note"
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "field": "limits"
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "field": "trains_quote"
+   },
+   {
+    "id": "fireworks-ai",
+    "field": "limits"
+   },
+   {
+    "id": "ollama-cloud",
+    "field": "limits"
+   }
+  ]
  }
 ]
