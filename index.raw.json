@@ -203,7 +203,8 @@
       "AbliteratedAI",
       "Inferaft",
       "hackrouter",
-      "Heli"
+      "Heli",
+      "Wireseal"
     ],
     "sections": [
       {
@@ -1519,7 +1520,7 @@
         "openai_compatible": true,
         "model_ids": [],
         "no_ids": "The catalog does not identify models covered by free usage.",
-        "note": "Use your API key with `GET /api/balance` on ollama.com. Look for included credits separately from purchased credits. Confirm the model is covered before sending a request."
+        "note": "Check `GET /api/balance` on ollama.com with your key. For credit plans, `included.allowance_usd` covers the full period. `included.balance_usd` is what remains. `purchased.balance_usd` is prepaid. Confirm model coverage before sending prompts."
       },
       "data_use": {
         "trains": "no",
@@ -1593,7 +1594,7 @@
           "label": "Free model usage",
           "source": "https://opencode.ai/v2/docs/console/models/",
           "quote": "Big Pickle",
-          "reviewed_on": "2026-12-22",
+          "reviewed_on": "2026-12-29",
           "amount": null,
           "period": null
         }
@@ -1686,19 +1687,19 @@
             "name": "Jev 1.13 Free",
             "source": "https://docs.typesafe.ai/introduction/coding-agents",
             "quote": "It does not generate text, write code, or hold a conversation.",
-            "reviewed_on": "2026-12-22"
+            "reviewed_on": "2026-12-29"
           },
           {
             "name": "Iceman Free",
             "source": "https://opencode.ai/v2/docs/console/models/",
             "quote": "Iceman Free is a stealth model that's free on OpenCode for a limited time.",
-            "reviewed_on": "2026-12-22"
+            "reviewed_on": "2026-12-29"
           },
           {
             "name": "Tidepool Alpha Free",
             "source": "https://opencode.ai/v2/docs/console/models/",
             "quote": "Tidepool Alpha Free is a stealth model that's free on OpenCode for a limited time.",
-            "reviewed_on": "2026-12-22"
+            "reviewed_on": "2026-12-29"
           }
         ]
       },
@@ -6058,7 +6059,7 @@
           "label": "Tab",
           "source": "https://antigravity.google/docs/plans",
           "quote": "Unlimited Tab completions",
-          "reviewed_on": "2026-12-22",
+          "reviewed_on": "2026-12-29",
           "amount": null,
           "period": null
         }
@@ -10093,8 +10094,9 @@
         "deepseek-v4.1-flash-1214": {
           "source": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FWorkBuddy_AI%2Fstatus%2F2132550219271479469",
           "until": "2026-12-31",
+          "until_year": 2026,
           "quote": "DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy, and FREE through the end of December!",
-          "deadline_quote": "FREE through the end of December!"
+          "deadline_quote": "DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy, and FREE through the end of December!"
         }
       },
       "border": {
@@ -12815,12 +12817,11 @@
         "https://opper.ai/sign-up/free.md",
         "https://opper.ai/models",
         "https://opper.ai/google/gemma-4-31b-it.md",
-        "https://opper.ai/google/gemma-4-26b-a4b-it.md",
-        "https://opper.ai/poolside/laguna-s-2-1.md"
+        "https://opper.ai/google/gemma-4-26b-a4b-it.md"
       ],
       "card_required": false,
       "offering": "Model gateway with free API access before adding a card",
-      "limits": "Free API access: Usage allowance: amount not published (period not published); scope not published\n\nGoogle Cloud hosts the Gemma routes in the US. Both Google Cloud and Poolside retain content for abuse monitoring. Check the provider's data policy before sending code.",
+      "limits": "Free API access: Usage allowance: amount not published (period not published); scope not published\n\nGoogle Cloud hosts both Gemma routes in the US and retains content for abuse monitoring. Check the route’s data policy before sending code.",
       "quotas": [
         {
           "unit": "usage",
@@ -12847,8 +12848,7 @@
         "openai_compatible": true,
         "model_ids": [
           "gemini/gemma-4-31b",
-          "gemini/gemma-4-26b-moe",
-          "poolside/laguna-s-2.1"
+          "gemini/gemma-4-26b-moe"
         ],
         "model_bindings": {
           "gemini/gemma-4-31b": {
@@ -12860,13 +12860,12 @@
             "family": "gemma-4-26b-a4b",
             "source": "https://opper.ai/google/gemma-4-26b-a4b-it.md",
             "quote": "Gemma 4 26B A4B IT is a free model on Opper."
-          },
-          "poolside/laguna-s-2.1": {
-            "family": "laguna-s-2.1",
-            "source": "https://opper.ai/poolside/laguna-s-2-1.md",
-            "quote": "Laguna S 2.1 is a free model on Opper."
           }
         },
+        "ignored_ids": [
+          "ovhcloud/Qwen3Guard-Gen-0.6B",
+          "ovhcloud/Qwen3Guard-Gen-8B"
+        ],
         "anthropic_base_url": "https://api.opper.ai/v3/compat",
         "codex": {
           "base_url": "https://api.opper.ai/v3/compat",
@@ -12898,6 +12897,7 @@
         "free_marker": "",
         "require_zero_price": false,
         "catalog": "https://api.opper.ai/v3/models?limit=0",
+        "discover_catalog_matches": true,
         "catalog_requirements": {
           "type": "llm",
           "cost": 0
@@ -12918,11 +12918,10 @@
         ],
         "ids": [
           "gemini/gemma-4-31b",
-          "gemini/gemma-4-26b-moe",
-          "poolside/laguna-s-2.1"
+          "gemini/gemma-4-26b-moe"
         ],
         "what": "Model gateway with free API access before adding a card",
-        "limits": "Free API access: Usage allowance: amount not published (period not published); scope not published\n\nGoogle Cloud hosts the Gemma routes in the US. Both Google Cloud and Poolside retain content for abuse monitoring. Check the provider's data policy before sending code.",
+        "limits": "Free API access: Usage allowance: amount not published (period not published); scope not published\n\nGoogle Cloud hosts both Gemma routes in the US and retains content for abuse monitoring. Check the route’s data policy before sending code.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -15294,7 +15293,7 @@
             "gemini-3.1-pro-preview",
             "gemini-3-flash-preview"
           ],
-          "reviewed_on": "2026-12-22",
+          "reviewed_on": "2026-12-29",
           "amount": null
         }
       ],
@@ -16062,11 +16061,13 @@
         "https://github.com/MiniMax-AI/minimax-code/issues/690",
         "https://agent.minimax.io/doc/en/terms-of-service.html",
         "https://agent.minimax.cn/docs/code/account/usage",
-        "https://agent.minimaxi.com/docs/cli/quick-start"
+        "https://agent.minimaxi.com/docs/cli/quick-start",
+        "https://raw.githubusercontent.com/MiniMax-AI/minimax-code/main/packages/tui/src/checkin/application.ts",
+        "https://raw.githubusercontent.com/MiniMax-AI/minimax-code/main/packages/tui/src/checkin/presentation.ts"
       ],
       "card_required": false,
       "offering": "Daily coding credits via check-in. Eligibility for free accounts is disputed.",
-      "limits": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Before starting a task, confirm the credit balance in desktop Settings or check the reward and expiry with /checkin in the terminal. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
+      "limits": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Check your credit balance in desktop Settings before starting a task. In the terminal, /checkin can claim an available reward and show the credits earned. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
       "quotas": [
         {
           "unit": "points",
@@ -16076,7 +16077,7 @@
           "label": "Check-in",
           "source": "https://code.minimax.io/about",
           "quote": "Log in daily to claim free credits and try programming, office work, content creation, and other tasks.",
-          "reviewed_on": "2026-12-22",
+          "reviewed_on": "2026-12-29",
           "amount": null
         }
       ],
@@ -16112,7 +16113,7 @@
         "models": [],
         "ids": [],
         "what": "Daily coding credits via check-in. Eligibility for free accounts is disputed.",
-        "limits": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Before starting a task, confirm the credit balance in desktop Settings or check the reward and expiry with /checkin in the terminal. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
+        "limits": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Check your credit balance in desktop Settings before starting a task. In the terminal, /checkin can claim an available reward and show the credits earned. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -23770,6 +23771,7 @@
         "free_marker": "",
         "require_zero_price": false,
         "catalog": "https://yingsuan.top/v1/pricing",
+        "discover_catalog_matches": true,
         "catalog_requirements": {
           "input": 0,
           "output": 0
@@ -24438,6 +24440,132 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/heli/"
+    },
+    {
+      "id": "wireseal",
+      "name": "Wireseal",
+      "category": "aggregator",
+      "url": "https://wireseal.dev/",
+      "source_urls": [
+        "https://wireseal.dev/pricing",
+        "https://wireseal.dev/terms",
+        "https://wireseal.dev/providers/kilo-gateway",
+        "https://wireseal.dev/privacy",
+        "https://wireseal.dev/guides/free-claude-code-api",
+        "https://wireseal.dev/guides/free-codex-cli-api",
+        "https://wireseal.dev/guides/free-opencode-api",
+        "https://kilo.ai/terms",
+        "https://kilo.ai/docs/gateway/usage-and-billing",
+        "https://api.wireseal.dev/v1/models"
+      ],
+      "card_required": false,
+      "offering": "Shared Kilo Gateway chat and tools",
+      "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nAvailability changes frequently. The pool is shared, so its capacity estimates do not guarantee a personal allowance. Use only non-sensitive test code.",
+      "quotas": [
+        {
+          "unit": "requests",
+          "scope": "ip",
+          "label": "Shared Kilo Gateway pool",
+          "source": "https://kilo.ai/docs/gateway/usage-and-billing",
+          "quote": "Anonymous callers: The limit applies per IP address.",
+          "reviewed_on": "2026-12-29",
+          "amount": null,
+          "period": null
+        }
+      ],
+      "free_part": "models",
+      "models": [],
+      "api": {
+        "base_url": "https://api.wireseal.dev/v1",
+        "key_url": "https://wireseal.dev/keys",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [],
+        "no_ids": "the shared Kilo Gateway pool has no active tool-capable route",
+        "anthropic_base_url": "https://api.wireseal.dev",
+        "codex": {
+          "base_url": "https://api.wireseal.dev/v1",
+          "source": "https://wireseal.dev/guides/free-codex-cli-api",
+          "quote": "How to Run Codex CLI Free (OpenAI /v1/responses Gateway)"
+        },
+        "note": "Sign in for a Wireseal key. Allow the non-ZDR pool and check `/v1/models?provider=kilo-gateway` with your key. To restrict Chat Completions to Kilo Gateway, send `\"provider\": {\"only\": [\"kilo-gateway\"]}`.",
+        "notice": {
+          "since": "2026-12-29",
+          "text": "The shared Kilo Gateway routes are offline. A model marked live in the general catalog may require a separate provider key."
+        }
+      },
+      "data_use": {
+        "trains": "yes",
+        "quote": "Non-ZDR / Trains (may archive or train on free traffic)",
+        "url": "https://wireseal.dev/privacy"
+      },
+      "border": {
+        "left_out": [
+          "CU",
+          "IR",
+          "KP",
+          "SY"
+        ],
+        "on": "2026-12-29",
+        "source": "https://kilo.ai/terms",
+        "quote": "including Cuba, Iran, North Korea, Syria, or the Crimea, so-called Donetsk People’s Republic, or so-called Luhansk People’s Republic regions of Ukraine",
+        "read": "page",
+        "also_named": [
+          "UA",
+          "US",
+          "GE",
+          "RS",
+          "ZA"
+        ]
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://wireseal.dev/pricing",
+        "keywords": [
+          "and zero credit card required.",
+          "Inference runs on your own connected free-tier quotas or explicit zero-signup pools."
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "catalog": "https://api.wireseal.dev/v1/models",
+        "discover_catalog_matches": true,
+        "catalog_requirements": {
+          "live_available": true,
+          "capabilities.supports_tools": true,
+          "routes": {
+            "provider": "kilo-gateway",
+            "requires_user_credential": false,
+            "credential_mode": "zero-signup",
+            "live_available": true,
+            "privacy_policy": "upstream-trains"
+          }
+        },
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-29",
+      "last_verified": "2026-12-29",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 88,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "Wireseal",
+        "models": [],
+        "ids": [],
+        "what": "Shared Kilo Gateway chat and tools",
+        "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nAvailability changes frequently. The pool is shared, so its capacity estimates do not guarantee a personal allowance. Use only non-sensitive test code.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "aggregator"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/wireseal/"
     }
   ],
   "countries": [
@@ -27639,10 +27767,10 @@
         "nahcrof.com"
       ],
       "name": "CrofAI",
-      "checked_on": "2026-09-02",
-      "reason": "A free account is not a free tier. crof.ai/home sells the on-ramp — \"Get an API key — free account, no credit card required\" — and crof.ai/pricing states the offer in one line: \"Pay for what you use. Per-token pricing across every model we serve. No subscriptions, no minimums — only the tokens you actually burn.\" The catalog behind it, ai.nahcrof.com/v1/models, is public and prices all 23 models; not one is at zero (the cheapest row read on 2026-08-30 was $0.35 in / $0.80 out per 1M). Reached from OmniRoute's provider table, where it is filed under paid. Re-read 2026-09-02: still 23 rows and none at zero, the cheapest still $0.35 in / $0.80 out per 1M, and the only \"free\" on the pricing page is a JavaScript comment about the billing portal.",
-      "reopen_if": "A model priced at 0 appears in ai.nahcrof.com/v1/models, or the pricing page starts naming a recurring free allowance.",
-      "current": false
+      "checked_on": "2026-12-29",
+      "reason": "The former pricing page redirects to the shutdown notice at https://www.nahcrof.com/. The model catalog at https://ai.nahcrof.com/v1/models returns 404.",
+      "reopen_if": "The operator restores the API and documents a free allowance or a zero-priced coding model.",
+      "current": true
     },
     {
       "domains": [
@@ -27718,13 +27846,14 @@
     },
     {
       "domains": [
+        "co.new",
         "cto.new"
       ],
-      "name": "cto.new",
-      "checked_on": "2026-09-16",
-      "reason": "cto.new has a coding surface now: its changelog reads \"Launched the first version of the CTO CLI\" (June 5th 2026), and the free tier stands in the fair-use doc: \"Use cto completely free. Access to the best value models with generous usage limits that reset every day\". No page read says whether the CLI runs on that free tier, and cto.new itself answers ordinary clients with a Vercel Security Checkpoint, so docs.cto.new is the readable surface. It is Engine Labs' product (every docs asset is served from mintcdn.com/enginelabs/).",
-      "reopen_if": "A cto.new page says the CLI works on the free tier.",
-      "current": false
+      "name": "co.new (formerly cto.new)",
+      "checked_on": "2026-12-29",
+      "reason": "The old site and documentation redirect to co.new. The Free plan at https://co.new/pricing includes a business builder and integrations. The GitHub guide at https://docs.co.new/integrations/API.md explains how to share repositories. Neither page confirms free access to the former coding CLI or a model API for external coding agents.",
+      "reopen_if": "The operator documents a coding agent or a model API included in the Free plan.",
+      "current": true
     },
     {
       "domains": [
@@ -29741,6 +29870,16 @@
     },
     {
       "domains": [
+        "remyndai.com"
+      ],
+      "name": "ReMynd",
+      "checked_on": "2026-12-29",
+      "reason": "The free plan covers screen capture, search and questions about screen history (https://remyndai.com/pricing/). The CLI and local MCP server share that context with an agent you already use (https://remyndai.com/cli/). They do not supply the agent's model usage.",
+      "reopen_if": "ReMynd offers a free inference API for coding clients or bundles model usage in a coding agent that works on existing projects.",
+      "current": true
+    },
+    {
+      "domains": [
         "onemira.com"
       ],
       "name": "OneMira",
@@ -29774,9 +29913,9 @@
         "opencsg.com"
       ],
       "name": "OpenCSG",
-      "checked_on": "2026-12-26",
-      "reason": "The Yancheng hackathon ranks voucher applicants by when they complete account verification, project account binding and proposal submission. The issuer determines the amount and expiry. A valid model voucher can cover eligible API calls even at a low balance. Ordinary signup does not guarantee one. See the event rules at https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a, the benefits policy at https://opencsg.com/policy#benefits and the billing guide at https://opencsg.com/docs/en/billing/.",
-      "reopen_if": "Current terms establish who can obtain a model voucher through signup or an open event, its value, eligible API calls, expiry, and any identity checks or payment requirements.",
+      "checked_on": "2026-12-29",
+      "reason": "OpenCSG announced a ¥30 token voucher for new users after real-name verification (https://opencsg.com/blogs/80cb2ce1-7d0b-4c1b-90ce-720decadf2d4). The separate ¥20 Yancheng hackathon voucher goes to the project account after review, subject to availability. It expires three months after receipt and requires real-name verification before use (https://opencsg.com/blogs/d4e50aec-a34c-4c38-b33e-116c149fd65b). The billing guide at https://opencsg.com/docs/en/billing/ explains how vouchers cover eligible API calls. The exact models and payment requirements for a new account remain unclear.",
+      "reopen_if": "A new user can obtain either voucher with documented validity, eligible model IDs and payment requirements for the API.",
       "current": true
     },
     {

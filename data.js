@@ -1,7 +1,7 @@
 window.FREE_APIS = {
  "generated": "2026-12-29",
- "generatedAt": "2026-12-29T06:43:57.184Z",
- "builtAt": "2026-12-29",
+ "generatedAt": "2026-12-30T06:10:02.550Z",
+ "builtAt": "2026-12-30",
  "checkedRange": {
   "min": "2026-11-27",
   "max": "2026-12-29"
@@ -22,7 +22,7 @@ window.FREE_APIS = {
    "timeout": 0
   },
   "lastResult": "",
-  "lastCheck": "2026-12-29",
+  "lastCheck": "2026-12-30",
   "note": "мало данных",
   "sourceNote": "замер из одной точки"
  },
@@ -342,8 +342,8 @@ window.FREE_APIS = {
    "auth": "api-key",
    "anthro": "",
    "oai": true,
-   "note": "Use your API key with `GET /api/balance` on ollama.com. Look for included credits separately from purchased credits. Confirm the model is covered before sending a request.",
-   "note_ru": "Используйте свой API-ключ с GET /api/balance на ollama.com. Смотрите включённые кредиты отдельно от купленных. Перед запросом убедитесь, что модель покрывается тарифом.",
+   "note": "Check `GET /api/balance` on ollama.com with your key. For credit plans, `included.allowance_usd` covers the full period. `included.balance_usd` is what remains. `purchased.balance_usd` is prepaid. Confirm model coverage before sending prompts.",
+   "note_ru": "Проверьте GET /api/balance на ollama.com с помощью своего ключа. Для кредитных планов «included.allowance_usd» охватывает весь период. `included.balance_usd` — это то, что осталось. `purchased.balance_usd` имеет предоплату. Прежде чем отправлять запросы, подтвердите покрытие модели.",
    "card": false,
    "noacct": false,
    "trains": "no",
@@ -360,7 +360,8 @@ window.FREE_APIS = {
    "q_req": null,
    "q_tok": null,
    "stale_fixes": [
-    "limits"
+    "limits",
+    "note"
    ],
    "score": 8.6,
    "parts": {
@@ -3100,8 +3101,8 @@ window.FREE_APIS = {
    "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/opper/",
    "offering": "Model gateway with free API access before adding a card",
    "offering_ru": "Модель шлюза с бесплатным доступом к API перед добавлением карты",
-   "limits": "Free API access: Usage allowance: amount not published (period not published); scope not published\n\nGoogle Cloud hosts the Gemma routes in the US. Both Google Cloud and Poolside retain content for abuse monitoring. Check the provider's data policy before sending code.",
-   "limits_ru": "Бесплатный доступ к API: Лимиты: сумма не опубликована (период не опубликован); объем не опубликован. Google Cloud размещает маршруты Gemma в США. И Google Cloud, и Poolside сохраняют контент для мониторинга злоупотреблений. Перед отправкой кода проверьте политику данных провайдера.",
+   "limits": "Free API access: Usage allowance: amount not published (period not published); scope not published\n\nGoogle Cloud hosts both Gemma routes in the US and retains content for abuse monitoring. Check the route’s data policy before sending code.",
+   "limits_ru": "Бесплатный доступ к API: Лимиты: сумма не опубликована (период не опубликован); объем не опубликован. Google Cloud размещает оба маршрута Gemma в США и сохраняет контент для мониторинга злоупотреблений. Перед отправкой кода проверьте политику данных маршрута.",
    "base": "https://api.opper.ai/v3/compat",
    "key_url": "https://platform.opper.ai/settings/api-keys",
    "auth": "api-key",
@@ -3117,8 +3118,7 @@ window.FREE_APIS = {
    "trains_url": "https://opper.ai/pricing",
    "model_ids": [
     "gemini/gemma-4-31b",
-    "gemini/gemma-4-26b-moe",
-    "poolside/laguna-s-2.1"
+    "gemini/gemma-4-26b-moe"
    ],
    "model_more": 0,
    "models": [
@@ -3130,11 +3130,11 @@ window.FREE_APIS = {
    "source": "awesome-free-ai-coding",
    "q_req": null,
    "q_tok": null,
-   "score": 6.7,
+   "score": 6.5,
    "parts": {
     "brand": 0.6,
     "fresh": 1,
-    "comp": 1.4000000000000001,
+    "comp": 1.2,
     "trans": 0.15,
     "src": 0.5,
     "pen": 0
@@ -3933,8 +3933,8 @@ window.FREE_APIS = {
    "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/minimax-code/",
    "offering": "Daily coding credits via check-in. Eligibility for free accounts is disputed.",
    "offering_ru": "Ежедневные кредиты на программирование при регистрации. Право на бесплатные аккаунты оспаривается.",
-   "limits": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Before starting a task, confirm the credit balance in desktop Settings or check the reward and expiry with /checkin in the terminal. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
-   "limits_ru": "Регистрация: ежедневные баллы на аккаунт (опубликованные источники не согласны с этим). Пользователи со всего мира сообщают о неудачных регистрациях на бесплатных учетных записях. Прежде чем приступить к выполнению задания, подтвердите кредитный баланс в настройках рабочего стола или проверьте вознаграждение и срок его действия с помощью /checkin в терминале. В руководстве по использованию не указана фиксированная скорость обмена «точка-токен». CLI также поддерживает отдельный план аккаунта и BYOK. Глобальные и материковые аккаунты используют отдельные сайты. Пользователям должно быть не менее 16 лет.",
+   "limits": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Check your credit balance in desktop Settings before starting a task. In the terminal, /checkin can claim an available reward and show the credits earned. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
+   "limits_ru": "Регистрация: ежедневные баллы на аккаунт (опубликованные источники не согласны с этим). Пользователи со всего мира сообщают о неудачных проверках на бесплатных учетных записях. Прежде чем приступить к выполнению задачи, проверьте свой кредитный баланс в настройках рабочего стола. В терминале /checkin может запросить доступное вознаграждение и показать заработанные кредиты. В руководстве по использованию не указана фиксированная скорость обмена «точка-токен». CLI также поддерживает отдельный план аккаунта и BYOK. Глобальные и материковые аккаунты используют отдельные сайты. Пользователям должно быть не менее 16 лет.",
    "base": "",
    "key_url": "",
    "auth": "",
@@ -6985,6 +6985,48 @@ window.FREE_APIS = {
     "brand": 0.6,
     "fresh": 1,
     "comp": 1.4000000000000001,
+    "trans": 0.15,
+    "src": 0.5,
+    "pen": -0.4
+   }
+  },
+  {
+   "id": "wireseal",
+   "name": "Wireseal",
+   "cat": "aggregator",
+   "url": "https://wireseal.dev/",
+   "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/wireseal/",
+   "offering": "Shared Kilo Gateway chat and tools",
+   "offering_ru": "Общий чат и инструменты Kilo Gateway",
+   "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nAvailability changes frequently. The pool is shared, so its capacity estimates do not guarantee a personal allowance. Use only non-sensitive test code.",
+   "limits_ru": "Общий пул шлюзов Kilo: Допуск на запросы: сумма не публикуется (период не публикуется) на каждый IP-адрес. Доступность часто меняется. Пул является общим, поэтому оценки его емкости не гарантируют персональный лимит. Используйте только нечувствительный тестовый код.",
+   "base": "https://api.wireseal.dev/v1",
+   "key_url": "https://wireseal.dev/keys",
+   "auth": "api-key",
+   "anthro": "https://api.wireseal.dev",
+   "oai": true,
+   "note": "Sign in for a Wireseal key. Allow the non-ZDR pool and check `/v1/models?provider=kilo-gateway` with your key. To restrict Chat Completions to Kilo Gateway, send `\"provider\": {\"only\": [\"kilo-gateway\"]}`.",
+   "note_ru": "Войдите в систему, чтобы получить ключ Wireseal. Разрешите пул, отличный от ZDR, и проверьте `/v1/models?provider=kilo-gateway` своим ключом. Чтобы ограничить завершение чата Kilo Gateway, отправьте `\"provider\": {\"only\": [\"kilo-gateway\"]}`.",
+   "card": false,
+   "noacct": false,
+   "trains": "yes",
+   "trains_quote": "Non-ZDR / Trains (may archive or train on free traffic)",
+   "trains_quote_ru": "Non-ZDR/Поезда (можно архивировать или тренироваться на бесплатном трафике)",
+   "trains_url": "https://wireseal.dev/privacy",
+   "model_ids": [],
+   "model_more": 0,
+   "models": [],
+   "check": "2026-12-29",
+   "prov": true,
+   "rank": 88,
+   "source": "awesome-free-ai-coding",
+   "q_req": null,
+   "q_tok": null,
+   "score": 5.9,
+   "parts": {
+    "brand": 0.6,
+    "fresh": 1,
+    "comp": 1,
     "trans": 0.15,
     "src": 0.5,
     "pen": -0.4

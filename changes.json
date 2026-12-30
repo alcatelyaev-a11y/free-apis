@@ -788,5 +788,78 @@
     "field": "limits"
    }
   ]
+ },
+ {
+  "date": "2026-12-30T06:10:02.502Z",
+  "dateKey": "2026-12-30",
+  "generated": "2026-12-29",
+  "added": [
+   {
+    "id": "wireseal",
+    "name": "Wireseal",
+    "category": "aggregator"
+   }
+  ],
+  "removed": [],
+  "limits": [
+   {
+    "id": "opper",
+    "name": "Opper",
+    "old": "Free API access: Usage allowance: amount not published (period not published); scope not published\n\nGoogle Cloud hosts the Gemma routes in the US. Both Google Cloud and Poolside retain content for abuse monitoring. Check the provider's data policy before sending code.",
+    "new": "Free API access: Usage allowance: amount not published (period not published); scope not published\n\nGoogle Cloud hosts both Gemma routes in the US and retains content for abuse monitoring. Check the route’s data policy before sending code."
+   },
+   {
+    "id": "minimax-code",
+    "name": "MiniMax Code",
+    "old": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Before starting a task, confirm the credit balance in desktop Settings or check the reward and expiry with /checkin in the terminal. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
+    "new": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Check your credit balance in desktop Settings before starting a task. In the terminal, /checkin can claim an available reward and show the credits earned. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16."
+   }
+  ],
+  "models": [
+   {
+    "id": "opper",
+    "name": "Opper",
+    "added": [],
+    "removed": [
+     "poolside/laguna-s-2.1"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   }
+  ],
+  "staleFixes": [
+   {
+    "id": "alibaba-model-studio",
+    "field": "offering"
+   },
+   {
+    "id": "alibaba-model-studio",
+    "field": "limits"
+   },
+   {
+    "id": "alibaba-model-studio",
+    "field": "note"
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "field": "limits"
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "field": "trains_quote"
+   },
+   {
+    "id": "fireworks-ai",
+    "field": "limits"
+   },
+   {
+    "id": "ollama-cloud",
+    "field": "limits"
+   },
+   {
+    "id": "ollama-cloud",
+    "field": "note"
+   }
+  ]
  }
 ]
