@@ -861,5 +861,251 @@
     "field": "note"
    }
   ]
+ },
+ {
+  "date": "2026-12-31T06:11:48.593Z",
+  "dateKey": "2026-12-31",
+  "generated": "2026-12-31",
+  "added": [
+   {
+    "id": "modelis",
+    "name": "Modelis",
+    "category": "trial"
+   },
+   {
+    "id": "ai-horde",
+    "name": "AI Horde",
+    "category": "api-free-tier"
+   }
+  ],
+  "removed": [],
+  "limits": [
+   {
+    "id": "tokenrouter",
+    "name": "TokenRouter",
+    "old": "Free routes: Usage allowance: amount not published (period not published) per account\n\nUse the exact free IDs. Concurrency depends on account balance. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”",
+    "new": "Free routes: Usage allowance: amount not published (period not published) per account\n\nUse the exact free IDs. Concurrency depends on account balance. The published limits start above zero. Check access before relying on a key with a zero balance. Upstream providers may apply their own data policies. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”"
+   },
+   {
+    "id": "aihubmix",
+    "name": "AIHubMix (free models)",
+    "old": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`, `coding-glm-5.4-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `coding-minimax-m2.1-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply…",
+    "new": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `coding-minimax-m2.1-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free. Paid variants are metered at list prices. Each account has separate request and token limits per model. Check the limits for the exact ID, including the Coding prefix. Some routes have no published…"
+   },
+   {
+    "id": "sensenova",
+    "name": "SenseNova (SenseTime 商汤)",
+    "old": "Public beta: Usage allowance: amount not published (period not published) per account\n\nThe public beta plan names SenseNova 6.8 Flash and SenseNova U1.6 Lite. The separate API guide documents the Flash Lite preview with a free token plan. Registration and identity verification are required. The plan does not publish a numerical allowance or reset time.",
+    "new": "Free plan FAQ: 60,000 credits/5 hours per account (published sources disagree)\n\nThe Free plan card lists SenseNova 6.9 Flash. Its FAQ still names Flash Lite. The API guide lists two rolling allowances during the public beta. General points cover unlocked models, up to 120,000 in five hours and 1,200,000 a week. Flash Lite draws first from its own pool, with the five-hour limit above and a weekly limit of 600,000 points. It then uses general points. Check both balances and model access in the console."
+   },
+   {
+    "id": "llmtr",
+    "name": "LLMTR",
+    "old": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nHeabsy Qwen3.8 27B: Daily usage allowance: amount not published per account (Text only. Allow data transfer to Heabsy in Settings. Omit reasoning_effort.); for `heabsy/qwen3.8-27b-heabsy-free`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
+    "new": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database."
+   },
+   {
+    "id": "impossibl",
+    "name": "Impossibl",
+    "old": "Signup credit: $0.05 (period not published) per account\n\nEmail-claim grant: $1 once per account\n\nCreate an account by API and claim it by email. The claim grant applies once per person and mailbox. Some models require a completed credit purchase and return `403 billing_required` without it. A card or promotional credit alone does not qualify. The eligible models are not published. Top-ups start at $5 plus a 5% fee.",
+    "new": "Starting credit: Up to $0.05 once per account\n\nCheck the returned balance before making a request. Daily and per-address limits can leave a new account with no credit. Until someone claims the account or buys credits, only GPT-4o mini is available. Some models still require a purchase after a claim. The email verification bonus depends on an eligible first card top-up. Optional top-ups start “from $5, plus a fixed 5% platform fee” before tax. The gateway may log prompts and responses for debugging."
+   },
+   {
+    "id": "minimax-code",
+    "name": "MiniMax Code",
+    "old": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Check your credit balance in desktop Settings before starting a task. In the terminal, /checkin can claim an available reward and show the credits earned. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
+    "new": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Check your credit balance in desktop Settings before starting a task. In CLI 0.9.4, /checkin directs you to Desktop or the web portal to claim credits. Older versions may claim the reward directly. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16."
+   },
+   {
+    "id": "jzstoken",
+    "name": "JZS Token",
+    "old": "$5/day per account per model; for `jzs-max-3.0`\n\nCredits do not expire and there is no monthly subscription. Any top-up fee is unpublished. The gateway forwards API content to upstream providers under their own policies; its no-content-storage statement covers the gateway. The daily allowance covers usage at list rates. Output and request limits are unpublished.",
+    "new": "$5/day per account per model; for `jzs-max-3.0`\n\nCredits do not expire and there is no monthly subscription. JZS lists no platform fee for buying credits. Check for a card conversion fee at checkout. The gateway forwards API content to upstream providers under their own policies; its no-content-storage statement covers the gateway. The daily allowance covers usage at list rates. Output and request limits are unpublished."
+   },
+   {
+    "id": "volcengine-ark",
+    "name": "Volcengine Ark (new-user inference trial)",
+    "old": "One-time tokens allowance: see your account for values per account per model\n\nRegistration requires a phone number that receives SMS at +86. Enable the safe trial mode before opening paid model service and check each model's remaining allowance in the console. Each model's quota is shared by subaccounts and by its base and fine-tuned models. Trial mode stops inference near exhaustion. Batch inference, plug-ins and cache storage are billed separately.",
+    "new": "Safe Experience Mode: 500,000 tokens once per account per model\n\nRegistration requires SMS at +86. Safe Experience Mode is off by default. Enable it before activating any model. Once you turn it off, you cannot re-enable it and overages are billed. The allowance is shared across subaccounts and the base and fine-tuned versions of each eligible model. At exhaustion the API returns `429 SetLimitExceeded`. Check model status because the displayed balance can lag. Batch jobs, plug-ins, knowledge bases and cache storage cost extra."
+   },
+   {
+    "id": "vectoree",
+    "name": "Vectoree",
+    "old": "Maximum welcome credit: $3 once per account (Across three onboarding steps.)\n\nSign up and create a project to start onboarding. The gateway bills later model calls from the organization's wallet at the applicable model prices.",
+    "new": "Welcome credit: Up to $3 once per account (Across three onboarding steps.)\n\nSign up and create a project to start onboarding. The gateway bills later model calls from the organization's wallet at the applicable model prices."
+   },
+   {
+    "id": "freepi",
+    "name": "Freepi",
+    "old": "CLI: Daily credits allowance: amount varies per account (Refill time shown in Eastern Time)\n\nCLI and Handoff: 4 sessions at once per account\n\nSign in with GitHub, Google or email. Use `/usage` for credits and refill time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek V4.1 Flash without spending their daily allowance. “Particle-1 and GLM 5.3 Flash are on the same uncounted lane while the server labels them Free Unlimited.” Check the picker before use. Separate stream limits apply. Guests, Web, Bots and the inference API are excluded from the promotion. Free prompts and source code can be retained, licensed or sold. Purchased credits have a separate data-use policy.",
+    "new": "CLI: Daily credits allowance: amount varies per account (Refill time shown in Eastern Time)\n\nCLI and Handoff on daily credits: 4 sessions at once per account\n\nSign in with GitHub, Google or email. Account age can affect the allowance. Check `/usage` for the balance and refill time. “Unlimited free Particle-1 (limited time)” applies only to signed-in CLI and Desktop users without account restrictions. Separate stream limits apply. Guests, Web, Handoff, Bots and the API are excluded. DeepSeek V4.1 Flash and GLM 5.3 Flash use daily credits. Free prompts and code may be retained, licensed or sold. Purchased credits have a separate data policy."
+   },
+   {
+    "id": "nexroute",
+    "name": "NexRoute",
+    "old": "Telegram bonus: $0.3 once per account (Once per Telegram account)\n\nTrial: 3 requests/second per key\n\nRegistration alone adds no credit. Check your dashboard balance before sending a request. The service limits signups from the same IP address. Calls spend the balance at each model’s listed rate. The gateway records usage metadata and sends prompts to the selected provider, whose retention policy may differ.",
+    "new": "Free tier by email: 10,000 tokens/day per account\n\nFree tier by email: 20 requests/day per account. The quota resets daily at 00:00 UTC\n\nFree models: 1 request/second per key\n\nTelegram bonus: $0.3 once per account (Once per Telegram account)\n\nPaid models before the first top-up: 3 requests/second per key\n\nAll keys share the daily allowance for chat and embeddings. Send one request at a time. Once either limit is reached, further calls automatically spend any available balance at the listed rates. With no balance, the API returns `429 free_quota_exceeded`. Check `Retry-After` before trying again. The gateway records usage metadata and forwards prompts to the selected provider, whose retention policy may differ."
+   },
+   {
+    "id": "wireseal",
+    "name": "Wireseal",
+    "old": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nAvailability changes frequently. The pool is shared, so its capacity estimates do not guarantee a personal allowance. Use only non-sensitive test code.",
+    "new": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nCapacity estimates do not guarantee a personal allowance. Use only public examples."
+   }
+  ],
+  "models": [
+   {
+    "id": "openrouter-free",
+    "name": "OpenRouter (free models)",
+    "added": [],
+    "removed": [],
+    "familiesAdded": [
+     "glm-5.3"
+    ],
+    "familiesRemoved": []
+   },
+   {
+    "id": "kilo-code",
+    "name": "Kilo Code",
+    "added": [],
+    "removed": [],
+    "familiesAdded": [
+     "solar-mini-4.5"
+    ],
+    "familiesRemoved": []
+   },
+   {
+    "id": "tokenrouter",
+    "name": "TokenRouter",
+    "added": [],
+    "removed": [],
+    "familiesAdded": [
+     "deepseek-v4.1-flash-1214"
+    ],
+    "familiesRemoved": []
+   },
+   {
+    "id": "aihubmix",
+    "name": "AIHubMix (free models)",
+    "added": [],
+    "removed": [
+     "coding-glm-5.4-free"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": [
+     "glm-5.4"
+    ]
+   },
+   {
+    "id": "sensenova",
+    "name": "SenseNova (SenseTime 商汤)",
+    "added": [
+     "sensenova-6.9-flash"
+    ],
+    "removed": [],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "llmtr",
+    "name": "LLMTR",
+    "added": [],
+    "removed": [
+     "liquid/lfm3-1.7b-free",
+     "heabsy/qwen3.8-27b-heabsy-free"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": [
+     "qwen3.8-27b"
+    ]
+   },
+   {
+    "id": "impossibl",
+    "name": "Impossibl",
+    "added": [
+     "openai/gpt-4o-mini"
+    ],
+    "removed": [
+     "zai/glm-5.3-flash",
+     "deepseek/deepseek-v4.1-flash",
+     "qwen/qwen3.8-27b"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "infron",
+    "name": "Infron",
+    "added": [
+     "qwen/qwen4-35b-a3b-cyber:free"
+    ],
+    "removed": [],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "orcarouter",
+    "name": "OrcaRouter (free models)",
+    "added": [],
+    "removed": [],
+    "familiesAdded": [
+     "deepseek-v4.1-flash-1214"
+    ],
+    "familiesRemoved": []
+   },
+   {
+    "id": "nexroute",
+    "name": "NexRoute",
+    "added": [],
+    "removed": [
+     "glm-4.7-flash",
+     "gemma-sea-lion-v4-27b-it",
+     "llama-3.3-70b-instruct-fp8-fast",
+     "phonellm-mini-alpha-2",
+     "gemma-4-26b-a4b-it",
+     "gpt-oss-120b",
+     "gpt-oss-20b",
+     "qwen2.5-coder-32b-instruct",
+     "qwen3.8-27b",
+     "llama-4-scout-17b-16e-instruct"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   }
+  ],
+  "staleFixes": [
+   {
+    "id": "alibaba-model-studio",
+    "field": "offering"
+   },
+   {
+    "id": "alibaba-model-studio",
+    "field": "limits"
+   },
+   {
+    "id": "alibaba-model-studio",
+    "field": "note"
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "field": "limits"
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "field": "trains_quote"
+   },
+   {
+    "id": "fireworks-ai",
+    "field": "limits"
+   },
+   {
+    "id": "ollama-cloud",
+    "field": "limits"
+   },
+   {
+    "id": "ollama-cloud",
+    "field": "note"
+   }
+  ]
  }
 ]
