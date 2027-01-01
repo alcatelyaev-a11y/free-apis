@@ -34,7 +34,7 @@
         <div class="pg-avatar">A</div>
         <div>
           <h1>Arka API</h1>
-          <div class="pg-sub">🎁 Триал / бонус · проверено 2026-12-28 · новый</div>
+          <div class="pg-sub">🎁 Триал / бонус · проверено 2026-12-31 · новый</div>
         </div>
       </div>
       <div class="pg-badges"><span class="pg-badge good">не обучается на данных</span><span class="pg-badge">без карты</span></div>
@@ -50,7 +50,7 @@
       <div class="pg-ring" style="background:conic-gradient(#fbbf24 64%, rgba(255,255,255,.1) 0)"><b>6.4</b></div>
       <div>
         <div class="pg-score-title">Средняя репутация и полнота</div>
-        <div class="pg-score-sub">проверен живым запросом в реестре · проверка 3 дн. назад · указан base URL · прямая ссылка на ключ · не обучается на данных · новый, ещё не подтверждён</div>
+        <div class="pg-score-sub">проверен живым запросом в реестре · проверка 1 дн. назад · указан base URL · прямая ссылка на ключ · не обучается на данных · новый, ещё не подтверждён</div>
         <a class="pg-link" href="../rating.html">Как считается рейтинг →</a>
       </div>
     </div>
@@ -62,8 +62,8 @@
         <p>Одноразовый токен для API BuildItOmi и игровой площадки. Никакого пополнения не требуется.</p>
         <p class="pg-muted">💡 Зарегистрируйтесь с помощью Google или по электронной почте. Скопируйте ключ, когда он появится, и отправьте его как токен на предъявителя. Используйте завершение чата для потоковой передачи и вызовов инструментов. Установите `max_tokens`, чтобы ограничить сумму, зарезервированную для вывода.</p>
       </section>
-      <section class="pg-card"><h2>Бесплатные модели (ID для запроса)</h2><div class="pg-models"><code class="pg-mchip">arka-1.2-max</code></div></section>
-      <section class="pg-card"><h2>Лимиты и условия</h2><p class="pg-pre">1 000 000 токенов один раз на аккаунт. Ввод и вывод делят грант. «Срок действия баланса и бесплатных токенов не истекает, пока ваша аккаунт открыта». Запрос, превышающий остаток гранта, может привести к расходованию вашего предоплаченного баланса. Если средств недостаточно, API возвращает `429 недостаточный_quota`. BuildItOmi сохраняет количество токенов, временные метки, названия моделей и данные аккаунта для выставления счетов.</p></section>
+      <section class="pg-card"><h2>Бесплатные модели (ID для запроса)</h2><div class="pg-models"><code class="pg-mchip">arka-1.3-max</code><code class="pg-mchip">arka-1.2-max</code></div></section>
+      <section class="pg-card"><h2>Лимиты и условия</h2><p class="pg-pre">10 000 000 токенов один раз на аккаунт. Ввод и вывод разделяют грант. «Срок действия вашего баланса и бесплатных токенов не истекает». Запрос, превышающий остаток гранта, может привести к расходованию вашего предоплаченного баланса. Если средств недостаточно, API возвращает `429 недостаточный_quota`. BuildItOmi сохраняет количество токенов, временные метки, названия моделей и данные аккаунта для выставления счетов.</p></section>
       <section class="pg-card"><h2>Что происходит с вашими данными</h2><p>✅ Провайдер заявляет, что не обучает модели на ваших данных.</p><blockquote class="pg-quote">«Мы не обучаем какую-либо модель ИИ на ваших запросах, ответах или на том, что вы экономите, и ни одна сторонняя компания, занимающаяся искусственным интеллектом, не получает их.» — <a href="https://help.builditomi.com/articles/what-we-keep-and-never-keep" target="_blank" rel="noopener">источник</a></blockquote></section>
       <section class="pg-card">
         <h2>Пошаговая инструкция: как получить ключ и подключить</h2>
@@ -72,7 +72,7 @@
 # export FREEAPI_ARKA="твой_ключ"</span></li><li>Добавь провайдера в <code>opencode.json</code> (блок справа, кнопка «Скопировать конфиг»), перезапусти OpenCode и выбери модель в <code>/models</code>.</li><li>Проверь работу (вместо <code>$KEY</code> подставь ключ):<pre class="pg-kv">curl https://api.builditomi.com/v1/chat/completions \
   -H &quot;Authorization: Bearer $KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#39;{&quot;model&quot;:&quot;arka-1.2-max&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Привет&quot;}]}&#39;</pre></li><li>Готово. Следи за остатком лимита в кабинете провайдера — у бесплатных тарифов квоты небольшие.</li></ol>
+  -d &#39;{&quot;model&quot;:&quot;arka-1.3-max&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Привет&quot;}]}&#39;</pre></li><li>Готово. Следи за остатком лимита в кабинете провайдера — у бесплатных тарифов квоты небольшие.</li></ol>
       </section>
       <section class="pg-card"><h2>Похожие бесплатные сервисы</h2><div class="pg-related"><a class="pg-rel" href="fireworks-ai.html"><span class="pg-rel-head"><span class="pg-score" style="color:#34d399">8.8</span> Fireworks AI</span><span class="pg-rel-cat">Триал / бонус</span></a><a class="pg-rel" href="upstage.html"><span class="pg-rel-head"><span class="pg-score" style="color:#6ea8fe">8.2</span> Upstage (Solar API)</span><span class="pg-rel-cat">Триал / бонус</span></a><a class="pg-rel" href="novita.html"><span class="pg-rel-head"><span class="pg-score" style="color:#6ea8fe">7.9</span> Novita AI</span><span class="pg-rel-cat">Триал / бонус</span></a><a class="pg-rel" href="regolo.html"><span class="pg-rel-head"><span class="pg-score" style="color:#fbbf24">7.0</span> Regolo AI</span><span class="pg-rel-cat">Триал / бонус</span></a></div></section>
       
@@ -99,6 +99,9 @@
         &quot;apiKey&quot;: &quot;{env:FREEAPI_ARKA}&quot;
       },
       &quot;models&quot;: {
+        &quot;arka-1.3-max&quot;: {
+          &quot;name&quot;: &quot;arka-1.3-max&quot;
+        },
         &quot;arka-1.2-max&quot;: {
           &quot;name&quot;: &quot;arka-1.2-max&quot;
         }
@@ -117,6 +120,9 @@
         &quot;apiKey&quot;: &quot;{env:FREEAPI_ARKA}&quot;
       },
       &quot;models&quot;: {
+        &quot;arka-1.3-max&quot;: {
+          &quot;name&quot;: &quot;arka-1.3-max&quot;
+        },
         &quot;arka-1.2-max&quot;: {
           &quot;name&quot;: &quot;arka-1.2-max&quot;
         }
@@ -134,7 +140,7 @@
   </div>
 </main>
 <footer class="pg-foot">
-  <div>Источники: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/" target="_blank" rel="noopener">awesome-free-ai-coding</a>. Данные проверены 2026-12-28; лимиты и бесплатные модели меняются — сверяйся с сайтом провайдера.</div>
+  <div>Источники: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/" target="_blank" rel="noopener">awesome-free-ai-coding</a>. Данные проверены 2026-12-31; лимиты и бесплатные модели меняются — сверяйся с сайтом провайдера.</div>
   <div>Оценка репутации и полноты данных — эвристика FreeAPIs (3–10), не гарантия бесперебойности. Бесплатные тарифы часто означают, что запросы могут использовать для обучения: не отправляй пароли, ключи и конфиденциальный код.</div>
   <div><a href="../index.html">← Все бесплатные API</a> · <a href="../recipes.html">Рецепты</a> · <a href="../rating.html">Методика рейтинга</a> · <a href="../legal.html">Правовая информация</a></div>
 </footer>

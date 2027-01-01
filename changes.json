@@ -1107,5 +1107,205 @@
     "field": "note"
    }
   ]
+ },
+ {
+  "date": "2027-01-01T06:14:54.857Z",
+  "dateKey": "2027-01-01",
+  "generated": "2027-01-01",
+  "added": [],
+  "removed": [
+   {
+    "id": "tencent-tokenhub",
+    "name": "Tencent Cloud TokenHub",
+    "category": "api-free-tier"
+   },
+   {
+    "id": "inferaft",
+    "name": "Inferaft",
+    "category": "api-free-tier"
+   }
+  ],
+  "limits": [
+   {
+    "id": "antigravity",
+    "name": "Google Antigravity",
+    "old": "Agent allowance: Weekly usage allowance: amount not published per account\n\nTab: Unmetered completions per account\n\nFollow the Free & Google AI Plus column of the model table. Third-party agent models require an eligible paid plan. Baseline usage depends on capacity and task complexity.",
+    "new": "Weekly usage allowance: amount not published per account\n\nTab: Unmetered completions per account\n\nChoose Gemini Helium with High thinking to match the measured variant. Check the Free & Google AI Plus column before switching models. Third-party agent models require an eligible paid plan. Baseline usage depends on capacity and task complexity."
+   },
+   {
+    "id": "sensenova",
+    "name": "SenseNova (SenseTime 商汤)",
+    "old": "Free plan FAQ: 60,000 credits/5 hours per account (published sources disagree)\n\nThe Free plan card lists SenseNova 6.9 Flash. Its FAQ still names Flash Lite. The API guide lists two rolling allowances during the public beta. General points cover unlocked models, up to 120,000 in five hours and 1,200,000 a week. Flash Lite draws first from its own pool, with the five-hour limit above and a weekly limit of 600,000 points. It then uses general points. Check both balances and model access in the console.",
+    "new": "The Free plan lists SenseNova 6.9 Flash. The API guide describes two rolling budgets during the public beta. Unlocked models share 120,000 general points per five hours and 1,200,000 per week. Flash Lite uses its own 60,000 points per five hours and 600,000 per week first, then draws on general points. Check which models your account has unlocked and both balances in the console."
+   },
+   {
+    "id": "codebuddy",
+    "name": "WorkBuddy (Tencent)",
+    "old": "Base Free plan: 100 credits/month per account. Plan Credits (Base and Bonus) reset at the start of each plan cycle and do not roll over.\n\nDesktop check-in: 25 credits/day per account\n\nSignup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.\n\nSelect DeepSeek Flash in the international WorkBuddy desktop app and check its free label before sending. WorkBuddy Code Free includes a subset of models and automatic model selection. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn additional rewards on monthly milestones. Rewards are tied to the calendar month. Users must be at least 18.",
+    "new": "Base Free plan: 100 credits/month per account. Plan Credits (Base and Bonus) reset at the start of each plan cycle and do not roll over.\n\nDesktop check-in: 25 credits/day per account\n\nSignup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.\n\nThe Free plan supports automatic model selection and a subset of models. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn extra credits at monthly milestones. Check the model and credit cost before sending a request. The terms require that “you are at least 18 years old or the legal minimum age in your jurisdiction”."
+   },
+   {
+    "id": "freepi",
+    "name": "Freepi",
+    "old": "CLI: Daily credits allowance: amount varies per account (Refill time shown in Eastern Time)\n\nCLI and Handoff on daily credits: 4 sessions at once per account\n\nSign in with GitHub, Google or email. Account age can affect the allowance. Check `/usage` for the balance and refill time. “Unlimited free Particle-1 (limited time)” applies only to signed-in CLI and Desktop users without account restrictions. Separate stream limits apply. Guests, Web, Handoff, Bots and the API are excluded. DeepSeek V4.1 Flash and GLM 5.3 Flash use daily credits. Free prompts and code may be retained, licensed or sold. Purchased credits have a separate data policy.",
+    "new": "CLI: Daily credits allowance: amount varies per account (Refill time shown in Eastern Time)\n\nCLI and Handoff on daily credits: 4 sessions at once per account\n\nSign in with GitHub, Google or email. Account age can affect the allowance. Check `/usage` for the balance and refill time. “Unlimited free Particle-1 (limited time)” applies only to signed-in CLI and Desktop users without account restrictions. Separate stream limits apply. Guests, Web, Handoff, Bots and the API are excluded. DeepSeek V4.1 Flash and GLM 5.3 Flash use daily credits. Freepi may rebuild your project in a cloud sandbox and save a snapshot for training. There is “no self-service opt-out” and you cannot withdraw consent for data already submitted. Use only code you can share and license. Requests using purchased credits are “excluded from model training and from licensing or sale to third parties for training”. This exception does not cover bonus credits."
+   },
+   {
+    "id": "scoutcode",
+    "name": "ScoutCode",
+    "old": "Guest: 10 requests/minute per person\n\nGuest: 200 requests/day per person. The limits reset at midnight UTC.\n\nVerified: 15 requests/minute per account\n\nVerified: 400 requests/day per account. The limits reset at midnight UTC.\n\nEach agent step, including a tool call, counts as a request. Scout can silently switch models or providers and send the same files and conversation to the fallback. The selected model and the name in the response do not guarantee which model ran. Verify a free account for the higher limits. Paid models use separate credit.",
+    "new": "Guest: 10 requests/minute per person\n\nGuest: 50 requests/day per person. The limits reset at midnight UTC.\n\nVerified: 15 requests/minute per account\n\nVerified: 400 requests/day per account. The limits reset at midnight UTC.\n\nEach agent step, including a tool call, counts as a request. Scout can silently switch models or providers and send the same files and conversation to the fallback. The selected model and the name in the response do not guarantee which model ran. Verify a free account for the higher limits. Paid models use separate credit."
+   },
+   {
+    "id": "nexroute",
+    "name": "NexRoute",
+    "old": "Free tier by email: 10,000 tokens/day per account\n\nFree tier by email: 20 requests/day per account. The quota resets daily at 00:00 UTC\n\nFree models: 1 request/second per key\n\nTelegram bonus: $0.3 once per account (Once per Telegram account)\n\nPaid models before the first top-up: 3 requests/second per key\n\nAll keys share the daily allowance for chat and embeddings. Send one request at a time. Once either limit is reached, further calls automatically spend any available balance at the listed rates. With no balance, the API returns `429 free_quota_exceeded`. Check `Retry-After` before trying again. The gateway records usage metadata and forwards prompts to the selected provider, whose retention policy may differ.",
+    "new": "Free tier by email: 100,000 tokens/day per account\n\nFree tier by email: 200 requests/day per account. The quota resets daily at 00:00 UTC\n\nFree models: 1 request/second per key\n\nTelegram bonus: $0.3 once per account (Once per Telegram account)\n\nPaid models before the first top-up: 3 requests/second per key\n\nAll keys share the daily allowance for chat and embeddings. Send one request at a time. Once either limit is reached, further calls automatically spend any available balance at the listed rates. With no balance, the API returns `429 free_quota_exceeded`. Check `Retry-After` before trying again. The gateway records usage metadata and forwards prompts to the selected provider, whose retention policy may differ."
+   },
+   {
+    "id": "supertoken",
+    "name": "SuperToken",
+    "old": "Sign in with Google or Telegram. The public demo shares a daily quota across users. SuperToken does not specify a quota for personal keys. It records usage counts and says “Request contents are forwarded to the upstream model provider and not kept.” Check upstream policies before sending private code.",
+    "new": "Sign in with Google or Telegram. Free Models use a daily allowance per account. The separate Free Tier pool is shared across users. Use the access label and quota multiplier in the live list. The ID prefix alone can be misleading. SuperToken records usage counts and says “Request contents are forwarded to the upstream model provider and not kept.” Check upstream policies before sending private code."
+   },
+   {
+    "id": "arka",
+    "name": "Arka API",
+    "old": "1,000,000 tokens once per account\n\nInput and output share the grant. “The balance and the free tokens do not expire while your account is open.” A request that exceeds the remaining grant can spend your prepaid balance. If funds are insufficient, the API returns `429 insufficient_quota`. BuildItOmi keeps token counts, timestamps, model names and account details for billing.",
+    "new": "10,000,000 tokens once per account\n\nInput and output share the grant. “Your balance and your free tokens do not expire.” A request that exceeds the remaining grant can spend your prepaid balance. If funds are insufficient, the API returns `429 insufficient_quota`. BuildItOmi keeps token counts, timestamps, model names and account details for billing."
+   },
+   {
+    "id": "omi-cli",
+    "name": "Omi CLI",
+    "old": "5-hour usage allowance: amount not published; Weekly usage allowance: amount not published per account\n\nRun `npm install -g @builditomi/cli`, then `omi login`. Check the code in your browser before approving. You can sign in on two devices. Use `omi logout` to sign out locally. Omi CLI shares the free budget with Omi Build, Work and Done. Your first request starts both windows. BuildItOmi estimates “About 52 in 5 hours, 150 a week” for typical CLI tasks. Actual use depends on tokens. Work pauses at either limit. Check reset times with `omi usage`. Sessions stay on your computer. Each turn can send file contents, command output, screenshots and repository metadata to BuildItOmi. The service keeps usage records and any cross-project memories you save.",
+    "new": "5-hour usage allowance: amount not published; Weekly usage allowance: amount not published per account\n\nRun `npm install -g @builditomi/cli`, then `omi login`. Check the code in your browser before approving. You can sign in on two devices. Use `omi logout` to sign out locally. Omi CLI shares the free budget with Omi Work, Omi Done and Omi TeamUp. Your first request starts both windows. BuildItOmi estimates “About 52 in 5 hours, 150 a week” for typical CLI tasks. Actual use depends on tokens. Work pauses at either limit. Check reset times with `omi usage`. Sessions stay on your computer. Each turn can send file contents, command output, screenshots and repository metadata to BuildItOmi. The service keeps usage records and any cross-project memories you save."
+   },
+   {
+    "id": "heli",
+    "name": "Heli",
+    "old": "10 requests/minute; 100 requests/day per account\n\nThe free model guide allows a zero balance with verified email. The general terms say zero-balance calls return HTTP 402. Check the free route before funding an account. Models can change without notice. Upstream providers receive request content and may process it abroad.",
+    "new": "Before a top-up: 4 requests/minute; 20 requests/day per account\n\n10 requests/minute; 60 requests/day per account (After a top-up)\n\nThe free model guide allows a zero balance with verified email. The general terms say zero-balance calls return HTTP 402. Check the free route before funding an account. Models can change without notice. Upstream providers receive request content and may process it abroad."
+   }
+  ],
+  "models": [
+   {
+    "id": "antigravity",
+    "name": "Google Antigravity",
+    "added": [],
+    "removed": [],
+    "familiesAdded": [
+     "gemini-helium"
+    ],
+    "familiesRemoved": []
+   },
+   {
+    "id": "codebuddy",
+    "name": "WorkBuddy (Tencent)",
+    "added": [],
+    "removed": [],
+    "familiesAdded": [],
+    "familiesRemoved": [
+     "deepseek-v4.1-flash-1214"
+    ]
+   },
+   {
+    "id": "infron",
+    "name": "Infron",
+    "added": [],
+    "removed": [
+     "z-ai/glm-5.3-flash-abliterated:free"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "crowllm",
+    "name": "CrowLLM (free models)",
+    "added": [],
+    "removed": [
+     "glm-4.6v-flash:free",
+     "nemotron-3.5-super-vl:free"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": [
+     "glm-4.6v-flash"
+    ]
+   },
+   {
+    "id": "inferall",
+    "name": "InferAll",
+    "added": [
+     "nvidia/nemotron-3-ultra-550b-a55b",
+     "thinkingmachines/inkling-2-small"
+    ],
+    "removed": [],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "supertoken",
+    "name": "SuperToken",
+    "added": [
+     "supertoken/step-3.7-flash"
+    ],
+    "removed": [
+     "st/deepseek-v4.1-flash-free",
+     "st/MiniMaxAI/MiniMax-M2.7:FREE",
+     "st/deepseek-ai/DeepSeek-V4-Flash-0731-free",
+     "st/zai-org/GLM-5.3-Flash:FREE",
+     "st/auto"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "arka",
+    "name": "Arka API",
+    "added": [
+     "arka-1.3-max"
+    ],
+    "removed": [],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   }
+  ],
+  "staleFixes": [
+   {
+    "id": "alibaba-model-studio",
+    "field": "offering"
+   },
+   {
+    "id": "alibaba-model-studio",
+    "field": "limits"
+   },
+   {
+    "id": "alibaba-model-studio",
+    "field": "note"
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "field": "limits"
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "field": "trains_quote"
+   },
+   {
+    "id": "fireworks-ai",
+    "field": "limits"
+   },
+   {
+    "id": "ollama-cloud",
+    "field": "limits"
+   },
+   {
+    "id": "ollama-cloud",
+    "field": "note"
+   },
+   {
+    "id": "antigravity",
+    "field": "limits"
+   }
+  ]
  }
 ]
