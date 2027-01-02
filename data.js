@@ -1,10 +1,10 @@
 window.FREE_APIS = {
  "generated": "2027-01-01",
- "generatedAt": "2027-01-01T06:14:54.930Z",
- "builtAt": "2027-01-01",
+ "generatedAt": "2027-01-02T05:58:59.370Z",
+ "builtAt": "2027-01-02",
  "checkedRange": {
   "min": "2026-11-27",
-  "max": "2026-12-31"
+  "max": "2027-01-01"
  },
  "source": "https://mvalentsev.github.io/awesome-free-ai-coding/ + habr.com/ru/articles/1113654/",
  "health": {
@@ -22,7 +22,7 @@ window.FREE_APIS = {
    "timeout": 0
   },
   "lastResult": "",
-  "lastCheck": "2027-01-01",
+  "lastCheck": "2027-01-02",
   "note": "мало данных",
   "sourceNote": "замер из одной точки"
  },
@@ -5149,15 +5149,15 @@ window.FREE_APIS = {
    "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/",
    "offering": "A no-top-up API for free text-model variants",
    "offering_ru": "API без пополнения для бесплатных вариантов текстовой модели.",
-   "limits": "1 request/minute per account (before the first top-up)\n\n10 requests/minute per account (after any top-up)\n\nPossible daily cap: Daily requests allowance: amount not published per account\n\nOnly successful calls count. Free requests have a separate counter, but reaching the ordinary account limit can also block them. On HTTP 429, wait for `Retry-After`. The paid versions have different limits and can incur charges.",
-   "limits_ru": "1 запрос/минута на аккаунт (до первого пополнения) 10 запросов/минуту на аккаунт (после любого пополнения) Возможный дневной лимит: Сумма ежедневных запросов: сумма не публикуется для каждой аккаунта. Учитываются только успешные звонки. Бесплатные запросы имеют отдельный счетчик, но достижение обычного лимита счета также может их заблокировать. На HTTP 429 дождитесь «Retry-After». Платные версии имеют другие ограничения и могут взимать плату.",
+   "limits": "1 request/minute per account (Before the first top-up)\n\n10 requests/minute per account (After any top-up)\n\nPossible daily cap: Daily requests allowance: amount not published per account\n\nOnly successful calls count. Free requests have a separate counter, but reaching the ordinary account limit can also block them. On HTTP 429, wait for `Retry-After`. The paid versions have different limits and can incur charges.",
+   "limits_ru": "1 запрос/минута на аккаунт (До первого пополнения) 10 запросов/минуту на аккаунт (После любого пополнения) Возможный дневной лимит: Сумма ежедневных запросов: сумма не публикуется для каждого аккаунта. Учитываются только успешные звонки. Бесплатные запросы имеют отдельный счетчик, но достижение обычного лимита счета также может их заблокировать. На HTTP 429 дождитесь «Retry-After». Платные версии имеют другие ограничения и могут взимать плату.",
    "base": "https://direct.beatapi.io/v1",
    "key_url": "https://beatapi.io/dashboard/apikeys",
    "auth": "api-key",
    "anthro": "",
    "oai": true,
-   "note": "Use Chat Completions with a key in the default `auto` group, even at zero balance. Keep the `-free` suffix. Hunyuan and Kimi use part of the output budget for reasoning. BeatAPI recommends setting `max_tokens` to “2000 or more” for those models.",
-   "note_ru": "Используйте завершение чата с ключом в группе «авто» по умолчанию, даже при нулевом балансе. Сохраните суффикс «-free». Хунюань и Кими используют для рассуждений часть выходного бюджета. BeatAPI рекомендует установить для max_tokens значение «2000 или больше» для этих моделей.",
+   "note": "Use Chat Completions with a key in the default `auto` group, even at zero balance. Keep the `-free` suffix. Hunyuan counts reasoning toward the output budget. BeatAPI recommends setting `max_tokens` to “2000 or more” for it.",
+   "note_ru": "Используйте завершение чата с ключом в группе «авто» по умолчанию, даже при нулевом балансе. Сохраните суффикс «-free». Хуньюань учитывает рассуждения при составлении бюджета. BeatAPI рекомендует установить для параметра max_tokens значение «2000 или более».",
    "card": false,
    "noacct": false,
    "trains": "",
@@ -5167,8 +5167,7 @@ window.FREE_APIS = {
    "model_ids": [
     "glm-5.3-flash-free",
     "deepseek-v4.1-flash-free",
-    "hy4.1-flash-free",
-    "kimi-k3.2-flash-free"
+    "hy4.1-flash-free"
    ],
    "model_more": 0,
    "models": [
@@ -6425,9 +6424,9 @@ window.FREE_APIS = {
     "nvidia/nemotron-3.5-lightning-30b-a3b",
     "poolside/laguna-xs-2.1",
     "thinkingmachines/inkling-2-mini",
-    "qwen/qwen4-35b-a3b",
     "nvidia/nemotron-3-ultra-550b-a55b",
-    "thinkingmachines/inkling-2-small"
+    "thinkingmachines/inkling-2-small",
+    "z-ai/glm-5.3-flash"
    ],
    "model_more": 0,
    "models": [],
@@ -6478,17 +6477,15 @@ window.FREE_APIS = {
    "auth": "api-key",
    "anthro": "https://api.supertoken.id",
    "oai": true,
-   "note": "Create a private key under Dashboard → API keys. Copy the full ID from the Free Models list. A similar name can require prepaid credit.",
-   "note_ru": "Создайте закрытый ключ в разделе «Панель управления» → «Ключи API». Скопируйте полный идентификатор из списка бесплатных моделей. Для аналогичного имени может потребоваться предоплаченный кредит.",
+   "note": "Create a private key under Dashboard → API keys. Check the status on the Free Models list and copy the full ID. A similar name can require prepaid credit.",
+   "note_ru": "Создайте закрытый ключ в разделе «Панель управления» → «Ключи API». Проверьте статус в списке бесплатных моделей и скопируйте полный идентификатор. Для аналогичного имени может потребоваться предоплаченный кредит.",
    "card": false,
    "noacct": false,
    "trains": "",
    "trains_quote": "",
    "trains_quote_ru": "",
    "trains_url": "",
-   "model_ids": [
-    "supertoken/step-3.7-flash"
-   ],
+   "model_ids": [],
    "model_more": 0,
    "models": [],
    "check": "2026-12-28",
@@ -6497,11 +6494,11 @@ window.FREE_APIS = {
    "source": "awesome-free-ai-coding",
    "q_req": null,
    "q_tok": null,
-   "score": 6.1,
+   "score": 5.9,
    "parts": {
     "brand": 0.6,
     "fresh": 1,
-    "comp": 1.2,
+    "comp": 1,
     "trans": 0.15,
     "src": 0.5,
     "pen": -0.4
@@ -6916,15 +6913,19 @@ window.FREE_APIS = {
    "auth": "api-key",
    "anthro": "https://api.wireseal.dev",
    "oai": true,
-   "note": "Check `/v1/models?provider=kilo-gateway` with your Wireseal key before each session. Look for a live route with tool support that needs no separate provider key. The `:zdr` option blocks this pool.",
-   "note_ru": "Перед каждым сеансом проверяйте `/v1/models?provider=kilo-gateway` с помощью ключа Wireseal. Ищите действующий маршрут с поддержкой инструментов, для которого не требуется отдельный ключ поставщика. Опция `:zdr` блокирует этот пул.",
+   "note": "Before each session, check `/v1/models?provider=kilo-gateway` for a live route with tool support that needs no separate provider key. Shared routes change frequently. The `:zdr` option blocks this pool.",
+   "note_ru": "Перед каждым сеансом проверяйте `/v1/models?provider=kilo-gateway` на наличие действующего маршрута с поддержкой инструментов, для которого не требуется отдельный ключ поставщика. Общие маршруты часто меняются. Опция `:zdr` блокирует этот пул.",
    "card": false,
    "noacct": false,
    "trains": "yes",
    "trains_quote": "Non-ZDR / Trains (may archive or train on free traffic)",
    "trains_quote_ru": "Non-ZDR/Поезда (можно архивировать или тренироваться на бесплатном трафике)",
    "trains_url": "https://wireseal.dev/privacy",
-   "model_ids": [],
+   "model_ids": [
+    "nvidia/nemotron-3.5-lightning:free",
+    "recursive/flint-v1.1:free",
+    "stealth/glyph-cluster"
+   ],
    "model_more": 0,
    "models": [],
    "check": "2026-12-29",
@@ -6933,11 +6934,11 @@ window.FREE_APIS = {
    "source": "awesome-free-ai-coding",
    "q_req": null,
    "q_tok": null,
-   "score": 5.9,
+   "score": 6.3,
    "parts": {
     "brand": 0.6,
     "fresh": 1,
-    "comp": 1,
+    "comp": 1.4000000000000001,
     "trans": 0.15,
     "src": 0.5,
     "pen": -0.4
@@ -7027,6 +7028,58 @@ window.FREE_APIS = {
     "brand": 0.6,
     "fresh": 1,
     "comp": 0.8999999999999999,
+    "trans": 0.15,
+    "src": 0.5,
+    "pen": -0.4
+   }
+  },
+  {
+   "id": "sparrowcodes",
+   "name": "SparrowCodes",
+   "cat": "agent",
+   "url": "https://sparrowcodes.com/cli",
+   "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/sparrowcodes/",
+   "offering": "A coding agent that edits files and runs tests in your terminal or VS Code.",
+   "offering_ru": "Агент для кодинга, который редактирует файлы и запускает тесты в вашем терминале или VS Code.",
+   "limits": "50 requests/day per account\n\nSign in with your browser to use SparrowCodes Free. In the CLI, run `sparrowcodes` in your project and type `/login`. In VS Code, open SparrowCodes and approve the displayed code. API keys spend prepaid credits. “Up to 64K tokens of context per request”. The model provider may retain requests, including files and command output. Keep secrets out of the project.",
+   "limits_ru": "50 запросов в день на одну аккаунт Войдите в систему с помощью браузера, чтобы использовать SparrowCodes бесплатно. В CLI запустите sparrowcodes в своем проекте и введите /login. В VS Code откройте SparrowCodes и подтвердите отображаемый код. Ключи API расходуют предоплаченные кредиты. «До 64 тыс. токенов контекста на запрос». Поставщик модели может сохранять запросы, включая файлы и выходные данные команд. Храните секреты вне проекта.",
+   "base": "",
+   "key_url": "",
+   "auth": "",
+   "anthro": "",
+   "oai": false,
+   "note": "",
+   "note_ru": "",
+   "card": false,
+   "noacct": false,
+   "trains": "",
+   "trains_quote": "",
+   "trains_quote_ru": "",
+   "trains_url": "",
+   "model_ids": [],
+   "model_more": 0,
+   "models": [],
+   "check": "2027-01-01",
+   "prov": true,
+   "rank": 80,
+   "source": "awesome-free-ai-coding",
+   "q_req": {
+    "max": 50,
+    "rows": [
+     {
+      "amount": 50,
+      "scope": "account",
+      "condition": "",
+      "condition_ru": ""
+     }
+    ]
+   },
+   "q_tok": null,
+   "score": 5.1,
+   "parts": {
+    "brand": 0.6,
+    "fresh": 1,
+    "comp": 0.2,
     "trans": 0.15,
     "src": 0.5,
     "pen": -0.4

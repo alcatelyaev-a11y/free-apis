@@ -1307,5 +1307,110 @@
     "field": "limits"
    }
   ]
+ },
+ {
+  "date": "2027-01-02T05:58:59.292Z",
+  "dateKey": "2027-01-02",
+  "generated": "2027-01-01",
+  "added": [
+   {
+    "id": "sparrowcodes",
+    "name": "SparrowCodes",
+    "category": "agent-cli"
+   }
+  ],
+  "removed": [],
+  "limits": [
+   {
+    "id": "beatapi",
+    "name": "BeatAPI (free models)",
+    "old": "1 request/minute per account (before the first top-up)\n\n10 requests/minute per account (after any top-up)\n\nPossible daily cap: Daily requests allowance: amount not published per account\n\nOnly successful calls count. Free requests have a separate counter, but reaching the ordinary account limit can also block them. On HTTP 429, wait for `Retry-After`. The paid versions have different limits and can incur charges.",
+    "new": "1 request/minute per account (Before the first top-up)\n\n10 requests/minute per account (After any top-up)\n\nPossible daily cap: Daily requests allowance: amount not published per account\n\nOnly successful calls count. Free requests have a separate counter, but reaching the ordinary account limit can also block them. On HTTP 429, wait for `Retry-After`. The paid versions have different limits and can incur charges."
+   }
+  ],
+  "models": [
+   {
+    "id": "beatapi",
+    "name": "BeatAPI (free models)",
+    "added": [],
+    "removed": [
+     "kimi-k3.2-flash-free"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "inferall",
+    "name": "InferAll",
+    "added": [
+     "z-ai/glm-5.3-flash"
+    ],
+    "removed": [
+     "qwen/qwen4-35b-a3b"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "supertoken",
+    "name": "SuperToken",
+    "added": [],
+    "removed": [
+     "supertoken/step-3.7-flash"
+    ],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   },
+   {
+    "id": "wireseal",
+    "name": "Wireseal",
+    "added": [
+     "nvidia/nemotron-3.5-lightning:free",
+     "recursive/flint-v1.1:free",
+     "stealth/glyph-cluster"
+    ],
+    "removed": [],
+    "familiesAdded": [],
+    "familiesRemoved": []
+   }
+  ],
+  "staleFixes": [
+   {
+    "id": "alibaba-model-studio",
+    "field": "offering"
+   },
+   {
+    "id": "alibaba-model-studio",
+    "field": "limits"
+   },
+   {
+    "id": "alibaba-model-studio",
+    "field": "note"
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "field": "limits"
+   },
+   {
+    "id": "vercel-ai-gateway",
+    "field": "trains_quote"
+   },
+   {
+    "id": "fireworks-ai",
+    "field": "limits"
+   },
+   {
+    "id": "ollama-cloud",
+    "field": "limits"
+   },
+   {
+    "id": "ollama-cloud",
+    "field": "note"
+   },
+   {
+    "id": "antigravity",
+    "field": "limits"
+   }
+  ]
  }
 ]
